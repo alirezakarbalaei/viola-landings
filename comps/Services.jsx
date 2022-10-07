@@ -1,38 +1,58 @@
-import * as React from 'react';
-import { styled } from '@mui/material/styles';
-import Box from '@mui/material/Box';
-import Paper from '@mui/material/Paper';
-import Grid from '@mui/material/Grid';
+import * as React from "react";
+import { styled } from "@mui/material/styles";
+import Box from "@mui/material/Box";
+import Paper from "@mui/material/Paper";
+import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-
-
-const Item = styled(Paper)(({ theme }) => ({
-  backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
-  ...theme.typography.body2,
-  padding: theme.spacing(1),
-  textAlign: 'center',
-  color: theme.palette.text.secondary,
-}));
+import BasicCard from "./muiObjects/BasicCard";
+import AirplaneSvg from "../public/icons/services/airplane.svg";
+import BankSvg from "../public/icons/services/bank.svg";
+import TeacherSvg from "../public/icons/services/teacher.svg";
+import CupSvg from "../public/icons/services/cup.svg";
+import ChargeSvg from "../public/icons/services/ChargeSvg.svg";
+import DollarSvg from "../public/icons/services/dollar.svg";
 
 export default function Services() {
   return (
-    <Box sx={{ flexGrow: 1 }} sx={{my:10}}>
-        <Typography sx={{textAlign:'center',mb:10}}>
-            خدمات ویولا
-        </Typography>
-      <Grid container spacing={2} sx={{display:"flex",justifyContent:'center'}}>
+    <Box sx={{ flexGrow: 1, my: 10 }}>
+      <Typography sx={{ textAlign: "center", mb: 10 }}>خدمات ویولا</Typography>
+      <Grid spacing={2} container>
         <Grid item xs={6} md={2}>
-          <Item>xs=6 md=2</Item>
+          <BasicCard title="خدمات مسافرت">
+            <AirplaneSvg />
+          </BasicCard>
         </Grid>
+
         <Grid item xs={6} md={2}>
-          <Item>xs=6 md=2</Item>
+          <BasicCard title="هزینه ویزا و سفارت">
+            <BankSvg />
+          </BasicCard>
         </Grid>
+
         <Grid item xs={6} md={2}>
-          <Item>xs=6 md=2</Item>
+          <BasicCard title="پرداخت های دانشجویی ">
+            <TeacherSvg />
+          </BasicCard>
         </Grid>
+
         <Grid item xs={6} md={2}>
-          <Item>xs=6 md=2</Item>
+          <BasicCard title=" بازی و نرم افزار">
+            <CupSvg />
+          </BasicCard>
         </Grid>
+
+        <Grid item xs={6} md={2}>
+          <BasicCard title="شارژ بروکری">
+            <ChargeSvg />
+          </BasicCard>
+        </Grid>
+
+       <Grid item xs={6} md={2}>
+          <BasicCard title="پرداخت های عمومی">
+            <DollarSvg />
+          </BasicCard>
+        </Grid>
+
       </Grid>
     </Box>
   );

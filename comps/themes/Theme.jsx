@@ -6,6 +6,9 @@ const arcOrange = "#ّFFBA60";
 export default createTheme({
   // direction:"rtl",
   palette: {
+    background: {
+      default: "#00ff00"
+    },
     common: {
       blue: arcBlue,
       orange: arcOrange,

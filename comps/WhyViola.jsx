@@ -4,36 +4,47 @@ import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Grid from '@mui/material/Grid';
 import Typography from "@mui/material/Typography";
+import PrimaryCard from './muiObjects/PrimaryCard';
+import Image from 'next/image';
 
-
-const Item = styled(Paper)(({ theme }) => ({
-  backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
-  ...theme.typography.body2,
-  padding: theme.spacing(1),
-  textAlign: 'center',
-  color: theme.palette.text.secondary,
-}));
 
 export default function WhyViola() {
   return (
-    <Box sx={{ flexGrow: 1, my:10 }}>
-        <Typography sx={{textAlign:'center',mb:10}}>
-             چرا ویولا را انتخاب کنیم؟
-        </Typography>
-      <Grid container spacing={2} sx={{display:"flex",justifyContent:'center'}}>
-        <Grid item xs={6} md={2}>
-          <Item>xs=6 md=2</Item>
-        </Grid>
-        <Grid item xs={6} md={2}>
-          <Item>xs=6 md=2</Item>
-        </Grid>
-        <Grid item xs={6} md={2}>
-          <Item>xs=6 md=2</Item>
-        </Grid>
-        <Grid item xs={6} md={2}>
-          <Item>xs=6 md=2</Item>
-        </Grid>
+    <Box sx={{ flexGrow: 1, my: 10 }}>
+    <Typography sx={{ textAlign: "center", mb: 10 }}>خدمات ویولا</Typography>
+    <Grid spacing={2} container>
+      <Grid item xs={6} md={3}>
+        <PrimaryCard title="امکان مراجعه حضوری" excerpt="پاسخگویی آنلاین و حضوری
+ ۲۴ ساعته در ۷ روز هفته
+">
+          <Image width={170} height={240} layout='fixed' src='/icons/whyviola/business.png' />
+        </PrimaryCard>
       </Grid>
-    </Box>
+
+      <Grid item xs={6} md={3}>
+        <PrimaryCard title="انجام سریع سفارشات" excerpt="انجام سفارش زیر ۳۰ دقیقه
+">
+          <Image width={170} height={240} layout='fixed' src='/icons/whyviola/deadline.png' />
+        </PrimaryCard>
+      </Grid>
+
+      <Grid item xs={6} md={3}>
+        <PrimaryCard title="امنیت بالا" excerpt="با بیش از ۱۵ سال تجربه
+ در زمینه پرداخت‌های ارزی
+">
+        <Image width={170} height={240} layout='fixed' src='/icons/whyviola/safe.png' />
+        </PrimaryCard>
+      </Grid>
+
+      <Grid item xs={6} md={3}>
+        <PrimaryCard title="کارمزد منصفانه" excerpt="کارمزد ثابت بدون توجه 
+به حجم سفارش
+">
+          <Image width={170} height={240} layout='fixed' src='/icons/whyviola/wallet.png' />
+        </PrimaryCard>
+      </Grid>
+
+    </Grid>
+  </Box>
   );
 }

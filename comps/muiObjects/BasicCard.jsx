@@ -6,37 +6,19 @@ import CardContent from '@mui/material/CardContent';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
-const bull = (
-  <Box
-    component="span"
-    sx={{ display: 'inline-block', mx: '2px', transform: 'scale(0.8)' }}
-  >
-    •
-  </Box>
-);
 
-export default function BasicCard() {
+
+export default function BasicCard({children,title}) {
   return (
-    <Card sx={{ minWidth: 275 }}>
-      <CardContent>
-        <Typography sx={{ fontSize: 14 }} color="text.secondary" gutterBottom>
-          Word of the Day
-        </Typography>
-        <Typography variant="h5" component="div">
-          be{bull}nev{bull}o{bull}lent
-        </Typography>
-        <Typography sx={{ mb: 1.5 }} color="text.secondary">
-          adjective
-        </Typography>
-        <Typography variant="body2">
-          well meaning and kindly.
-          <br />
-          {'"a benevolent smile"'}
-        </Typography>
+    <Card sx={{padding:'32px 8px',border:'1px solid #EFE7F8',borderRadius:'12px',display:"flex", flexDirection:'column', alignItems:'center',justifyContent:'center'}}>
+      <CardContent sx={{ display:'flex',justifyContent:'center',width:'83px',height:'83px',mb:'30px'}}>
+          <Box sx={{mx:'auto'}}>
+          {children}
+          </Box>
       </CardContent>
-      <CardActions>
-        <Button size="small">Learn More</Button>
-      </CardActions>
+        <Typography  sx={{textAlign:'center'}}>
+          {title}
+        </Typography>
     </Card>
   );
 }
