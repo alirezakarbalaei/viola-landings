@@ -1,5 +1,6 @@
 import Layout from "../comps/Layout";
 import "../styles/globals.css";
+import "../styles/slider.css";
 import { ThemeProvider } from "@mui/material/styles";
 import theme from "../comps/themes/Theme";
 import CssBaseline from '@mui/material/CssBaseline';

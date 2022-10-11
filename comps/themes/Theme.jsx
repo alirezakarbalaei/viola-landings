@@ -1,23 +1,54 @@
-import { createTheme } from '@mui/material/styles';
+import { createTheme } from '@mui/material';
 
 const arcBlue = "#0B72B9";
 const arcOrange = "#ّFFBA60";
 
-export default createTheme({
+const theme =  createTheme({
   // direction:"rtl",
   palette: {
-    background: {
-      default: "#00ff00"
-    },
-    common: {
-      blue: arcBlue,
-      orange: arcOrange,
-    },
+      mode:"light",
+      common:{
+        black:"#000",
+        white:"#fff"
+      },
+      textcolor:{
+        main:"#FFFFFF",
+        light:"#000",
+        dark:"#FFF"
+      },
+      btnBackground:{
+        main:"#FBFCFB",
+        light:"#FBFCFB",
+        dark:"#FBFCFB"
+      },
     primary: {
-      main: arcBlue,
+      main: "#390CA2",
+      light:"#9D72D7",
+      dark:"#390CA2",
+      contrastText:"#fff"
     },
     secondary: {
-      main: arcOrange,
+      main: "#7109B6",
+      light:"#B740D2",
+      dark:"#4905AC",
+      contrastText:"#fff"
+    },
+    teritary:{
+      main: "#6FFFE7",
+    },
+    error:{
+      main:"#EF4343"
+    },
+    warning:{
+      main:"#FFCC00"
+    },
+    success:{
+      main:"#21C45D",
+      light:"#5DD07E",
+      dark:"#006603"
+    },
+    background: {
+      default: "#FFFFFF"
     },
   },
   typography: {
@@ -29,3 +60,5 @@ export default createTheme({
     },
   },
 });
+
+export default theme;

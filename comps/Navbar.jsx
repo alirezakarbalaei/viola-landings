@@ -36,7 +36,7 @@ function ElevationScroll(props) {
   fadeIn: "0.3s ease-in",
   fadeOut: "0.3s ease-out",
   bgColorBefore: "transparent",
-  bgColorAfter: "#343a40" , 
+  bgColorAfter: "#390CA2" , 
   textColorBefore: "black",
   textColorAfter: "white",
   ...props};
@@ -88,7 +88,7 @@ function Navbar(props) {
   return (
     <Box position="absolute">
       <ElevationScroll>
-        <AppBar component="nav" sx={{ px: 3}} color="transparent">
+        <AppBar component="nav" color="transparent">
           <Toolbar
             sx={{
               position: "relative",
@@ -105,11 +105,8 @@ function Navbar(props) {
             >
               {/* mobile logo place */}
               <Image
-                sx={{
-                  display: "flex",
-                  justifyContent: "center",
-                }}
-                src="/logo/colorful-logo.svg"
+    
+                src="/assets/logo/colorful-logo.svg"
                 alt="Picture of the author"
                 width={30}
                 height={30}
@@ -124,10 +121,10 @@ function Navbar(props) {
                 alignItems: "center",
               }}
             >
-              <Button sx={{ mx: 1 }} color="secondary">
+              <Button sx={{ mx: 1 }} color="textcolor">
                 ثبت سفارش
               </Button>
-              <Button sx={{ mx: 1 }} variant="outlined" color="warning">
+              <Button sx={{ mx: 1,color:'#390CA2' }} variant="contained" color="btnBackground">
                 حساب کاربری
               </Button>
               <SearchIcon />
@@ -141,7 +138,7 @@ function Navbar(props) {
             >
               <MenuIcon />
             </IconButton>
-            <Box sx={{ right: 40, display: { xs: "none", sm: "block" } }}>
+            <Box sx={{ display: { xs: "none", sm: "flex" },alignItems:{sm:"center"} }}>
               {navItems.map((item) => (
                 <Button key={item} sx={{ color: "#fff" }}>
                   {item}
@@ -149,11 +146,7 @@ function Navbar(props) {
               ))}
               {/* this is desktop logo */}
               <img
-                sx={{
-                  position: "absolute",
-                  right: 10,
-                }}
-                src="/logo/white-logo.svg"
+                src="/assets/logo/white-logo.svg"
                 alt="Picture of the author"
                 width={30}
                 height={30}

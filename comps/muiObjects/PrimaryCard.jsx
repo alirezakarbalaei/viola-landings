@@ -10,7 +10,7 @@ import Typography from '@mui/material/Typography';
 
 export default function PrimaryCard({children,title,excerpt}) {
   return (
-    <Card sx={{padding:'32px 8px',border:'1px solid #EFE7F8',borderRadius:'12px',display:"flex", flexDirection:'column', alignItems:'center',justifyContent:'center'}}>
+    <Card sx={{padding:'32px 8px',boxShadow:'none',borderRadius:'12px',display:"flex", flexDirection:'column', alignItems:'center',justifyContent:'center'}}>
       <CardContent>
           {children}
       </CardContent>

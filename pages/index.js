@@ -12,6 +12,7 @@ import UserExperience from '../comps/UserExperience';
 
 
 
+
 export default function Home() {
   return (
     <>
@@ -26,11 +27,12 @@ export default function Home() {
       <Services />
       <VideoSection />
       <WhyViola />
+      </Container>
       <DownloadApp />
       <Faq />
-      </Container>
       <UserExperience />
       </main>
+
     </>
   )
 }
