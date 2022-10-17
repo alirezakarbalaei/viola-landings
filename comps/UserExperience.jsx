@@ -17,7 +17,7 @@ import { EffectCoverflow, Navigation } from "swiper";
 export default function UserExperience() {
   return (
     <>
-    <Typography variant="h5" textAlign='center' sx={{mb:10}}>کاربران ویولا چه می گویند؟</Typography>
+    <Typography variant="h5" textAlign='center' sx={{mb:10}} color="text.primary" >کاربران ویولا چه می گویند؟</Typography>
       <Swiper
         effect={"coverflow"}
         grabCursor={true}

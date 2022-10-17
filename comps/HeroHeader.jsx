@@ -7,6 +7,7 @@ import { styled } from "@mui/material/styles";
 import Calculator from "./muiObjects/Calculator";
 import Typography from "@mui/material/Typography"
 import { useTheme } from "@mui/material/styles";
+import Container from "@mui/material/Container";
 
 const Item = styled(Paper)(({ theme }) => ({
   backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
@@ -19,37 +20,44 @@ const Item = styled(Paper)(({ theme }) => ({
 function HeroHeader() {
   const heroDirection = useTheme().direction;
   return (
+    <div style={{
+      background: 'rgb(111,255,232)',
+background: 'linear-gradient(80deg, rgba(111,255,232,1) 2%, rgba(82,123,194,1) 22%, rgba(58,12,162,1) 33%, rgba(114,9,182,1) 58%, rgba(58,12,162,0) 88%),linear-gradient(101deg, rgba(114,9,182,0) 5%, rgba(114,9,182,0.5) 19%, rgba(114,9,182,1) 36%, rgba(114,9,182,1) 82%, rgba(111,255,232,1) 100%)'
+    }}>
+
+    <Container  maxWidth="xl">
     <Grid
       container
       sx={{
-        px:5,
         direction:"ltr",
         paddingTop:"70px",
         position: "relative",
         top: 0,
         width: "100%",
-        height: "fit-content",
-        background: "rgb(121,9,182)",
-        background:
-          "linear-gradient(90deg, rgba(121,9,182,1) 47%, rgba(58,12,162,1) 75%, rgba(58,12,162,1) 100%)",
+        height: "100vh",
+        background: "transparent",
+        display:"flex",
+        justifyContent:"center",
+        alignItems:"center",
       }}
+      
     >
-      <Grid item xs={12} md={6}>
-        <h1>sf</h1>
+      <Grid item xs={12} md={6} sx={{display:"flex",justifyContent:"center"}}>
+        <img width={500} src="/assets/logo/heroHeader-logo.svg" alt="" />
       </Grid>
       <Grid sx={{direction: heroDirection === 'rtl'? 'rtl' : 'ltr'}} item xs={12} md={6}>
-        <Typography variant="h4" color="textcolor.main">ویولا؛ پلتفرم پرداخت های ارزی امنیت بالا ، سریع و به صرفه</Typography>
-        <Typography variant="subtitle" color="textcolor.main" sx={{display:"block"}}>خدمات دریافت و پرداخت ارزی ویولا کنار شماست.</Typography>
+        <Typography variant="h4" color="text.tritary">ویولا؛ پلتفرم پرداخت های بین المللی</Typography>
+       
+        <Calculator />
         <Button
-          sx={{ m: 2, color: "#390CA2" }}
+          sx={{ my: 2, color: "#390CA2" }}
           variant="contained"
           color="btnBackground"
-        >
-          همین الان ثبت سفارش کن{" "}
-        </Button>
-        <Calculator />
+        >ثبت سفارش</Button>
       </Grid>
     </Grid>
+    </Container>
+    </div>
   );
 }
 

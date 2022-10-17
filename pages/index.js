@@ -9,6 +9,7 @@ import WhyViola from '../comps/WhyViola'
 import DownloadApp from '../comps/DownloadApp'
 import Faq from '../comps/Faq';
 import UserExperience from '../comps/UserExperience';
+import MiddleCards from '../comps/MiddleCards';
 
 
 
@@ -27,6 +28,7 @@ export default function Home() {
       <Services />
       <VideoSection />
       <WhyViola />
+      <MiddleCards />
       </Container>
       <DownloadApp />
       <Faq />

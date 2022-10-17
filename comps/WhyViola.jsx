@@ -11,7 +11,7 @@ import Image from 'next/image';
 export default function WhyViola() {
   return (
     <Box sx={{ flexGrow: 1, my: 10 }}>
-    <Typography variant="h5" sx={{ textAlign: "center", mb: 10 }}>چرا ویولا رو انتخاب کنم؟</Typography>
+    <Typography variant="h5" sx={{ textAlign: "center", mb: 10 }} color="text.primary" >چرا ویولا رو انتخاب کنم؟</Typography>
     <Grid spacing={2} container>
       <Grid item xs={6} md={3}>
         <PrimaryCard title="امکان مراجعه حضوری" excerpt="پاسخگویی آنلاین و حضوری

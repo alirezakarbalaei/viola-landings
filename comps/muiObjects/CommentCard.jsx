@@ -24,7 +24,7 @@ export default function CommentCard({comment = 'a',avatar= 'a',userName='زهی�
       borderRadius:'12px'
       }}>
       <CardContent>
-      <Typography   sx={{textAlign:'right'}}>
+      <Typography   sx={{textAlign:'right'}} >
           {comment}
         </Typography>
       </CardContent>

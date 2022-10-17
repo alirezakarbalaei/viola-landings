@@ -18,6 +18,7 @@ import useScrollTrigger from "@mui/material/useScrollTrigger";
 import Image from "next/image";
 import SearchIcon from "@mui/icons-material/Search";
 import { useTheme } from "@mui/material/styles";
+import Container from "@mui/material/Container";
 
 const drawerWidth = 240;
 const navItems = ["وبلاگ", "وبلاگ", "تماس با ما", "درباره ما", "خدمات ما"];
@@ -94,13 +95,7 @@ function Navbar(props) {
       <ElevationScroll>
         <AppBar component="nav" color="transparent">
           <Toolbar
-            sx={{
-              position: "relative",
-              width: "100%",
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "space-between",
-            }}
+            
           >
             <Box
               variant="h6"
@@ -131,7 +126,7 @@ function Navbar(props) {
               <Button sx={{ mx: 1,color:'#390CA2' }} variant="contained" color="btnBackground">
                 حساب کاربری
               </Button>
-              <SearchIcon />
+              <SearchIcon sx={{color:"primary.light"}} />
             </Box>
             <IconButton
               color="inherit"
@@ -152,8 +147,8 @@ function Navbar(props) {
               <img
                 src="/assets/logo/white-logo.svg"
                 alt="Picture of the author"
-                width={30}
-                height={30}
+                width={50}
+                height={50}
                 layout="fill"
               />
             </Box>
@@ -187,6 +182,7 @@ function Navbar(props) {
         <Toolbar />
       </Box>
     </Box>
+
   );
 }
 

@@ -53,7 +53,7 @@ const calculatorDir = useTheme().direction;
         borderRadius:"16px",
         margin:"66px auto"
     }}>
-        <Typography variant='subtitle' color="textcolor.main">قیمت های لحظه ای ویولا</Typography>
+        <Typography variant='subtitle' color="text.tritary">قیمت های لحظه ای ویولا</Typography>
       <Grid container sx={{
         width:"100%",
         display:"flex",

@@ -15,7 +15,7 @@ import DollarSvg from "../public/assets/icons/services/dollar.svg";
 export default function Services() {
   return (
     <Box sx={{ flexGrow: 1, my: 10 }}>
-      <Typography variant="h5" sx={{ textAlign: "center", mb: 10 }}>خدمات ویولا</Typography>
+      <Typography variant="h5" sx={{ textAlign: "center", mb: 10 }} color="text.primary" >خدمات ویولا</Typography>
       <Grid spacing={2} container>
         <Grid item xs={6} md={2}>
           <BasicCard title="خدمات مسافرت">
