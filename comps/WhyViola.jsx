@@ -17,14 +17,14 @@ export default function WhyViola() {
         <PrimaryCard title="امکان مراجعه حضوری" excerpt="پاسخگویی آنلاین و حضوری
  ۲۴ ساعته در ۷ روز هفته
 ">
-          <Image width={170} height={240} layout='fixed' src='/icons/whyviola/business.png' />
+          <img width={170} height={240} layout='fixed' src='/assets/icons/whyviola/business.png' />
         </PrimaryCard>
       </Grid>
 
       <Grid item xs={6} md={3}>
         <PrimaryCard title="انجام سریع سفارشات" excerpt="انجام سفارش زیر ۳۰ دقیقه
 ">
-          <Image width={170} height={240} layout='fixed' src='/icons/whyviola/deadline.png' />
+          <img width={170} height={240} layout='fixed' src='/assets/icons/whyviola/deadline.png' />
         </PrimaryCard>
       </Grid>
 
@@ -32,7 +32,7 @@ export default function WhyViola() {
         <PrimaryCard title="امنیت بالا" excerpt="با بیش از ۱۵ سال تجربه
  در زمینه پرداخت‌های ارزی
 ">
-        <Image width={170} height={240} layout='fixed' src='/icons/whyviola/safe.png' />
+        <img width={170} height={240} layout='fixed' src='/assets/icons/whyviola/safe.png' />
         </PrimaryCard>
       </Grid>
 
@@ -40,7 +40,7 @@ export default function WhyViola() {
         <PrimaryCard title="کارمزد منصفانه" excerpt="کارمزد ثابت بدون توجه 
 به حجم سفارش
 ">
-          <Image width={170} height={240} layout='fixed' src='/icons/whyviola/wallet.png' />
+          <img width={170} height={240} layout='fixed' src='/assets/icons/whyviola/wallet.png' />
         </PrimaryCard>
       </Grid>
 

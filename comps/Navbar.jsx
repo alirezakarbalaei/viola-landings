@@ -17,6 +17,7 @@ import { makeStyles } from "@mui/styles";
 import useScrollTrigger from "@mui/material/useScrollTrigger";
 import Image from "next/image";
 import SearchIcon from "@mui/icons-material/Search";
+import { useTheme } from "@mui/material/styles";
 
 const drawerWidth = 240;
 const navItems = ["وبلاگ", "وبلاگ", "تماس با ما", "درباره ما", "خدمات ما"];
@@ -56,7 +57,10 @@ function ElevationScroll(props) {
   });
 }
 
+
 function Navbar(props) {
+  const navDirection = useTheme().direction;
+  console.log("this is nav direction: ",navDirection)
   const { window } = props;
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
@@ -86,7 +90,7 @@ function Navbar(props) {
     window !== undefined ? () => window().document.body : undefined;
 
   return (
-    <Box position="absolute">
+    <Box position="absolute" sx={{direction: navDirection === 'rtl' ? "ltr" : "rtl"}} >
       <ElevationScroll>
         <AppBar component="nav" color="transparent">
           <Toolbar
@@ -156,9 +160,10 @@ function Navbar(props) {
           </Toolbar>
         </AppBar>
       </ElevationScroll>
+
       <Box component="nav">
         <Drawer
-          anchor="right"
+          anchor={navDirection === 'rtl' ? 'left':'right'}
           container={container}
           variant="temporary"
           open={mobileOpen}
@@ -171,6 +176,7 @@ function Navbar(props) {
             "& .MuiDrawer-paper": {
               boxSizing: "border-box",
               width: drawerWidth,
+              right: navDirection === 'rtl' ? '0px': 'inherit',
             },
           }}
         >

@@ -1,6 +1,6 @@
 
  const lightTheme = {
-    // direction:"rtl",
+    direction:"rtl",
     palette: {
         mode:"light",
         common:{
@@ -9,8 +9,6 @@
         },
         textcolor:{
           main:"#FFFFFF",
-          light:"#000",
-          dark:"#FFF"
         },
         btnBackground:{
           main:"#FBFCFB",
