@@ -30,7 +30,7 @@ function Footer() {
       {/* this grid is for subscribe textfield */}
       <Grid item md={6}>
         <img width={114} height={36} layout="fill" src="/assets/logo/logo-footer.svg" />
-        <Typography sx={{display:"block",width:"300px"}} variant="subtitle" color="text.primary">آخرین به‌روزرسانی‌ها را درباره ویژگی‌های جدید و به‌روزرسانی‌های محصول ویولا دریافت کنید.</Typography>
+        <Typography sx={{display:"block"}} variant="subtitle" color="text.primary">آخرین به‌روزرسانی‌ها را درباره ویژگی‌های جدید و به‌روزرسانی‌های محصول ویولا دریافت کنید.</Typography>
         <Box>
         <InputBase sx={{border:"1px solid #828382",borderRadius:"8px",flexGrow:1,height:"42px"}} />
       <Button sx={{mx:"16px"}} variant="contained" color="primary" >عضویت</Button>
@@ -41,19 +41,27 @@ function Footer() {
         <Grid item md={4} xs={12} sm={12} sx={{textAlign:'right'}}>
           <List>
             <Typography variant="h5" color="text.primary">ویولا</Typography>
-            <ListItem sx={{color:"text.secondary"}} >ewrwe</ListItem>
+            <ListItem sx={{color:"text.secondary"}} >درباره ما</ListItem>
+            <ListItem sx={{color:"text.secondary"}} >دعوت دوستان</ListItem>
+            <ListItem sx={{color:"text.secondary"}} >امکانات</ListItem>
+            <ListItem sx={{color:"text.secondary"}} >نقشه سایت</ListItem>
+            <ListItem sx={{color:"text.secondary"}} >فرصت های شغلی</ListItem>
           </List>
         </Grid>
         <Grid item md={4} xs={12} sm={12}>
           <List>
             <Typography variant="h5" color="text.primary">پشتیبانی</Typography>
-            <ListItem sx={{color:"text.secondary"}} >ewrwe</ListItem>
+            <ListItem sx={{color:"text.secondary"}} >تماس با ما</ListItem>
+            <ListItem sx={{color:"text.secondary"}} >سوالات متداول</ListItem>
+            <ListItem sx={{color:"text.secondary"}} >انتقادات و پیشنهادات</ListItem>
           </List>
         </Grid>
         <Grid item md={4} xs={12} sm={12}>
           <List>
             <Typography variant="h5" color="text.primary">اطلاعات قانونی</Typography>
-            <ListItem sx={{color:"text.secondary"}} >ewrwe</ListItem>
+            <ListItem sx={{color:"text.secondary"}} >قوانین و مقررات</ListItem>
+            <ListItem sx={{color:"text.secondary"}} >شرایط استفاده</ListItem>
+            <ListItem sx={{color:"text.secondary"}} >حریم خصوصی</ListItem>
           </List>
         </Grid>
       </Grid>

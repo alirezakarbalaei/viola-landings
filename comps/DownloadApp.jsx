@@ -9,7 +9,7 @@ import AppSectionImg from '../public/assets/users/1.jpg'
 
 function DownloadApp() {
   return (
-    <Grid  container sx={{height:"271px",my:"200px",display:'flex',direction:"rtl",flexDirection:"row",justifyContent:"space-around",alignItems:"center", color:"#FFF",background: '#FBFCFB'}}>
+    <Grid  container sx={{position:"relative",overflow:"hidden",height:"271px",my:"200px",display:'flex',direction:"rtl",flexDirection:"row",justifyContent:"space-around",alignItems:"center", color:"#FFF",background: '#FBFCFB'}}>
       <Grid position="relative" >
         <img width={474} height={315} style={{position:'relative',top:"-100px"}} src='/assets/mobileApp/main.svg' />
       </Grid>

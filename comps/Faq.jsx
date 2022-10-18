@@ -7,7 +7,7 @@ import Button from "@mui/material/Button";
 
 function Faq() {
   return (
-    <Grid container sx={{height:"271px",my:"200px",display:'flex',direction:"rtl",flexDirection:"row",justifyContent:"space-around",alignItems:"center", color:"#FFF",background: 'linear-gradient(90.87deg, #24126A -2.51%, #42E8E0 101.13%)'}}>
+    <Grid container sx={{height:"180px",my:"200px",display:'flex',direction:"rtl",flexDirection:"row",justifyContent:"space-around",alignItems:"center", color:"#FFF",background: 'linear-gradient(90.87deg, #24126A -2.51%, #42E8E0 101.13%)'}}>
       <Grid >
         <Typography>سوالات خود را مطرح کنید</Typography>
         <Typography>
@@ -15,7 +15,7 @@ function Faq() {
         </Typography>
       </Grid>
       
-      <Button variant="outlined" sx={{border:'1px solid #F6F7F6', color:"#F6F7F6"}}>درخواست مشاوره</Button>
+      <Button variant="outlined" sx={{border:'1px solid #F6F7F6', color:"#F6F7F6",width:"200px"}}>درخواست مشاوره</Button>
     </Grid>
   );
 }

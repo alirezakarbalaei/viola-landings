@@ -16,34 +16,42 @@ const Item = styled(Paper)(({ theme }) => ({
   textAlign: "center",
   color: theme.palette.text.secondary,
 }));
+const heroHeaderPic = {
+  width: '80%',
+  '@media(maxWidth: 900px)' : {
+    width: '10px',
+  }
+}
 
 function HeroHeader() {
   const heroDirection = useTheme().direction;
   return (
     <div style={{
+      position:"relative",
+      height:'100%',
       background: 'rgb(111,255,232)',
 background: 'linear-gradient(80deg, rgba(111,255,232,1) 2%, rgba(82,123,194,1) 22%, rgba(58,12,162,1) 33%, rgba(114,9,182,1) 58%, rgba(58,12,162,0) 88%),linear-gradient(101deg, rgba(114,9,182,0) 5%, rgba(114,9,182,0.5) 19%, rgba(114,9,182,1) 36%, rgba(114,9,182,1) 82%, rgba(111,255,232,1) 100%)'
     }}>
 
-    <Container  maxWidth="xl">
+    <Container maxWidth="xl">
     <Grid
       container
       sx={{
+        position: "relative",
         direction:"ltr",
         paddingTop:"70px",
-        position: "relative",
         top: 0,
         width: "100%",
-        height: "100vh",
+        height:"fit-content",
         background: "transparent",
         display:"flex",
         justifyContent:"center",
-        alignItems:"center",
+        alignItems:"center"
       }}
       
     >
-      <Grid item xs={12} md={6} sx={{display:"flex",justifyContent:"center"}}>
-        <img width={500} src="/assets/logo/heroHeader-logo.svg" alt="" />
+      <Grid item xs={12} md={6} my={5} >
+        <img style={heroHeaderPic} src="/assets/logo/heroHeader-logo.svg" alt="" />
       </Grid>
       <Grid sx={{direction: heroDirection === 'rtl'? 'rtl' : 'ltr'}} item xs={12} md={6}>
         <Typography variant="h4" color="text.tritary">ویولا؛ پلتفرم پرداخت های بین المللی</Typography>

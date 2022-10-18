@@ -19,6 +19,7 @@ import Image from "next/image";
 import SearchIcon from "@mui/icons-material/Search";
 import { useTheme } from "@mui/material/styles";
 import Container from "@mui/material/Container";
+import Grid from "@mui/material/Grid"
 
 const drawerWidth = 240;
 const navItems = ["وبلاگ", "وبلاگ", "تماس با ما", "درباره ما", "خدمات ما"];
@@ -38,7 +39,7 @@ function ElevationScroll(props) {
   fadeIn: "0.3s ease-in",
   fadeOut: "0.3s ease-out",
   bgColorBefore: "transparent",
-  bgColorAfter: "#390CA2" , 
+  bgColorAfter: "#390ca2be" , 
   textColorBefore: "black",
   textColorAfter: "white",
   ...props};
@@ -51,7 +52,7 @@ function ElevationScroll(props) {
   return React.cloneElement(children, {
     elevation: trigger ? 4 : 0,
     style: {
-      backgroundColor: trigger ? bgColorAfter : bgColorBefore,
+      background: trigger ? bgColorAfter : bgColorBefore,
       color: trigger ? textColorAfter : textColorBefore,
       transition: trigger ? fadeIn : fadeOut
     }
@@ -95,7 +96,7 @@ function Navbar(props) {
       <ElevationScroll>
         <AppBar component="nav" color="transparent">
           <Toolbar
-            
+            sx={{maxWidth:"xl",mx:"auto",width:"100%"}}
           >
             <Box
               variant="h6"
