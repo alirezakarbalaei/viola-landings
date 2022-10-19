@@ -16,7 +16,7 @@ export default function Services() {
   return (
     <Box sx={{ flexGrow: 1, my: 10 }}>
       <Typography variant="h5" sx={{ textAlign: "center", mb: 10 }} color="text.primary" >خدمات ویولا</Typography>
-      <Grid spacing={2} container>
+      <Grid  container>
         <Grid item xs={6} md={2}>
           <BasicCard title="خدمات مسافرت">
             <AirplaneSvg />

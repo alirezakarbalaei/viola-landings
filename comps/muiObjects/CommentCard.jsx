@@ -29,7 +29,7 @@ export default function CommentCard({comment = 'a',avatar= 'a',userName='زهی�
         </Typography>
       </CardContent>
   
-        <CardContent sx={{ fontSize: 14,width:"100%",height:"100px",borderTop:"1px solid #EBECEB" }} color="text.secondary" gutterBottom>
+        <CardContent sx={{ fontSize: 14,width:"100%",height:"100px",borderTop:"1px solid #EBECEB" }} color="text.secondary" >
         <Stack sx={{display:"flex",flexDirection:"row",width:"100%",justifyContent:"flex-end"}}>
           <Box sx={{direction:"rtl",mx:'17px',my:"auto"}}>
             <Typography variant="h6">{userName}</Typography>

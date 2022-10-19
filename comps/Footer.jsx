@@ -37,7 +37,7 @@ function Footer() {
         </Box>
       </Grid>
       {/* this grid is for list items */}
-      <Grid container spacing={2} md={6}>
+      <Grid container spacing={2}>
         <Grid item md={4} xs={12} sm={12} sx={{textAlign:'right'}}>
           <List>
             <Typography variant="h5" color="text.primary">ویولا</Typography>

@@ -77,8 +77,8 @@ function Navbar(props) {
       </Typography>
       <Divider />
       <List>
-        {navItems.map((item) => (
-          <ListItem key={item} disablePadding>
+        {navItems.map((item, index) => (
+          <ListItem key={index} disablePadding>
             <ListItemButton sx={{ textAlign: "center" }}>
               <ListItemText primary={item} />
             </ListItemButton>
@@ -117,7 +117,7 @@ function Navbar(props) {
             <Box
               sx={{
                 flexGrow: 1,
-                display: { xs: "none", sm: "flex", md: "flex" },
+                display: { xs: "none", sm: "none", md: "flex" },
                 alignItems: "center",
               }}
             >
@@ -134,13 +134,13 @@ function Navbar(props) {
               aria-label="open drawer"
               edge="start"
               onClick={handleDrawerToggle}
-              sx={{ mr: 2, display: { sm: "none" } }}
+              sx={{ mr: 2, display: { sm: "block",md:"none" } }}
             >
               <MenuIcon />
             </IconButton>
-            <Box sx={{ display: { xs: "none", sm: "flex" },alignItems:{sm:"center"} }}>
-              {navItems.map((item) => (
-                <Button key={item} sx={{ color: "#fff" }}>
+            <Box sx={{ display: { xs: "none", sm: "none",md:'flex' },alignItems:{sm:"center"} }}>
+              {navItems.map((item, index) => (
+                <Button key={index} sx={{ color: "#fff" }}>
                   {item}
                 </Button>
               ))}
