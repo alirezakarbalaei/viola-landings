@@ -95,14 +95,16 @@ function Calculator() {
               border: "1px solid white",
               color: "white",
             },
+            "& .MuiSvgIcon-root": {
+              color:'white'
+            }
           }}
         >
           {currencies.map((option) => (
-            <MenuItem key={option.value} value={option.value}>
-              <Box sx={{display:"flex",flexDirection:{xs:"column",md:"row"},justifyContent:'center',alignItems:"center",fontSize:{xs:"10px",md:"1rem"}}}>
-              <img width={25} src={option.flag} style={{margin:"auto 15px"}} alt={option.value} />
+            <MenuItem sx={{display:"flex",justifyContent:'center'}} key={option.value} value={option.value}>
+              <Box sx={{position:"relative",left:"0",right:{xs:"0",md:'-6px'},top:"0",bottom:"0",display:"flex",flexDirection:{xs:"column",sm:'column',md:"column",lg:"row"},justifyContent:'center',alignItems:"center",fontSize:{xs:"10px",md:"1rem"}}}>
+              <img width={25} src={option.flag} style={{margin:"2px 15px"}} alt={option.value} />
               {option.value}
-              <Divider variant="middle" color="primary" />
               </Box>
             </MenuItem>
 
@@ -126,9 +128,11 @@ function Calculator() {
             },
           }}
         />
-        <Box sx={{width:"30%",height:"60px",maxHeight:"60px",border:"1px solid white",borderRadius:"4px",display:"flex",flexDirection:{xs:"column",md:"row"},justifyContent:"center",alignItems:"center",color:"text.tritary",fontSize:{xs:"10px",md:"1rem"}}}>
-        <img width={25} src={currencies[3].flag} alt={currencies[3].flag} style={{margin:"auto 15px"}} />
+        <Box sx={{position:"relative",width:"30%",height:"60px",maxHeight:"60px",border:"1px solid white",borderRadius:"4px",display:"flex",justifyContent:"center",alignItems:"center",color:"text.tritary",fontSize:{xs:"10px",md:"1rem"}}}>
+        <Box sx={{position:"absolute",left:"0",right:{xs:'16px',md:"0"},top:"0",bottom:'0',display:"flex",flexDirection:{xs:"column",md:"column",lg:"row"},justifyContent:'center',alignItems:'center'}}>
+        <img width={25} src={currencies[3].flag} alt={currencies[3].flag} style={{margin:"2px 15px"}} />
         دلار ایران
+        </Box>
         </Box>
       </Box>
     </Box>

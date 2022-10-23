@@ -7,8 +7,8 @@ import Button from "@mui/material/Button";
 
 function Faq() {
   return (
-    <Grid container sx={{height:"180px",my:"200px",display:'flex',direction:"rtl",flexDirection:"row",justifyContent:"space-around",alignItems:"center", color:"#FFF",background: 'linear-gradient(90.87deg, #24126A -2.51%, #42E8E0 101.13%)'}}>
-      <Grid >
+    <Grid container sx={{position:"relative",overflow:"hidden",height:"180px",my:"50px",display:'flex',direction:"rtl",flexDirection:"row",justifyContent:"space-around",alignItems:"center", color:"#FFF",background: 'linear-gradient(90.87deg, #24126A -2.51%, #42E8E0 101.13%)'}}>
+      <Grid item >
         <Typography>سوالات خود را مطرح کنید</Typography>
         <Typography>
           به سادگی درخواست مشاوره دهید، تمام سوالات پاسخ داده میشوند!

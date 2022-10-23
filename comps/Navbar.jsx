@@ -127,18 +127,17 @@ function Navbar(props) {
               <Button sx={{ mx: 1,color:'#390CA2' }} variant="contained" color="btnBackground">
                 حساب کاربری
               </Button>
-              <SearchIcon sx={{color:"primary.light"}} />
+              <SearchIcon sx={{mx:3,color:"primary.light"}} />
             </Box>
             <IconButton
-              color="inherit"
               aria-label="open drawer"
               edge="start"
               onClick={handleDrawerToggle}
-              sx={{ mr: 2, display: { sm: "block",md:"none" } }}
+              sx={{ mr: 2, display: { sm: "block",md:"none" }, color:'primary.light' }}
             >
               <MenuIcon />
             </IconButton>
-            <Box sx={{ display: { xs: "none", sm: "none",md:'flex' },alignItems:{sm:"center"} }}>
+            <Box sx={{ display: { xs: "none", sm: "none",md:'flex' },alignItems:{sm:"center"}}}>
               {navItems.map((item, index) => (
                 <Button key={index} sx={{ color: "#fff" }}>
                   {item}

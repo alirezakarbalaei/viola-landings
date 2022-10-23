@@ -5,6 +5,8 @@ import { Paper } from "@mui/material";
 import CommentCard from "./muiObjects/CommentCard";
 import Typography from "@mui/material/Typography";
 import Divider from "@mui/material/Divider";
+import { useTheme } from "@mui/material/styles";
+import useMediaQuery from "@mui/material/useMediaQuery";
 
 
 // Import Swiper styles
@@ -15,6 +17,8 @@ import "swiper/css/navigation";
 import { EffectCoverflow, Navigation } from "swiper";
 
 export default function UserExperience() {
+  let currentBreakPoint = useTheme()
+  let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down('md'))
   return (
     <>
     <Typography variant="h5" textAlign='center' sx={{mb:10}} color="text.primary" >کاربران ویولا چه می گویند؟</Typography>
@@ -23,14 +27,19 @@ export default function UserExperience() {
         grabCursor={true}
         centeredSlides={true}
         // spaceBetween={200}
-        slidesPerView={3}
+        slidesPerView={lessThanMd ? 1 : 2}
         initialSlide={2}
+        loop={true}
+        autoplay={{
+          delay: 500,
+          disableOnInteraction: false
+      }}
         coverflowEffect={{
           rotate: 0, // Slide rotate in degrees
-          stretch: 40, // Stretch space between slides (in px)
-          depth: 300, // Depth offset in px (slides translate in Z axis)
-          modifier: 1, // Effect multipler
-          slideShadows: true // Enables
+          stretch: 30, // Stretch space between slides (in px)
+          depth: 100, // Depth offset in px (slides translate in Z axis)
+          modifier: 4, // Effect multipler
+          slideShadows: true ,// Enables
         }}
         // pagination={true}
         navigation={true}

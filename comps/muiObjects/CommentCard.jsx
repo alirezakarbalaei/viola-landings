@@ -24,18 +24,18 @@ export default function CommentCard({comment = 'a',avatar= 'a',userName='زهی�
       borderRadius:'12px'
       }}>
       <CardContent>
-      <Typography   sx={{textAlign:'right'}} >
+      <Typography    >
           {comment}
         </Typography>
       </CardContent>
   
         <CardContent sx={{ fontSize: 14,width:"100%",height:"100px",borderTop:"1px solid #EBECEB" }} color="text.secondary" >
-        <Stack sx={{display:"flex",flexDirection:"row",width:"100%",justifyContent:"flex-end"}}>
-          <Box sx={{direction:"rtl",mx:'17px',my:"auto"}}>
+        <Stack sx={{display:"flex",flexDirection:"row",width:"100%",justifyContent:"flex-start"}}>
+          <Avatar sx={{ width: 50, height: 50 }} alt="Remy Sharp" src={avatar} />
+          <Box sx={{mx:'17px',my:"auto"}}>
             <Typography variant="h6">{userName}</Typography>
             <Typography>{field}</Typography>
           </Box>
-          <Avatar sx={{ width: 50, height: 50 }} alt="Remy Sharp" src={avatar} />
         </Stack>
       </CardContent>
     </Card>

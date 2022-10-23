@@ -14,44 +14,32 @@ import DollarSvg from "../public/assets/icons/services/dollar.svg";
 
 export default function Services() {
   return (
-    <Box sx={{ flexGrow: 1, my: 10 }}>
-      <Typography variant="h5" sx={{ textAlign: "center", mb: 10 }} color="text.primary" >خدمات ویولا</Typography>
-      <Grid  container>
-        <Grid item xs={6} md={2}>
+    <Box sx={{ my: 5,width:"100%"}}>
+      <Typography variant="h5" sx={{ textAlign: "center", mb: 3 }} color="text.primary" >خدمات ویولا</Typography>
+      <Grid  container sx={{display:"flex",justifyContent:"center"}}>
           <BasicCard title="خدمات مسافرت">
             <AirplaneSvg />
           </BasicCard>
-        </Grid>
 
-        <Grid item xs={6} md={2}>
           <BasicCard title="هزینه ویزا و سفارت">
             <BankSvg />
           </BasicCard>
-        </Grid>
 
-        <Grid item xs={6} md={2}>
           <BasicCard title="پرداخت های دانشجویی ">
             <TeacherSvg />
           </BasicCard>
-        </Grid>
 
-        <Grid item xs={6} md={2}>
           <BasicCard title=" بازی و نرم افزار">
             <CupSvg />
           </BasicCard>
-        </Grid>
 
-        <Grid item xs={6} md={2}>
           <BasicCard title="شارژ بروکری">
             <ChargeSvg />
           </BasicCard>
-        </Grid>
 
-       <Grid item xs={6} md={2}>
           <BasicCard title="پرداخت های عمومی">
             <DollarSvg />
           </BasicCard>
-        </Grid>
 
       </Grid>
     </Box>

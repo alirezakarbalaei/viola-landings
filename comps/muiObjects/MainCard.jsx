@@ -1,7 +1,7 @@
 import React from "react";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box"
+import Box from "@mui/material/Box";
 
 const cardContainer = {
   display: "flex",
@@ -31,27 +31,34 @@ function MainCard({
 }) {
   return (
     <Grid
-    position="relative"
+      position="relative"
       container
       style={cardContainer}
-      sx={{ flexDirection: invert ? "row-reverse" : "row"}}
+      sx={{ flexDirection: invert ? "row-reverse" : "row" }}
     >
       <Grid position="relative" item style={cardBackground} md={6}>
         <img src={iconPath} alt="" />
-        <Box sx={{
-            display:{xs:"none",md:"none",md:"none",lg:"flex"},
+
+        <Box
+          sx={{
+            display: { xs: "none", md: "none", lg: "none",xl:"flex" },
+            width:"inherit",
             position: "absolute",
             alignItems: "center",
             right: invert ? "460px" : "-124px",
-          }}>
-        <img
-        width="200px"
-          src={iconOverlayPath}
-          alt=""
-        />
+          }}
+        >
+          <img
+            style={{ 
+              margin: "30px",
+              width:"200px"
+             }}
+            src={iconOverlayPath}
+            alt=""
+          />
         </Box>
       </Grid>
-      <Grid item style={cardDescription} md={6} sx={{ px: "20px" }}>
+      <Grid item style={cardDescription} py={3} md={6} sx={{ px: "20px" }}>
         <Typography variant="h5" color="text.primary">
           {title}
         </Typography>
