@@ -14,7 +14,6 @@ function DownloadApp() {
   let currentBreakPoint = useTheme();
   const lessThanMid = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   const lessThanXs = useMediaQuery(currentBreakPoint.breakpoints.down("xs"));
-  console.log("breakpoints from download app components: ", lessThanMid);
   return (
     <Box sx={{ position: "relative", overflow: "hidden", my: 20, py: 6 }}>
       <Grid

@@ -5,7 +5,7 @@ import TextField from "@mui/material/TextField";
 import MenuItem from "@mui/material/MenuItem";
 import Grid from "@mui/material/Grid";
 import { useTheme } from "@mui/material/styles";
-import Divider from "@mui/material/divider"
+import Divider from "@mui/material/Divider"
 
 const currencies = [
   {

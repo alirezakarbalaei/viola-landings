@@ -62,7 +62,6 @@ function ElevationScroll(props) {
 
 function Navbar(props) {
   const navDirection = useTheme().direction;
-  console.log("this is nav direction: ",navDirection)
   const { window } = props;
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
