@@ -71,9 +71,13 @@ function Navbar(props) {
 
   const drawer = (
     <Box onClick={handleDrawerToggle} sx={{ textAlign: "center" }}>
-      <Typography variant="h6" sx={{ my: 2 }}>
-        in drawer
-      </Typography>
+        <img
+            style={{padding:'10px'}}
+            width={90}
+            height={90}
+            layout="fill"
+            src="/assets/logo/footer-logo.svg"
+          />
       <Divider />
       <List>
         {navItems.map((item, index) => (
