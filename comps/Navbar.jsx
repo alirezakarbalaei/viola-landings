@@ -19,30 +19,38 @@ import Image from "next/image";
 import SearchIcon from "@mui/icons-material/Search";
 import { useTheme } from "@mui/material/styles";
 import Container from "@mui/material/Container";
-import Grid from "@mui/material/Grid"
+import Grid from "@mui/material/Grid";
+import Link from "next/link";
+import { useRouter } from 'next/router';
 
 const drawerWidth = 240;
-const navItems = ["وبلاگ", "وبلاگ", "تماس با ما", "درباره ما", "خدمات ما"];
+const navItems = [
+  {name:'راهنمای استفاده',path:'guide'},
+  {name:'وبلاگ',path:"https://google.com"},
+  { name: "تماس با ما", path: "/contactUs" },
+  { name: "درباره ما", path: "aboutUs" },
+  {name:'خدمات ما',path:'services'},
+  {name:'خانه',path:"/"}
+];
 
 function ElevationScroll(props) {
-  const { 
-    children ,
+  const {
+    children,
     fadeIn,
     fadeOut,
-    bgColorBefore, 
-    bgColorAfter ,
+    bgColorBefore,
+    bgColorAfter,
     textColorBefore,
-    textColorAfter
-  } 
-  = 
-  { 
-  fadeIn: "0.3s ease-in",
-  fadeOut: "0.3s ease-out",
-  bgColorBefore: "transparent",
-  bgColorAfter: "#390ca2be" , 
-  textColorBefore: "black",
-  textColorAfter: "white",
-  ...props};
+    textColorAfter,
+  } = {
+    fadeIn: "0.3s ease-in",
+    fadeOut: "0.3s ease-out",
+    bgColorBefore: "transparent",
+    bgColorAfter: "#390ca2be",
+    textColorBefore: "black",
+    textColorAfter: "white",
+    ...props,
+  };
 
   const trigger = useScrollTrigger({
     disableHysteresis: true,
@@ -54,13 +62,14 @@ function ElevationScroll(props) {
     style: {
       background: trigger ? bgColorAfter : bgColorBefore,
       color: trigger ? textColorAfter : textColorBefore,
-      transition: trigger ? fadeIn : fadeOut
-    }
+      transition: trigger ? fadeIn : fadeOut,
+    },
   });
 }
 
-
 function Navbar(props) {
+  const router = useRouter();
+  console.log('this is router test: ',router)
   const navDirection = useTheme().direction;
   const { window } = props;
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -71,20 +80,23 @@ function Navbar(props) {
 
   const drawer = (
     <Box onClick={handleDrawerToggle} sx={{ textAlign: "center" }}>
-        <img
-            style={{padding:'10px'}}
-            width={90}
-            height={90}
-            layout="fill"
-            src="/assets/logo/footer-logo.svg"
-          />
+      <img
+        style={{ padding: "10px" }}
+        width={90}
+        height={90}
+        layout="fill"
+        src="/assets/logo/footer-logo.svg"
+      />
       <Divider />
       <List>
+        {/* these navs shown in mobile hamburger menu */}
         {navItems.map((item, index) => (
           <ListItem key={index} disablePadding>
-            <ListItemButton sx={{ textAlign: "center" }}>
-              <ListItemText primary={item} />
-            </ListItemButton>
+            <Link href={item.path}>
+              <ListItemButton sx={{ textAlign: "center" }}>
+                <ListItemText primary={item.name} />
+              </ListItemButton>
+            </Link>
           </ListItem>
         ))}
       </List>
@@ -95,12 +107,13 @@ function Navbar(props) {
     window !== undefined ? () => window().document.body : undefined;
 
   return (
-    <Box position="absolute" sx={{direction: navDirection === 'rtl' ? "ltr" : "rtl"}} >
+    <Box
+      position="absolute"
+      sx={{ direction: navDirection === "rtl" ? "ltr" : "rtl"}}
+    >
       <ElevationScroll>
         <AppBar component="nav" color="transparent">
-          <Toolbar
-            sx={{maxWidth:"xl",mx:"auto",width:"100%"}}
-          >
+          <Toolbar sx={{ maxWidth: "xl", mx: "auto", width: "100%" }}>
             <Box
               variant="h6"
               component="div"
@@ -108,14 +121,13 @@ function Navbar(props) {
             >
               {/* mobile logo place */}
               <Image
-    
                 src="/assets/logo/colorful-logo.svg"
                 alt="Picture of the author"
                 width={30}
                 height={30}
               />
             </Box>
-            
+
             {/* this box is for user profile and search btns */}
             <Box
               sx={{
@@ -124,27 +136,43 @@ function Navbar(props) {
                 alignItems: "center",
               }}
             >
-              <Button sx={{ mx: 1 }} color="textcolor">
+              <Button sx={{ mx: 1, color: router.asPath !== "/" ? "#000" : "#fff" }}>
                 ثبت سفارش
               </Button>
-              <Button sx={{ mx: 1,color:'#390CA2' }} variant="contained" color="btnBackground">
+              <Button
+                sx={{ mx: 1, color: "#390CA2" }}
+                variant="contained"
+                color="btnBackground"
+              >
                 حساب کاربری
               </Button>
-              <SearchIcon sx={{mx:3,color:"primary.light"}} />
+              <SearchIcon sx={{ mx: 3, color: "primary.light" }} />
             </Box>
             <IconButton
               aria-label="open drawer"
               edge="start"
               onClick={handleDrawerToggle}
-              sx={{ mr: 2, display: { sm: "block",md:"none" }, color:'primary.light' }}
+              sx={{
+                mr: 2,
+                display: { sm: "block", md: "none" },
+                color: "primary.light",
+              }}
             >
               <MenuIcon />
             </IconButton>
-            <Box sx={{ display: { xs: "none", sm: "none",md:'flex' },alignItems:{sm:"center"}}}>
+            <Box
+              sx={{
+                display: { xs: "none", sm: "none", md: "flex" },
+                alignItems: { sm: "center" },
+              }}
+            >
+              {/* these navs are shown in desktop mode */}
               {navItems.map((item, index) => (
-                <Button key={index} sx={{ color: "#fff" }}>
-                  {item}
-                </Button>
+                <Link href={item.path}>
+                  <Button key={index} sx={{ color: router.asPath !== "/" ? "#000" : "#fff" }}>
+                    {item.name}
+                  </Button>
+                </Link>
               ))}
               {/* this is desktop logo */}
               <img
@@ -161,7 +189,7 @@ function Navbar(props) {
 
       <Box component="nav">
         <Drawer
-          anchor={navDirection === 'rtl' ? 'left':'right'}
+          anchor={navDirection === "rtl" ? "left" : "right"}
           container={container}
           variant="temporary"
           open={mobileOpen}
@@ -174,7 +202,7 @@ function Navbar(props) {
             "& .MuiDrawer-paper": {
               boxSizing: "border-box",
               width: drawerWidth,
-              right: navDirection === 'rtl' ? '0px': 'inherit',
+              right: navDirection === "rtl" ? "0px" : "inherit",
             },
           }}
         >
@@ -185,7 +213,6 @@ function Navbar(props) {
         <Toolbar />
       </Box>
     </Box>
-
   );
 }
 
