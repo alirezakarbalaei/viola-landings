@@ -25,11 +25,13 @@ import { useRouter } from 'next/router';
 
 const drawerWidth = 240;
 const navItems = [
-  {name:'راهنمای استفاده',path:'guide'},
-  {name:'وبلاگ',path:"https://google.com"},
-  { name: "تماس با ما", path: "/contactUs" },
-  { name: "درباره ما", path: "aboutUs" },
-  {name:'خدمات ما',path:'services'},
+  // {name:'سوالات متداول',path:'/faq'},
+  // {name:'راهنمای استفاده',path:'/guide'},
+  {name:'وبلاگ',path:"/"},
+  { name: "تماس با ما", path: "/" },
+  { name: "درباره ما", path: "/" },
+  {name:'خدمات ما',path:'/'},
+  {name:'قوانین',path:'/'},
   {name:'خانه',path:"/"}
 ];
 

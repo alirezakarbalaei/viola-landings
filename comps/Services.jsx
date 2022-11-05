@@ -32,11 +32,7 @@ export default function Services() {
           <BasicCard title=" بازی و نرم افزار">
             <CupSvg />
           </BasicCard>
-
-          <BasicCard title="شارژ بروکری">
-            <ChargeSvg />
-          </BasicCard>
-
+          
           <BasicCard title="پرداخت های عمومی">
             <DollarSvg />
           </BasicCard>

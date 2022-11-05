@@ -49,7 +49,7 @@
       text:{
         primary:"#2B2C2B",
         secondary:"#828382",
-        tritary:"#FFF"
+        tritary:"#FFF",
       },
       background: {
         default: "#FFFFFF"
