@@ -156,7 +156,7 @@ export default function contactUs() {
                     </Grid>
                   
                   </Grid>
-            <Box sx={{position:'relative',overflow:'hidden' ,width: "100%", height: "60%",borderRadius:'17px', mt:3 }} position="relative">
+            <Box sx={{position:'relative',overflow:'hidden' ,width: "100%", height: "60%",borderRadius:'17px', mt:3 }}>
               <Map />
             </Box>
           </Grid>

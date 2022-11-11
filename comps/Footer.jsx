@@ -58,8 +58,8 @@ function Footer() {
           </Box>
         </Grid>
         {/* this grid is for list items */}
-        <Grid container spacing={2}>
-          <Grid item md={4} xs={6} sm={12} sx={{ textAlign: "right" }}>
+        <Grid container spacing={2} sx={{textAlign:'left'}}>
+          <Grid item md={4} xs={6} sm={6}>
             <List sx={{fontSize:{xs:'.8rem',display:'flex',flexDirection:'column',gap:'10px'}}}>
               <Typography variant="h5" color="text.primary">
                 ویولا
@@ -73,7 +73,7 @@ function Footer() {
               </ListItem>
             </List>
           </Grid>
-          <Grid item md={4} xs={6} sm={12}>
+          <Grid item md={4} xs={6} sm={6}>
             <List sx={{fontSize:{xs:'.8rem'},display:'flex',flexDirection:"column",gap:'10px'}}>
               <Typography variant="h5" color="text.primary">
                 پشتیبانی
@@ -87,7 +87,7 @@ function Footer() {
               </ListItem>
             </List>
           </Grid>
-          <Grid item md={4} xs={6} sm={12}>
+          <Grid item md={4} xs={6} sm={6}>
             <List sx={{fontSize:{xs:'.8rem'},display:'flex',flexDirection:"column",gap:'10px'}}>
               <Typography variant="h5" color="text.primary">
                 اطلاعات قانونی
