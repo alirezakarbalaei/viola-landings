@@ -2,7 +2,7 @@
 import { createTheme } from "@mui/material/styles";
 
  const darkTheme = {
-    // direction:"rtl",
+    direction:"rtl",
     palette: {
         mode:"dark",
         common:{

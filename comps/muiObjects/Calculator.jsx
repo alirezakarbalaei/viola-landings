@@ -5,7 +5,8 @@ import TextField from "@mui/material/TextField";
 import MenuItem from "@mui/material/MenuItem";
 import Grid from "@mui/material/Grid";
 import { useTheme } from "@mui/material/styles";
-import Divider from "@mui/material/Divider"
+import Divider from "@mui/material/Divider";
+import { Button } from "@mui/material";
 
 const currencies = [
   {
@@ -41,15 +42,16 @@ function Calculator() {
   return (
     <Box
       sx={{
-        position:"relative",
-        overflow:"hidden",
+        position: "relative",
+        overflow: "hidden",
         display: "flex",
+        direction:'ltr',
         flexDirection: "column",
         justifyContent: "center",
         padding: "24px 16px",
         gap: "10px",
         width: "100%",
-        border: "1px solid #EBECEB",
+        border: "1px solid gray",
         backdropFilter: "blur(24px)",
         borderRadius: "16px",
       }}
@@ -57,18 +59,21 @@ function Calculator() {
       <Typography variant="subtitle" color="text.tritary">
         قیمت های لحظه ای ویولا
       </Typography>
-      
-      <Box sx={{display:"flex",gap:'4px'}}>
-      <TextField
+
+      <Box sx={{ display: "flex", gap: "4px" }}>
+        <TextField
           id="outlined-textarea"
           placeholder="مقدار مورد نظر خود را وارد کنید"
           sx={{
             display: "inline-flex",
-            flexGrow:1,
+            flexGrow: 1,
             "& .MuiInputBase-root": {
-              border: "1px solid white",
-              height:"60px",
-              maxHeight:"60px",
+              border: "none",
+              height: "60px",
+              maxHeight: "60px",
+              background:
+                "linear-gradient(93.8deg, rgba(255, 255, 255, 0.24) -37.53%, rgba(255, 255, 255, 0.24) -37.51%, rgba(255, 255, 255, 0.08) 133.93%)",
+              backdropFilter: "blur(20px)",
             },
             "& .MuiInputBase-input": {
               color: "white",
@@ -85,33 +90,61 @@ function Calculator() {
           //   helperText="Please select your currency"
           SelectProps={{ MenuProps: { disableScrollLock: true } }}
           sx={{
-            width:"30%",
+            width: "30%",
             display: "inline-flex",
-            justiftyContent:"space-between",
-            
+            justiftyContent: "space-between",
+
             "& .MuiInputBase-root": {
-              height:"60px",
-              maxHeight:"60px",
-              border: "1px solid white",
+              height: "60px",
+              maxHeight: "60px",
               color: "white",
+              background:
+                "linear-gradient(93.8deg, rgba(255, 255, 255, 0.24) -37.53%, rgba(255, 255, 255, 0.24) -37.51%, rgba(255, 255, 255, 0.08) 133.93%)",
+              backdropFilter: "blur(20px)",
             },
             "& .MuiSvgIcon-root": {
-              color:'white'
-            }
+              color: "white",
+            },
           }}
         >
           {currencies.map((option) => (
-            <MenuItem sx={{display:"flex",justifyContent:'center'}} key={option.value} value={option.value}>
-              <Box sx={{position:"relative",left:"0",right:{xs:"0",md:'-6px'},top:"0",bottom:"0",display:"flex",flexDirection:{xs:"column",sm:'column',md:"column",lg:"row"},justifyContent:'center',alignItems:"center",fontSize:{xs:"10px",md:"1rem"}}}>
-              <img width={25} src={option.flag} style={{margin:"2px 15px"}} alt={option.value} />
-              {option.value}
+            <MenuItem
+              sx={{ display: "flex", justifyContent: "center" }}
+              key={option.value}
+              value={option.value}
+            >
+              <Box
+                sx={{
+                  position: "relative",
+                  left: "0",
+                  right: { xs: "0", md: "-6px" },
+                  top: "0",
+                  bottom: "0",
+                  display: "flex",
+                  flexDirection: {
+                    xs: "column",
+                    sm: "column",
+                    md: "column",
+                    lg: "row",
+                  },
+                  justifyContent: "center",
+                  alignItems: "center",
+                  fontSize: { xs: "10px", md: "1rem" },
+                }}
+              >
+                <img
+                  width={25}
+                  src={option.flag}
+                  style={{ margin: "2px 15px" }}
+                  alt={option.value}
+                />
+                {option.value}
               </Box>
             </MenuItem>
-
           ))}
         </TextField>
       </Box>
-      <Box sx={{display:"flex",gap:'4px'}}>
+      <Box sx={{ display: "flex", gap: "4px" }}>
         <TextField
           id="outlined-textarea"
           placeholder="0"
@@ -119,22 +152,62 @@ function Calculator() {
             display: "inline-flex",
             flexGrow: "1",
             "& .MuiInputBase-root": {
-              height:"60px",
-              maxHeight:"60px",
-              border: "1px solid white",
+              height: "60px",
+              maxHeight: "60px",
+              background:
+                "linear-gradient(93.8deg, rgba(255, 255, 255, 0.24) -37.53%, rgba(255, 255, 255, 0.24) -37.51%, rgba(255, 255, 255, 0.08) 133.93%)",
+              backdropFilter: "blur(20px)",
             },
             "& .MuiInputBase-input": {
               color: "white",
             },
           }}
         />
-        <Box sx={{position:"relative",width:"30%",height:"60px",maxHeight:"60px",border:"1px solid white",borderRadius:"4px",display:"flex",justifyContent:"center",alignItems:"center",color:"text.tritary",fontSize:{xs:"10px",md:"1rem"}}}>
-        <Box sx={{position:"absolute",left:"0",right:{xs:'16px',md:"0"},top:"0",bottom:'0',display:"flex",flexDirection:{xs:"column",md:"column",lg:"row"},justifyContent:'center',alignItems:'center'}}>
-        <img width={25} src={currencies[3].flag} alt={currencies[3].flag} style={{margin:"2px 15px"}} />
-        دلار ایران
-        </Box>
+        <Box
+          sx={{
+            position: "relative",
+            width: "30%",
+            height: "60px",
+            maxHeight: "60px",
+            borderRadius: "4px",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            color: "text.tritary",
+            fontSize: { xs: "10px", md: "1rem" },
+            background: 'linear-gradient(93.8deg, rgba(255, 255, 255, 0.24) -37.53%, rgba(255, 255, 255, 0.24) -37.51%, rgba(255, 255, 255, 0.08) 133.93%)',
+            backdropFilter: 'blur(20px)',
+          }}
+        >
+          <Box
+            sx={{
+              position: "absolute",
+              left: "0",
+              right: { xs: "16px", md: "0" },
+              top: "0",
+              bottom: "0",
+              display: "flex",
+              flexDirection: { xs: "column", md: "column", lg: "row" },
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <img
+              width={25}
+              src={currencies[3].flag}
+              alt={currencies[3].flag}
+              style={{ margin: "2px 15px" }}
+            />
+            دلار ایران
+          </Box>
         </Box>
       </Box>
+      <Button
+                sx={{ my: 3, color: "#390CA2",background:"#F6F7F6" }}
+                variant="contained"
+              >
+                ثبت سفارش
+              </Button>
     </Box>
   );
 }

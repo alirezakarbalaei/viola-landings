@@ -110,7 +110,7 @@ function Navbar(props) {
   return (
     <Box
       position="absolute"
-      sx={{ direction: navDirection === "rtl" ? "ltr" : "rtl"}}
+      sx={{ direction: navDirection === "rtl" ? "rtl" : "ltr"}}
     >
       <ElevationScroll>
         <AppBar component="nav" color="transparent">
@@ -203,7 +203,7 @@ function Navbar(props) {
             "& .MuiDrawer-paper": {
               boxSizing: "border-box",
               width: drawerWidth,
-              right: navDirection === "rtl" ? "0px" : "inherit",
+              left:'0'
             },
           }}
         >

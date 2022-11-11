@@ -37,3 +37,9 @@ a {
 } */
 
 
+[dir="rtl"] .textField label{
+  left: auto;
+  right: auto;
+  transform-origin: top right;
+  text-align:right;
+ }
