@@ -5,6 +5,13 @@ import Typography from "@mui/material/Typography";
 import Container from "@mui/material/Container";
 import * as yup from 'yup';
 import {Formik, Form, Field, ErrorMessage } from "formik";
+import Script from 'next/script'
+import Link from "next/link";
+import Map from "../comps/Map";
+
+
+ 
+
 
 let schema = yup.object().shape({
     name: yup.string().required(),
@@ -24,11 +31,16 @@ schema
     valid; // => true
   });
 
-function contactUs() {
+
+
+export default function contactUs() {
+
+
+
   return (
+    <>
     <Container maxWidth="xl" sx={{my:'70px'}} >
     <Grid container>
-
     <Grid item xs={12} sm={12} md={6} lg={6}>
         <Typography variant="h6" color="text.primary" >تماس با ویولا</Typography>
         <Typography variant="subtitle" color="text.primary" >
@@ -74,11 +86,17 @@ function contactUs() {
     <Grid item xs={12} sm={12} md={6} lg={6}>
         <Typography variant="h6" color="text.primary" >اطلاعات تماس</Typography>
         {/* this grid container is for contact info */}
-ewdfsdf
+      
+      <Box sx={{width:'100%',height:'100vh'}} position='relative' >
+
+      <Map />
+
+      </Box>
+      
     </Grid>
     </Grid>
     </Container>
+    </>
   )
 }
 
-export default contactUs

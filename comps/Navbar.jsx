@@ -28,7 +28,7 @@ const navItems = [
   // {name:'سوالات متداول',path:'/faq'},
   // {name:'راهنمای استفاده',path:'/guide'},
   {name:'وبلاگ',path:"/"},
-  { name: "تماس با ما", path: "/" },
+  { name: "تماس با ما", path: "contactUs" },
   { name: "درباره ما", path: "/" },
   {name:'خدمات ما',path:'/'},
   {name:'قوانین',path:'/'},
@@ -71,7 +71,6 @@ function ElevationScroll(props) {
 
 function Navbar(props) {
   const router = useRouter();
-  console.log('this is router test: ',router)
   const navDirection = useTheme().direction;
   const { window } = props;
   const [mobileOpen, setMobileOpen] = React.useState(false);
