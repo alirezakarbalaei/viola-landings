@@ -24,7 +24,7 @@ const heroHeaderPic = {
   },
 };
 
-function HeroHeader() {
+function HeroHeader({handleMouseIcon}) {
   const heroDirection = useTheme().direction;
   return (
     <Box
@@ -78,6 +78,9 @@ function HeroHeader() {
               <Typography variant="h6" color="text.tritary">
                 ویولا؛ پلتفرم پرداخت های بین المللی
               </Typography>
+              <Typography variant="subtitle" color="text.tritary" mt={2}>
+                .خدمات دریافت و پرداخت ارزی ویولا کنار شماست
+              </Typography>
               {/* <Button
                 sx={{ my: 1, color: "#390CA2" }}
                 variant="contained"
@@ -104,12 +107,53 @@ function HeroHeader() {
               <Typography my={3} variant="h5" color="text.tritary">
                 ویولا ؛ پلتفرم پرداخت های بین المللی
               </Typography>
-              {/* <Typography my={3} variant="subtitle" color="text.tritary">خدمات دریافت و پرداخت ارزی ویولا کنار شماست.</Typography> */}
-             
+              <Typography variant="subtitle" color="text.tritary" mt={2}>
+                .خدمات دریافت و پرداخت ارزی ویولا کنار شماست
+              </Typography>
             </Box>
             <Calculator />
           </Grid>
         </Grid>
+        <Box sx={{ position:'absolute',left:'0',right:'0',width: "100%", display: {xs:'none',sm:'none',md:'flex',lg:'flex'}, justifyContent: "center",alignItems:'center',bottom:'100px',py:2 }}>
+          <svg
+          onClick={handleMouseIcon}
+          style={{cursor:'pointer'}}
+            width="41"
+            height="64"
+            viewBox="0 0 41 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M20.5 36.6666C27.3833 36.6666 33 31.0499 33 24.1666V15.8333C33 8.94992 27.3833 3.33325 20.5 3.33325C13.6167 3.33325 8 8.94992 8 15.8333V24.1666C8 31.0499 13.6167 36.6666 20.5 36.6666Z"
+              stroke="#FBFCFB"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M20.5 18.3333C19.1167 18.3333 18 17.2167 18 15.8333V12.5C18 11.1167 19.1167 10 20.5 10C21.8667 10 23 11.1167 23 12.5V15.8333C23 17.2167 21.8667 18.3333 20.5 18.3333Z"
+              stroke="#FBFCFB"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M20.5 9.99992V3.33325"
+              stroke="#FBFCFB"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+                <animate attributeType="opacity" attributeName="fill" dur="4s" to="transparent"/>
+    <animate attributeType="CSS" attributeName="opacity" from="1" to="0" dur="6s" repeatCount="indefinite" />
+            <path
+              d="M20.5 57.5C20.0447 57.5 19.5899 57.3245 19.2452 56.9798L13.8119 51.5465C13.7904 51.525 13.7771 51.4942 13.7771 51.4584C13.7771 51.4225 13.7904 51.3918 13.8119 51.3703C13.8334 51.3487 13.8642 51.3354 13.9 51.3354C13.9359 51.3354 13.9666 51.3487 13.9881 51.3703L19.4215 56.8036C20.0167 57.3988 20.9833 57.3988 21.5786 56.8036L27.0119 51.3703C27.0334 51.3487 27.0642 51.3354 27.1 51.3354C27.1359 51.3354 27.1666 51.3487 27.1881 51.3703C27.2097 51.3918 27.2229 51.4225 27.2229 51.4584C27.2229 51.4942 27.2097 51.525 27.1881 51.5465L21.7548 56.9798C21.4101 57.3245 20.9553 57.5 20.5 57.5Z"
+              fill="#292D32"
+              stroke="#FBFCFB"
+            />
+          </svg>
+        </Box>
       </Container>
     </Box>
   );

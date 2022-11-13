@@ -40,7 +40,7 @@ export default function BasicCard({ children, title }) {
           justifyContent: "center",
           // width: {xs:"130px",sm:"200px",md:"240px"},
           height: "83px",
-          mb: "30px",
+          mb: "40px",
         }}
       >
         <Box>{children}</Box>

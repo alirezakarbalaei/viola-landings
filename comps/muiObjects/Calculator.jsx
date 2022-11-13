@@ -54,10 +54,11 @@ function Calculator() {
         border: "1px solid gray",
         backdropFilter: "blur(24px)",
         borderRadius: "16px",
+        mt:3
       }}
     >
       <Typography variant="subtitle" color="text.tritary">
-        قیمت های لحظه ای ویولا
+        قیمت لحظه ای تتر در ویولا
       </Typography>
 
       <Box sx={{ display: "flex", gap: "4px" }}>
@@ -73,7 +74,6 @@ function Calculator() {
               maxHeight: "60px",
               background:
                 "linear-gradient(93.8deg, rgba(255, 255, 255, 0.24) -37.53%, rgba(255, 255, 255, 0.24) -37.51%, rgba(255, 255, 255, 0.08) 133.93%)",
-              backdropFilter: "blur(20px)",
             },
             "& .MuiInputBase-input": {
               color: "white",
@@ -100,7 +100,6 @@ function Calculator() {
               color: "white",
               background:
                 "linear-gradient(93.8deg, rgba(255, 255, 255, 0.24) -37.53%, rgba(255, 255, 255, 0.24) -37.51%, rgba(255, 255, 255, 0.08) 133.93%)",
-              backdropFilter: "blur(20px)",
             },
             "& .MuiSvgIcon-root": {
               color: "white",
@@ -156,7 +155,6 @@ function Calculator() {
               maxHeight: "60px",
               background:
                 "linear-gradient(93.8deg, rgba(255, 255, 255, 0.24) -37.53%, rgba(255, 255, 255, 0.24) -37.51%, rgba(255, 255, 255, 0.08) 133.93%)",
-              backdropFilter: "blur(20px)",
             },
             "& .MuiInputBase-input": {
               color: "white",
@@ -176,7 +174,6 @@ function Calculator() {
             color: "text.tritary",
             fontSize: { xs: "10px", md: "1rem" },
             background: 'linear-gradient(93.8deg, rgba(255, 255, 255, 0.24) -37.53%, rgba(255, 255, 255, 0.24) -37.51%, rgba(255, 255, 255, 0.08) 133.93%)',
-            backdropFilter: 'blur(20px)',
           }}
         >
           <Box
@@ -203,7 +200,9 @@ function Calculator() {
         </Box>
       </Box>
       <Button
-                sx={{ my: 3, color: "#390CA2",background:"#F6F7F6" }}
+                sx={{ my: 3, color: "#390CA2",background:"#F6F7F6",":hover": {
+                  color:'#fff'
+                } }}
                 variant="contained"
               >
                 ثبت سفارش

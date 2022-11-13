@@ -45,7 +45,7 @@ function MainCard({
             width:"inherit",
             position: "absolute",
             alignItems: "center",
-            right: invert ? "460px" : "-124px",
+            left: invert ? "460px" : "-124px",
           }}
         >
           <img

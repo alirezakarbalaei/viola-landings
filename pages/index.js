@@ -1,3 +1,4 @@
+import React from 'react';
 import Head from 'next/head'
 import Image from 'next/image'
 import styles from '../styles/Home.module.css'
@@ -15,6 +16,11 @@ import MiddleCards from '../comps/MiddleCards';
 
 
 export default function Home() {
+  const scrollToRef = React.useRef(null);
+  const handleMouseIcon = () => {
+    scrollToRef.current?.scrollIntoView({behavior:'smooth'});
+  };
+
   return (
     <>
       <Head>
@@ -30,9 +36,9 @@ crossorigin=""/>
     <title>127988</title>
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <HeroHeader />
+      <HeroHeader handleMouseIcon={handleMouseIcon} />
       <Container maxWidth='lg'>
-      <Services />
+      <Services scrollToRef={scrollToRef} />
       <VideoSection />
       <WhyViola />
       <MiddleCards />

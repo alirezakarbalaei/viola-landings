@@ -15,7 +15,7 @@ function DownloadApp() {
   const lessThanMid = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   const lessThanXs = useMediaQuery(currentBreakPoint.breakpoints.down("xs"));
   return (
-    <Box sx={{ position: "relative", overflow: "hidden", my: 20, py: 6 }}>
+    <Box sx={{ position: "relative", overflow: "hidden", my: 8, py: 6 }}>
       <Grid
         container
         sx={{

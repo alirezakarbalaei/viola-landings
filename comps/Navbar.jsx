@@ -25,13 +25,13 @@ import { useRouter } from 'next/router';
 
 const drawerWidth = 240;
 const navItems = [
-  // {name:'سوالات متداول',path:'/faq'},
-  // {name:'راهنمای استفاده',path:'/guide'},
+  {name:'سوالات متداول',path:'/faq'},
+  {name:'راهنمای استفاده',path:'/guide'},
   {name:'وبلاگ',path:"/"},
   { name: "تماس با ما", path: "contactUs" },
-  { name: "درباره ما", path: "/" },
+  { name: "درباره ما", path: "/aboutUs" },
   {name:'خدمات ما',path:'/'},
-  {name:'قوانین',path:'/'},
+  {name:'قوانین',path:'/privacyPolicy'},
   {name:'خانه',path:"/"}
 ];
 
@@ -177,7 +177,7 @@ function Navbar(props) {
               ))}
               {/* this is desktop logo */}
               <img
-                src="/assets/logo/white-logo.svg"
+                src="/assets/logo/nav-logo.svg"
                 alt="Picture of the author"
                 width={50}
                 height={50}

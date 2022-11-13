@@ -18,7 +18,7 @@ function faq() {
       <Grid container>
         <Grid
           item
-          sx={{ border: "1px solid black", width: "100%", alignSelf: "center" }}
+          sx={{width: "100%", alignSelf: "center" }}
           xs={12}
           sm={12}
           md={6}
