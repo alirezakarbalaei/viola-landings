@@ -11,8 +11,12 @@ import AccordionDetails from "@mui/material/AccordionDetails";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { InputBase } from "@mui/material";
 import Button from "@mui/material/Button";
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useTheme } from '@mui/material/styles';
 
 function faq() {
+  const currentBreakPoint = useTheme();
+  const lessThanMid = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
   return (
     <Container maxWidth="xl" sx={{ my: "70px" }}>
       <Grid container>
@@ -62,7 +66,7 @@ function faq() {
           md={6}
           lg={6}
         >
-          <img src="/assets/faq/faq.svg" alt="" />
+          <img width={lessThanMid ? '300px' : '100%'} src="/assets/faq/faq.svg" alt="" />
         </Grid>
         <Grid item sx={{ width: "100%",gap:'10px',display:'flex',flexDirection:'column',px:3 }} xs={12} sm={12} md={6} lg={6}>
         <Typography variant="h4" color="text.primary" sx={{my:3}} >سوالات عمومی</Typography>

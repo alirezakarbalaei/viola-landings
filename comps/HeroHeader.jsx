@@ -114,7 +114,7 @@ function HeroHeader({handleMouseIcon}) {
             <Calculator />
           </Grid>
         </Grid>
-        <Box sx={{ position:'absolute',left:'0',right:'0',width: "100%", display: {xs:'none',sm:'none',md:'flex',lg:'flex'}, justifyContent: "center",alignItems:'center',bottom:'100px',py:2 }}>
+        <Box sx={{ position:'absolute',left:'0',right:'0',width: "100%", display: {xs:'none',sm:'none',md:'flex',lg:'flex'}, justifyContent: "center",alignItems:'center',bottom:{md:'-10px'},py:2 }}>
           <svg
           onClick={handleMouseIcon}
           style={{cursor:'pointer'}}

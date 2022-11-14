@@ -49,8 +49,8 @@ function ElevationScroll(props) {
     fadeOut: "0.3s ease-out",
     bgColorBefore: "transparent",
     bgColorAfter: "#390ca2be",
-    textColorBefore: "black",
-    textColorAfter: "white",
+    textColorBefore: "#fff",
+    textColorAfter: "#fff",
     ...props,
   };
 
@@ -58,6 +58,7 @@ function ElevationScroll(props) {
     disableHysteresis: true,
     threshold: 0,
   });
+  console.log(trigger)
 
   return React.cloneElement(children, {
     elevation: trigger ? 4 : 0,
@@ -71,6 +72,7 @@ function ElevationScroll(props) {
 
 function Navbar(props) {
   const router = useRouter();
+  console.log('this is router object: ', router)
   const navDirection = useTheme().direction;
   const { window } = props;
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -155,24 +157,22 @@ function Navbar(props) {
               onClick={handleDrawerToggle}
               sx={{
                 mr: 2,
-                display: { sm: "block", md: "none" },
-                color: "primary.light",
+                display: { sm: "block", md: "block",lg:'none' },
+                color: router.asPath !=='/' ? '#000' : '#000',
               }}
             >
               <MenuIcon />
             </IconButton>
             <Box
               sx={{
-                display: { xs: "none", sm: "none", md: "flex" },
+                display: { xs: "none", sm: "none", md: "none",lg:'flex',gap:'20px' },
                 alignItems: { sm: "center" },
               }}
             >
               {/* these navs are shown in desktop mode */}
               {navItems.map((item, index) => (
                 <Link href={item.path}>
-                  <Button key={index} sx={{ color: router.asPath !== "/" ? "#000" : "#fff" }}>
                     {item.name}
-                  </Button>
                 </Link>
               ))}
               {/* this is desktop logo */}
