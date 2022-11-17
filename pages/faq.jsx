@@ -47,6 +47,7 @@ function faq() {
                 height: "42px",
                 display: "inline-flex",
                 background: "#F6F7F6",
+                px:2
               }}
             />
             <Button
@@ -66,7 +67,7 @@ function faq() {
           md={6}
           lg={6}
         >
-          <img width={lessThanMid ? '300px' : '100%'} src="/assets/faq/faq.svg" alt="" />
+          <img width={lessThanMid ? '300px' : '80%'} src="/assets/faq/faq.svg" alt="" />
         </Grid>
         <Grid item sx={{ width: "100%",gap:'10px',display:'flex',flexDirection:'column',px:3 }} xs={12} sm={12} md={6} lg={6}>
         <Typography variant="h4" color="text.primary" sx={{my:3}} >سوالات عمومی</Typography>

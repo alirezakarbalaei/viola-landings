@@ -47,7 +47,7 @@ function ElevationScroll(props) {
   } = {
     fadeIn: "0.3s ease-in",
     fadeOut: "0.3s ease-out",
-    bgColorBefore: "transparent",
+    bgColorBefore: "#390ca2be",
     bgColorAfter: "#390ca2be",
     textColorBefore: "#fff",
     textColorAfter: "#fff",
@@ -58,7 +58,6 @@ function ElevationScroll(props) {
     disableHysteresis: true,
     threshold: 0,
   });
-  console.log(trigger)
 
   return React.cloneElement(children, {
     elevation: trigger ? 4 : 0,
@@ -139,7 +138,7 @@ function Navbar(props) {
                 alignItems: "center",
               }}
             >
-              <Button sx={{ mx: 1, color: router.asPath !== "/" ? "#000" : "#fff" }}>
+              <Button sx={{ mx: 1, color:"#fff" }}>
                 ثبت سفارش
               </Button>
               <Button
@@ -158,7 +157,7 @@ function Navbar(props) {
               sx={{
                 mr: 2,
                 display: { sm: "block", md: "block",lg:'none' },
-                color: router.asPath !=='/' ? '#000' : '#000',
+                color:'#fff',
               }}
             >
               <MenuIcon />

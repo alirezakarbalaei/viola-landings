@@ -7,9 +7,13 @@ import Cctus from '../public/assets/permissions/cctus.svg'
 import Enamad from '../public/assets/permissions/enamad.svg'
 import RandT from '../public/assets/permissions/randt.svg'
 import Shaparak from '../public/assets/permissions/shaparak.svg'
+import { useMediaQuery } from "@mui/material";
+import { useTheme } from "@mui/material";
 
 
 function aboutUs() {
+  const currentBreakPoint = useTheme();
+  const lessThanMid = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
   return (
     <Container maxWidth="xl" sx={{ my: "70px" }}>
     <Grid container>
@@ -36,8 +40,9 @@ function aboutUs() {
         sm={12}
         md={6}
         lg={6}
+        py={2}
       >
-        <img src="/assets/aboutus/illustration.svg" alt="" />
+        <img width={lessThanMid ? '300px' : '80%'} src="/assets/aboutus/illustration.svg" alt="" />
       </Grid>
       <Grid item sx={{width: "100%",gap:'10px',display:'flex',flexDirection:'column',px:3 }} xs={12} sm={12} md={6} lg={6}>
       

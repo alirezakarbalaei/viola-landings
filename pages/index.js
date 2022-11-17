@@ -11,7 +11,6 @@ import DownloadApp from '../comps/DownloadApp'
 import Faq from '../comps/Faq';
 import UserExperience from '../comps/UserExperience';
 import MiddleCards from '../comps/MiddleCards';
-import SoccerPrediction from '../comps/Lottery/SoccerPrediction';
 
 
 
@@ -31,7 +30,6 @@ export default function Home() {
     <title>Viola</title>
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <SoccerPrediction />
       <HeroHeader handleMouseIcon={handleMouseIcon} />
       <Container maxWidth='lg'>
       <Services scrollToRef={scrollToRef} />
