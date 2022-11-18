@@ -25,8 +25,9 @@ import { useRouter } from 'next/router';
 
 const drawerWidth = 240;
 const navItems = [
-  {name:'سوالات متداول',path:'/faq'},
-  {name:'راهنمای استفاده',path:'/guide'},
+  // {name:'سوالات متداول',path:'/faq'},
+  // {name:'راهنمای استفاده',path:'/guide'},
+  {name:'مسابقه',path:"/worldcup"},
   {name:'وبلاگ',path:"/"},
   { name: "تماس با ما", path: "contactUs" },
   { name: "درباره ما", path: "/aboutUs" },

@@ -1,0 +1,9 @@
+<svg width="55" height="55" viewBox="0 0 55 55" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<circle cx="27.5" cy="27.5" r="27.5" fill="url(#pattern0)"/>
+<defs>
+<pattern id="pattern0" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_124_168" transform="translate(-0.3) scale(0.00416667)"/>
+</pattern>
+<image id="image0_124_168" width="384" height="240" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYAAAADwAQMAAAAzXCGJAAAABlBMVEXcFDz////vuDXSAAAAM0lEQVRo3u3LsQ0AAAgDoP7/tN7QzRjYyZQiCIIgCIIgCIIgCIIgCIIgCIcDAAAAAAA8sj0YasvVfjhAAAAAAElFTkSuQmCC"/>
+</defs>
+</svg>
