@@ -12,26 +12,20 @@ export default function BasicCard({ children, title }) {
       sx={{
         position:'relative',
         overflow:'hidden',
-        border: "1px solid #EFE7F8",
-        borderRadius: "12px",
+        border: "1px solid #E6E6E6",
+        borderRadius: "10px",
         display: "flex",
         flexDirection: "column",
         justifyContent:'center',
         alignItems: "center",
-        m:1,
-        height:{xs:"200px",sm:'200px',md:"211px"},
+        m:2,
+        height:{xs:"200px",sm:'268px',md:"268px",lg:"268px"},
         maxHeight:"211px",
-        width:{xs:"148px",sm:"190px",md:"240px"},
-        minWidth:{sm:"240px",md:"180px"},
+        width:{xs:"148px",sm:"190px",md:"209px",lg:'208px'},
+        minWidth:{sm:"240px",md:"180px",lg:'208px'},
+        fontWeight:'700',
         fontSize:{sx:"14px"},
-        background:"#F6F7F6",
         transition:'1s',
-        ':hover': {
-          cursor:'pointer',
-          transform:"scale(1.1)",
-          boxShadow:'1px 2px 20px 2px purple',
-          zIndex:'1'
-        }
       }}
     >
       <CardContent
@@ -43,7 +37,17 @@ export default function BasicCard({ children, title }) {
           mb: "40px",
         }}
       >
+          <CardContent
+        sx={{
+          position:'relative',
+          display: "flex",
+          justifyContent: "center",
+          // width: {xs:"130px",sm:"200px",md:"240px"},
+          height: "43px",
+        }}
+      >
         <Box>{children}</Box>
+      </CardContent>
       </CardContent>
       <Typography sx={{ textAlign: "center", my: 2 }}>{title}</Typography>
     </Card>

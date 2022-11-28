@@ -21,7 +21,7 @@
           primary:"#FFF"
         },
       primary: {
-        main: "#390CA2",
+        main: "#555555",
         light:"#FFF",
         dark:"#390CA2",
         contrastText:"#fff"

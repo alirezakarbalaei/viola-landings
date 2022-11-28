@@ -11,7 +11,8 @@ import DownloadApp from '../comps/DownloadApp'
 import Faq from '../comps/Faq';
 import UserExperience from '../comps/UserExperience';
 import MiddleCards from '../comps/MiddleCards';
-
+import LandingCalc from '../comps/LandingClac'
+import PopularProducts from '../comps/PopularProducts';
 
 
 
@@ -31,16 +32,17 @@ export default function Home() {
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <HeroHeader handleMouseIcon={handleMouseIcon} />
-      <Container maxWidth='lg'>
+      <Container  maxWidth='47px'>
+      <LandingCalc/>
       <Services scrollToRef={scrollToRef} />
+      <PopularProducts/>
       <VideoSection />
       <WhyViola />
       <MiddleCards />
-      </Container>
       <DownloadApp />
       <Faq />
       <UserExperience />
-
+      </Container>
     </>
   )
 }

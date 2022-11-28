@@ -8,6 +8,7 @@ import Calculator from "./muiObjects/Calculator";
 import Typography from "@mui/material/Typography";
 import { useTheme } from "@mui/material/styles";
 import Container from "@mui/material/Container";
+import useMediaQuery from "@mui/material/useMediaQuery";
 
 // const Item = styled(Paper)(({ theme }) => ({
 //   backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
@@ -24,30 +25,90 @@ const heroHeaderPic = {
   },
 };
 
-function HeroHeader({handleMouseIcon}) {
+
+
+
+function HeroHeader() {
   const heroDirection = useTheme().direction;
+  let currentBreakPoint = useTheme();
+  const lessThanMid = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
+  const headerCards = [
+    {
+      src:"/assets/header/tether.svg"
+    },
+    {
+      src:"/assets/header/trendyol.svg"
+    },
+    {
+      src:"/assets/header/mastercard.svg"
+    },
+    {
+      src:"/assets/header/paypal.svg"
+    },
+    {
+      src:"/assets/header/playstation.svg"
+    },
+    {
+      src:"/assets/header/figma.svg"
+    },
+    {
+      src:"/assets/header/adobe.svg"
+    },
+    {
+      src:"/assets/header/amazon.svg"
+    },
+    {
+      src:"/assets/header/visa.svg"
+    },
+    {
+      src:"/assets/header/traveling.svg"
+    },
+    {
+      src:"/assets/header/spotify.svg"
+    },
+    {
+      src:"/assets/header/apple.svg"
+    },
+  ]
+
+  const overlayCards = [
+    {
+      value:'شارژ بروکری'
+    },
+    {
+      value:'پرداخت بین‌الملل'
+    },
+    {
+      value:'پرداخت ارزی'
+    },
+    {
+      value:'همه سرویس‌ها'
+    },
+  ]
+  
   return (
     <Box
       sx={{
-        height: "auto",
+        position:'relative',
+        // height: "90vh",
+        px:'71px',
+        pb:'100px',
+        boxShadow:'3px 3px 50px 3px rgba(0, 0, 0, 0.15)'
       }}
       style={{
-        background: "rgb(111,255,232)",
-        background:
-          "linear-gradient(80deg, rgba(111,255,232,1) 2%, rgba(82,123,194,1) 22%, rgba(58,12,162,1) 33%, rgba(114,9,182,1) 58%, rgba(58,12,162,0) 88%),linear-gradient(101deg, rgba(114,9,182,0) 5%, rgba(114,9,182,0.5) 19%, rgba(114,9,182,1) 36%, rgba(114,9,182,1) 82%, rgba(111,255,232,1) 100%)",
+        background:"#6A1B9A",
       }}
     >
-      <Container maxWidth="xl">
         <Grid
           container
           sx={{
-            py: 6,
             direction: "rtl",
-            // paddingTop:"10px",
-            background: "transparent",
+            paddingTop:"80px",
+            display:'flex',
+            flexDirection:'row',
             justifyContent: "center",
             alignItems: { sm: "space-between", md: "center" },
-            height: { xs: "auto", sm: "auto", md: "100vh" },
+            height: { xs: "auto", sm: "auto", md: "80vh" },
           }}
         >
           <Grid
@@ -56,14 +117,17 @@ function HeroHeader({handleMouseIcon}) {
             md={6}
             sx={{
               display: "flex",
-              flexDirection: { xs: "column" },
+              flexDirection: 'column',
               justifyContent: "center",
               alignItems: "center",
             }}
           >
+            {/* this logo is for mobile breakpoint */}
             <img
-              style={heroHeaderPic}
-              src="/assets/logo/heroHeader-logo.svg"
+              width="111px"
+              height="88px"
+              style={{display:lessThanMid ? 'block' : 'none'}}
+              src="/assets/header/heroHeader-logo.svg"
               alt=""
             />
             {/* start header information in mobile mode */}
@@ -76,7 +140,7 @@ function HeroHeader({handleMouseIcon}) {
               }}
             >
               <Typography variant="h6" color="text.tritary">
-                ویولا؛ پلتفرم پرداخت های بین المللی
+              ویولا، امن‌ترین راهکار پرداخت ارزی
               </Typography>
               <Typography variant="subtitle" color="text.tritary" mt={2}>
                 .خدمات دریافت و پرداخت ارزی ویولا کنار شماست
@@ -89,7 +153,21 @@ function HeroHeader({handleMouseIcon}) {
                 ثبت سفارش
               </Button> */}
             </Box>
+            <Grid container>
+              {headerCards.map((headerCard,index) => (
+                <Grid item md={3} xs={3} sx={{
+                  display:'flex',
+                  justifyContent:'center'
+                }}>
+                  <img style={{width:lessThanMid ? '74px' : '131px',height:'131px'}} src={headerCard.src} key={index} alt="" />
+                </Grid>
+              ))
+              }
+            </Grid>
             {/* end header information in mobile mode */}
+
+
+              {/* start header information in desktop mode */}
           </Grid>
           <Grid
             item
@@ -104,57 +182,83 @@ function HeroHeader({handleMouseIcon}) {
                 alignItems: "center",
               }}
             >
+              <img
+              width="164px"
+              height="130px"
+              src="/assets/header/heroHeader-logo.svg"
+              alt=""
+            />
               <Typography my={3} variant="h5" color="text.tritary">
-                ویولا ؛ پلتفرم پرداخت های بین المللی
-              </Typography>
-              <Typography variant="subtitle" color="text.tritary" mt={2}>
-                .خدمات دریافت و پرداخت ارزی ویولا کنار شماست
+              ویولا، امن‌ترین راهکار پرداخت ارزی
               </Typography>
             </Box>
             <Calculator />
           </Grid>
         </Grid>
-        <Box sx={{ position:'absolute',left:'0',right:'0',width: "100%", display: {xs:'none',sm:'none',md:'flex',lg:'flex'}, justifyContent: "center",alignItems:'center',bottom:{md:'-10px'},py:2 }}>
-          <svg
-          onClick={handleMouseIcon}
-          style={{cursor:'pointer'}}
-            width="41"
-            height="64"
-            viewBox="0 0 41 64"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M20.5 36.6666C27.3833 36.6666 33 31.0499 33 24.1666V15.8333C33 8.94992 27.3833 3.33325 20.5 3.33325C13.6167 3.33325 8 8.94992 8 15.8333V24.1666C8 31.0499 13.6167 36.6666 20.5 36.6666Z"
-              stroke="#FBFCFB"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M20.5 18.3333C19.1167 18.3333 18 17.2167 18 15.8333V12.5C18 11.1167 19.1167 10 20.5 10C21.8667 10 23 11.1167 23 12.5V15.8333C23 17.2167 21.8667 18.3333 20.5 18.3333Z"
-              stroke="#FBFCFB"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M20.5 9.99992V3.33325"
-              stroke="#FBFCFB"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-                <animate attributeType="opacity" attributeName="fill" dur="4s" to="transparent"/>
-    <animate attributeType="CSS" attributeName="opacity" from="1" to="0" dur="6s" repeatCount="indefinite" />
-            <path
-              d="M20.5 57.5C20.0447 57.5 19.5899 57.3245 19.2452 56.9798L13.8119 51.5465C13.7904 51.525 13.7771 51.4942 13.7771 51.4584C13.7771 51.4225 13.7904 51.3918 13.8119 51.3703C13.8334 51.3487 13.8642 51.3354 13.9 51.3354C13.9359 51.3354 13.9666 51.3487 13.9881 51.3703L19.4215 56.8036C20.0167 57.3988 20.9833 57.3988 21.5786 56.8036L27.0119 51.3703C27.0334 51.3487 27.0642 51.3354 27.1 51.3354C27.1359 51.3354 27.1666 51.3487 27.1881 51.3703C27.2097 51.3918 27.2229 51.4225 27.2229 51.4584C27.2229 51.4942 27.2097 51.525 27.1881 51.5465L21.7548 56.9798C21.4101 57.3245 20.9553 57.5 20.5 57.5Z"
-              fill="#292D32"
-              stroke="#FBFCFB"
-            />
-          </svg>
-        </Box>
-      </Container>
+  
+         {/* end header information in desktop mode */}
+      <Box sx={{
+                position:'absolute',
+                bottom:'-5%',
+                display:{xs:'none',sm:'none',md:'none',lg:'flex'},
+                width:'100%',
+                left:'0',
+                right:'0',
+                flexDirection:'row',
+                justifyContent:'space-around',
+                alignItems:'center',
+                fontSize:'1.2rem',
+                fontWeight:'bold'   
+                }} >
+
+                  {overlayCards.map((overlayCard, index) => (
+
+                <Box key={index} sx={{
+                  background:'#FFC23D',
+                  borderRadius:'15px',
+                  width:'284px',
+                  height:'78px',
+                  display:'flex',
+                  justifyContent:'center',
+                  alignItems:'center',
+                  boxShadow: '3px 3px 30px rgba(0, 0, 0, 0.15)'
+                  }}>
+                    {overlayCard.value}
+                </Box>
+                  ))}
+                
+      </Box>
+      <Box  sx={{
+        position:'absolute',
+        bottom:'-5%',
+        display:{xs:'flex',sm:'flex',md:'flex',lg:'none'},
+        width:'100%',
+        left:'0',
+        right:'0',
+        flexDirection:'row',
+        justifyContent:'space-around',
+        alignItems:'center',
+        fontSize:'1.2rem',
+        fontWeight:'bold' 
+      }}  >
+        
+
+        <Box sx={{
+                  background:'#FFC23D',
+                  borderRadius:'15px',
+                  width:'284px',
+                  height:'78px',
+                  display:'flex',
+                  justifyContent:'center',
+                  alignItems:'center',
+                  boxShadow: '3px 3px 30px rgba(0, 0, 0, 0.15)'
+                  }}>
+                 همه سرویس‌ها
+                 <img style={{margin:'0 13px'}} src="/assets/header/leftArrow.svg" alt="" />
+                </Box>
+
+
+      </Box>
     </Box>
   );
 }

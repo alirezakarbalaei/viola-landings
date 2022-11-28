@@ -16,7 +16,9 @@ import Button from "@mui/material/Button";
 import { makeStyles } from "@mui/styles";
 import useScrollTrigger from "@mui/material/useScrollTrigger";
 import Image from "next/image";
-import SearchIcon from "@mui/icons-material/Search";
+import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
+import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined';
+import HeadsetMicOutlinedIcon from '@mui/icons-material/HeadsetMicOutlined';
 import { useTheme } from "@mui/material/styles";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
@@ -48,8 +50,8 @@ function ElevationScroll(props) {
   } = {
     fadeIn: "0.3s ease-in",
     fadeOut: "0.3s ease-out",
-    bgColorBefore: "#390ca2be",
-    bgColorAfter: "#390ca2be",
+    bgColorBefore: "#6A1B9A",
+    bgColorAfter: "#6A1B9A",
     textColorBefore: "#fff",
     textColorAfter: "#fff",
     ...props,
@@ -139,17 +141,10 @@ function Navbar(props) {
                 alignItems: "center",
               }}
             >
-              <Button sx={{ mx: 1, color:"#fff" }}>
-                ثبت سفارش
-              </Button>
-              <Button
-                sx={{ mx: 1, color: "#390CA2" }}
-                variant="contained"
-                color="btnBackground"
-              >
-                حساب کاربری
-              </Button>
-              <SearchIcon sx={{ mx: 3, color: "primary.light" }} />
+              <AccountCircleOutlinedIcon sx={{ mx: 1, color: "primary.light" }} />
+              <HeadsetMicOutlinedIcon sx={{ mx: 1, color: "primary.light" }} />
+              {/* <SearchIcon sx={{ mx: 3, color: "primary.light" }} /> */}
+              <SearchOutlinedIcon sx={{ mx: 1, color: "primary.light" }} />
             </Box>
             <IconButton
               aria-label="open drawer"

@@ -1,6 +1,11 @@
+import Grid from "@mui/material/Grid";
+import Typography from "@mui/material/Typography";
+import Container from "@mui/material/Container";
+import BasicCard from "../muiObjects/BasicCard";
+import { useMediaQuery } from "@mui/material";
+import { useTheme } from "@mui/material";
 import Plyr from "plyr-react"
 import "plyr-react/plyr.css"
-import Box from "@mui/material/Box"
 
 const plyrProps = {
   source: {
@@ -31,10 +36,31 @@ const videoContainer = {
 }
 
 function VideoSection() {
+  const currentBreakPoint = useTheme();
+  const lessThanMid = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
   return (
-    <Box sx={{position:'relative',overflow:"hidden",borderRadius:'24px',boxShadow:"2px 2px 6px 1px #333"}}>
+    <Grid container sx={{my:15}}>
+ 
+      <Grid item sx={{width: "100%",gap:'10px',display:'flex',flexDirection:'column',borderRadius:'15px',position:'relative', overflow:'hidden',background:'red' }} xs={12} sm={12} md={6} lg={6}>
       <Plyr {...plyrProps} />
-    </Box>
+      </Grid>
+      <Grid item sx={{ width: "100%",gap:'10px',display:'flex',flexDirection:'column',px:3 }} xs={12} sm={12} md={6} lg={6}>
+          <Typography variant="h5" color="text.primary" sx={{my:3}} >
+            ویولا، سریع‌ترین راه‌کار پرداخت ارزی
+          </Typography>
+          <Typography variant="p" color="text.primary" >
+            اعتماد شما سرمایه ی ماست. شما می توانید در این ویدئو با تیم ویولا و نحوه ارائه خدمات ویولا بیشتر آشنا شوید. همه تلاش تیم ویولا ارائه خدماتی منصفانه در کمترین زمان کاری است. ما در این ویدئو قصد داریم شما را با مجموعه ویولا و نحوه ارائه خدمات ویولا بیشتر آشنا کنیم تا برای شما آرامش خاطر را مهیا کنیم و با شما هم مسیر باشیم.
+          </Typography>
+          <br />
+          <Typography variant="p" color="text.primary">
+          ما قصد داریم در خاطر شما بمانیم.
+          </Typography>
+
+
+
+
+      </Grid>
+    </Grid>
   )
 }
 

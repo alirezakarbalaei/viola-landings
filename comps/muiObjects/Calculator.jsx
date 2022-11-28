@@ -31,7 +31,8 @@ const currencies = [
   },
 ];
 
-function Calculator() {
+
+function Calculator({where}) {
   const calculatorDir = useTheme().direction;
   const [currency, setCurrency] = React.useState("دلار آمریکا");
 
@@ -44,24 +45,23 @@ function Calculator() {
       sx={{
         position: "relative",
         overflow: "hidden",
-        display: "flex",
+        display: where ? {xs:'flex',sm:'none',md:'none'} : {xs:'none',sm:'flex',md:'flex'},
         direction:'ltr',
         flexDirection: "column",
         justifyContent: "center",
         padding: "24px 16px",
         gap: "10px",
         width: "100%",
-        border: "1px solid gray",
-        backdropFilter: "blur(24px)",
-        borderRadius: "16px",
-        mt:3
+        borderRadius: "8px",
+        mt:3,
+        padding:'10px'
       }}
     >
-      <Typography variant="subtitle" color="text.tritary">
-        قیمت لحظه ای تتر در ویولا
+      <Typography variant="subtitle" color= { where ?  "text.primary" : "text.tritary"}>
+      تبدیل لحظه‌ای قیمت ارز‌ها
       </Typography>
 
-      <Box sx={{ display: "flex", gap: "4px" }}>
+      <Box sx={{ display: "flex", gap: "4px"  }} mb="12px">
         <TextField
           id="outlined-textarea"
           placeholder="مقدار مورد نظر خود را وارد کنید"
@@ -72,11 +72,7 @@ function Calculator() {
               border: "none",
               height: "60px",
               maxHeight: "60px",
-              background:
-                "linear-gradient(93.8deg, rgba(255, 255, 255, 0.24) -37.53%, rgba(255, 255, 255, 0.24) -37.51%, rgba(255, 255, 255, 0.08) 133.93%)",
-            },
-            "& .MuiInputBase-input": {
-              color: "white",
+              background:"#F4F4F4",
             },
           }}
         />
@@ -97,13 +93,8 @@ function Calculator() {
             "& .MuiInputBase-root": {
               height: "60px",
               maxHeight: "60px",
-              color: "white",
-              background:
-                "linear-gradient(93.8deg, rgba(255, 255, 255, 0.24) -37.53%, rgba(255, 255, 255, 0.24) -37.51%, rgba(255, 255, 255, 0.08) 133.93%)",
-            },
-            "& .MuiSvgIcon-root": {
-              color: "white",
-            },
+              background:"#F4F4F4",
+            }
           }}
         >
           {currencies.map((option) => (
@@ -153,12 +144,8 @@ function Calculator() {
             "& .MuiInputBase-root": {
               height: "60px",
               maxHeight: "60px",
-              background:
-                "linear-gradient(93.8deg, rgba(255, 255, 255, 0.24) -37.53%, rgba(255, 255, 255, 0.24) -37.51%, rgba(255, 255, 255, 0.08) 133.93%)",
-            },
-            "& .MuiInputBase-input": {
-              color: "white",
-            },
+              background:"#F4F4F4",
+            }
           }}
         />
         <Box
@@ -171,9 +158,9 @@ function Calculator() {
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
-            color: "text.tritary",
             fontSize: { xs: "10px", md: "1rem" },
-            background: 'linear-gradient(93.8deg, rgba(255, 255, 255, 0.24) -37.53%, rgba(255, 255, 255, 0.24) -37.51%, rgba(255, 255, 255, 0.08) 133.93%)',
+            background: '#F4F4F4',
+            color:'primary.main',
           }}
         >
           <Box
@@ -199,14 +186,14 @@ function Calculator() {
           </Box>
         </Box>
       </Box>
-      <Button
+      {/* <Button
                 sx={{ my: 3, color: "#390CA2",background:"#F6F7F6",":hover": {
                   color:'#fff'
                 } }}
                 variant="contained"
               >
                 ثبت سفارش
-              </Button>
+              </Button> */}
     </Box>
   );
 }
