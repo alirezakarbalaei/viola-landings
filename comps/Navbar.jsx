@@ -50,8 +50,8 @@ function ElevationScroll(props) {
   } = {
     fadeIn: "0.3s ease-in",
     fadeOut: "0.3s ease-out",
-    bgColorBefore: "#6A1B9A",
-    bgColorAfter: "#6A1B9A",
+    bgColorBefore: "#673ab7",
+    bgColorAfter: "#673ab7",
     textColorBefore: "#fff",
     textColorAfter: "#fff",
     ...props,
@@ -122,15 +122,13 @@ function Navbar(props) {
             <Box
               variant="h6"
               component="div"
-              sx={{ flexGrow: 1, display: { sm: "flex", md: "none" } }}
+              sx={{ flexGrow: 1, display: { xs:'flex',sm: "flex", md: "none" },alignItems: "center" }}
             >
               {/* mobile logo place */}
-              <Image
-                src="/assets/logo/colorful-logo.svg"
-                alt="Picture of the author"
-                width={30}
-                height={30}
-              />
+              <AccountCircleOutlinedIcon sx={{ mx: 1, color: "primary.light" }} />
+              <HeadsetMicOutlinedIcon sx={{ mx: 1, color: "primary.light" }} />
+              {/* <SearchIcon sx={{ mx: 3, color: "primary.light" }} /> */}
+              <SearchOutlinedIcon sx={{ mx: 1, color: "primary.light" }} />
             </Box>
 
             {/* this box is for user profile and search btns */}

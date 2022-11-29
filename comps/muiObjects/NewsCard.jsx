@@ -5,77 +5,160 @@ import CardActions from "@mui/material/CardActions";
 import CardContent from "@mui/material/CardContent";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
+import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
+import Avatar from "@mui/material/Avatar";
+import Stack from "@mui/material/Stack";
 
-function NewsCard({ children, title }) {
+function NewsCard({
+  children,
+  title,
+  tags,
+  publisherName,
+  publisherPic,
+  publishedDate,
+  views,
+}) {
   return (
     <Card
       sx={{
         position: "relative",
         overflow: "hidden",
-        borderRadius: "8px",
+        borderRadius: "10px",
         display: "flex",
-        flexDirection: "row",
+        flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
-        m:2,
-        height: { xs: "200px", sm: "200px", md: "180px" },
-        maxHeight: "211px",
-        width: { xs: "148px", sm: "190px", md: "401px" },
-        minWidth: { sm: "240px", md: "401px" },
+        m: 2,
+        height: { xs: "383px", sm: "383px", md: "481px" },
+        maxHeight: "481px",
+        width: { xs: "210px", sm: "210px", md: "290px", lg:'360px' },
+        maxWidth: { sm: "210px", md: "481px" },
         fontSize: { sx: "14px" },
         transition: "1s",
-        boxShadow: "3px 3px 10px rgba(0, 0, 0, 0.1)",
         ":hover": {
           cursor: "pointer",
-          boxShadow: "1px 2px 10px black",
+          boxShadow: "3px 1px 10px 3px #c7c7c76e",
           zIndex: "1",
         },
       }}
     >
-      <CardContent
+      <Box
         sx={{
-          height: "300%",
-          width: "30%",
-          background: "#F8F8F8",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          // width: {xs:"130px",sm:"200px",md:"240px"},
+          position: "relative",
+          height: "50%",
+          width: "100%",
+          background: "orange",
         }}
       >
-        <Box sx={{ position: "relative" }}>{children}</Box>
-      </CardContent>
+        {/* this is tag box */}
+        <Box sx={{ position: "absolute", top: "20px" }}>
+          {tags.map((tag, index) => (
+            <span
+              style={{
+                margin: "10px 17px",
+                background: "#FFFFFF",
+                borderRadius: "8px",
+                padding: "5px",
+                height: "35px",
+                maxHeight: "35px",
+              }}
+            >
+              {tag}
+            </span>
+          ))}
+        </Box>
+
+        {/* this publisher box */}
+        <Box
+          sx={{
+            position: "absolute",
+            display: "flex",
+            flexDirection: "row-reverse",
+            alignItems: "center",
+            bottom: "-35px",
+            right: "17px",
+            fontWeight: "500",
+            fontSize: "18px",
+          }}
+        >
+          <Avatar
+            alt="Remy Sharp"
+            sx={{
+              position: "relative",
+              zIndex: "2",
+              width: "69px",
+              height: "69px",
+            }}
+            src={publisherPic}
+          />
+
+{/* this box connect publisher name to the publisher picture */}
+          <Box
+            sx={{
+              position:'absolute',
+              right:'40px',
+              height: "35px",
+              background: "#ffc23d",
+              color: "#fff",
+              fontSize: "18px",
+              height: "42px",
+              lineHeight: "42px",
+              width: "16px",
+              textAlign: "center",
+              pl: 2,
+            }}
+          >
+          </Box>
+          <Typography
+            variant="p"
+            sx={{
+              height: "35px",
+              borderRadius: "8px 0 0 8px",
+              background: "#ffc23d",
+              color: "#fff",
+              fontSize: "18px",
+              height: "42px",
+              lineHeight: "42px",
+              width: "146px",
+              textAlign: "center",
+              pl: 2,
+            }}
+          >
+            {publisherName}
+          </Typography>
+        </Box>
+
+        {/* this is image box */}
+        <Box sx={{ height: "100%" }}>{children}</Box>
+      </Box>
 
       <CardContent
         sx={{
           position: "relative",
-          width: "100%",
           height: "90%",
-          display:'flex',
-          flexDirection:'column',
-          justifyContent:'space-between'
+          width:'100%',
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-around",
         }}
       >
         <Typography
           variant="p"
           sx={{
-            fontWeight: "500",
-            color:'#000000',
-            fontSize: { xs: "18px", md: "24px" },
+            color: "#000000",
+          px:'17px',
+
+            fontSize: { xs: "18px", md: "20px" },
           }}
         >
           {title}
         </Typography>
-        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <Typography variant="p">شروع قیمت از</Typography>
-          <Typography variant="p">۳۰۰.۰۰۰ تومن</Typography>
-        </Box>
-        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <Typography variant="p">سود شما از خرید</Typography>
-          <Typography variant="p" sx={{color:'#7A00D9', fontFamily:'normal'}} >UAED 10</Typography>
-        </Box>
-        <Box sx={{display:'flex',justifyContent:'flex-end',width:'100%'}} >
-        <Button sx={{ background: "#FFC23D", width:'131px', fontWeight:'500' }}>شارژ اکانت</Button>
+        <Box sx={{ display: "flex",padding:'17px', justifyContent: "space-between", mb: -8}}>
+          <Typography variant="p">{publishedDate}</Typography>
+          <Typography sx={{ display: "flex" }} variant="p">
+            <VisibilityOutlinedIcon sx={{ mx: "8px", color: "#969696" }} />
+            {views}
+          </Typography>
         </Box>
       </CardContent>
     </Card>

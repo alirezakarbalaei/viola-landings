@@ -23,6 +23,7 @@ export default function UserExperience() {
     <>
     <Typography variant="h5" textAlign='center' sx={{mb:10}} color="text.primary" >کاربران ویولا چه می گویند؟</Typography>
       <Swiper
+      style={{width:'100%'}}
         effect={"coverflow"}
         grabCursor={true}
         centeredSlides={true}

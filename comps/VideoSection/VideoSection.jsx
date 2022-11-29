@@ -41,7 +41,7 @@ function VideoSection() {
   return (
     <Grid container sx={{my:15}}>
  
-      <Grid item sx={{width: "100%",gap:'10px',display:'flex',flexDirection:'column',borderRadius:'15px',position:'relative', overflow:'hidden',background:'red' }} xs={12} sm={12} md={6} lg={6}>
+      <Grid item sx={{width: "100%",gap:'10px',display:'flex',flexDirection:'column',borderRadius:'15px',position:'relative', overflow:'hidden',justifyContent:'center' }} xs={12} sm={12} md={6} lg={6}>
       <Plyr {...plyrProps} />
       </Grid>
       <Grid item sx={{ width: "100%",gap:'10px',display:'flex',flexDirection:'column',px:3 }} xs={12} sm={12} md={6} lg={6}>

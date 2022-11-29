@@ -87,18 +87,20 @@ function HeroHeader() {
   ]
   
   return (
-    <Box
+    
+      <Box
       sx={{
         position:'relative',
         // height: "90vh",
         px:'71px',
-        pb:'100px',
+        pb:'10px',
         boxShadow:'3px 3px 50px 3px rgba(0, 0, 0, 0.15)'
       }}
       style={{
-        background:"#6A1B9A",
+        background:"#673ab7",
       }}
     >
+        <Container maxWidth='xl' >
         <Grid
           container
           sx={{
@@ -110,6 +112,7 @@ function HeroHeader() {
             alignItems: { sm: "space-between", md: "center" },
             height: { xs: "auto", sm: "auto", md: "80vh" },
           }}
+          spacing={5}
         >
           <Grid
             item
@@ -136,6 +139,8 @@ function HeroHeader() {
                 display: { xs: "flex", sm: "flex", md: "none" },
                 flexDirection: "column",
                 alignItems: "center",
+                justifyContent:'center',
+                textAlign:'center',
                 my: 2,
               }}
             >
@@ -155,9 +160,10 @@ function HeroHeader() {
             </Box>
             <Grid container>
               {headerCards.map((headerCard,index) => (
-                <Grid item md={3} xs={3} sx={{
+                <Grid item xs={4} sm={2} md={4} lg={3}  sx={{
                   display:'flex',
-                  justifyContent:'center'
+                  justifyContent:'center',
+                  alignItems:'center',
                 }}>
                   <img style={{width:lessThanMid ? '74px' : '131px',height:'131px'}} src={headerCard.src} key={index} alt="" />
                 </Grid>
@@ -188,7 +194,7 @@ function HeroHeader() {
               src="/assets/header/heroHeader-logo.svg"
               alt=""
             />
-              <Typography my={3} variant="h5" color="text.tritary">
+              <Typography my={1} variant="h5" color="text.tritary">
               ویولا، امن‌ترین راهکار پرداخت ارزی
               </Typography>
             </Box>
@@ -199,7 +205,7 @@ function HeroHeader() {
          {/* end header information in desktop mode */}
       <Box sx={{
                 position:'absolute',
-                bottom:'-5%',
+                bottom:'-4%',
                 display:{xs:'none',sm:'none',md:'none',lg:'flex'},
                 width:'100%',
                 left:'0',
@@ -207,24 +213,30 @@ function HeroHeader() {
                 flexDirection:'row',
                 justifyContent:'space-around',
                 alignItems:'center',
-                fontSize:'1.2rem',
-                fontWeight:'bold'   
+                fontSize:'18px',
+                fontWeight:'500',
                 }} >
 
                   {overlayCards.map((overlayCard, index) => (
 
-                <Box key={index} sx={{
-                  background:'#FFC23D',
+                <Button variant='contained' key={index} sx={{
+                  background: '#ffe259',
+                  background: '-webkit-linear-gradient(to left, #ffe259, #ffa751)',
+                  background: 'linear-gradient(to right, #ffe259, #ffa751)',
+                 position:'relative',
                   borderRadius:'15px',
                   width:'284px',
-                  height:'78px',
+                  height:'68px',
+                  color:'#555555',
                   display:'flex',
+                  fontSize:{xs:'12px',md:'18px'},
                   justifyContent:'center',
                   alignItems:'center',
-                  boxShadow: '3px 3px 30px rgba(0, 0, 0, 0.15)'
+                  boxShadow: '3px 3px 30px rgba(0, 0, 0, 0.15)',
                   }}>
                     {overlayCard.value}
-                </Box>
+                 <img style={{margin:'0 13px'}} src="/assets/header/leftArrow.svg" alt="" />
+                </Button>
                   ))}
                 
       </Box>
@@ -238,27 +250,31 @@ function HeroHeader() {
         flexDirection:'row',
         justifyContent:'space-around',
         alignItems:'center',
-        fontSize:'1.2rem',
-        fontWeight:'bold' 
+        fontSize:'18px',
+        fontWeight:'500'
       }}  >
         
 
-        <Box sx={{
-                  background:'#FFC23D',
+        <Button variant='contained' sx={{
+                    background: '#ffe259',
+                    background: '-webkit-linear-gradient(to right, #ffe259, #ffa751)',
+                    background: 'linear-gradient(to right, #ffe259, #ffa751)',
                   borderRadius:'15px',
                   width:'284px',
-                  height:'78px',
+                  height:'68px',
                   display:'flex',
                   justifyContent:'center',
                   alignItems:'center',
-                  boxShadow: '3px 3px 30px rgba(0, 0, 0, 0.15)'
+                  boxShadow: '3px 3px 30px rgba(0, 0, 0, 0.15)',
+                  color:'#555555'
                   }}>
                  همه سرویس‌ها
                  <img style={{margin:'0 13px'}} src="/assets/header/leftArrow.svg" alt="" />
-                </Box>
+                </Button>
 
 
       </Box>
+      </Container>
     </Box>
   );
 }

@@ -6,9 +6,8 @@ import Container from '@mui/material/Container';
 import HeroHeader from '../comps/HeroHeader'
 import Services from '../comps/Services'
 import VideoSection from '../comps/VideoSection'
-import WhyViola from '../comps/WhyViola'
-import DownloadApp from '../comps/DownloadApp'
-import Faq from '../comps/Faq';
+import Invitation from '../comps/Invitation'
+import FreeConsultation from '../comps/FreeConsultation';
 import UserExperience from '../comps/UserExperience';
 import News from '../comps/News';
 import LandingCalc from '../comps/LandingClac'
@@ -32,17 +31,16 @@ export default function Home() {
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <HeroHeader handleMouseIcon={handleMouseIcon} />
-      <Container  maxWidth='47px'>
+      <Container  maxWidth='xl'>
       <LandingCalc/>
       <Services scrollToRef={scrollToRef} />
       <PopularProducts/>
       <VideoSection />
-      <WhyViola />
       <News />
-      <DownloadApp />
-      <Faq />
+      <FreeConsultation />
       <UserExperience />
       </Container>
+      <Invitation />
     </>
   )
 }

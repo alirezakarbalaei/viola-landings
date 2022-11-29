@@ -21,12 +21,6 @@ function PopularProducts() {
       profit: "32",
     },
     {
-      title: "اکانت ادوبی",
-      imgSrc: '/assets/header/adobe.svg"',
-      basePrice: "300000",
-      profit: "10",
-    },
-    {
       title: "شارژ اکانت ترندیول",
       imgSrc: "/assets/header/trendyol.svg",
       basePrice: "100000",
@@ -61,17 +55,17 @@ function PopularProducts() {
         محصولات پر مخاطب
       </Typography>
       <Swiper
-        // sx={{ my: 5, width: "100%" }}
-        spaceBetween={400}
-        slidesPerView={lessThanMd ? 1 : 4}
+      spaceBetween={lessThanMd? lessThanSm ? 300 : 200 : 420}
+        style={{width:'100%'}}
+        slidesPerView={lessThanMd? lessThanSm ? 1 : 2 : 4}
         onSlideChange={() => console.log("slide change")}
-        onSwiper={(swiper) => console.log(swiper)}
         navigation={lessThanMd ? true : false}
+        className="mySwiper"
       >
-        {popularProducts.map((popularProducts, index) => (
-          <SwiperSlide  key={index} >
-            <PopularProductsCard title={popularProducts.title}>
-              <img width={lessThanSm ? '55px' : '114px'} src={popularProducts.imgSrc} alt="" />
+        {popularProducts.map((popularProduct, index) => (
+          <SwiperSlide key={index} style={{padding:'20px auto',display:'flex', justifyContent: lessThanSm? 'center' : null }} >
+            <PopularProductsCard title={popularProduct.title}>
+              <img width={lessThanMd ? '75px' : '114px'} src={popularProduct.imgSrc} alt={popularProduct.title} />
             </PopularProductsCard>
           </SwiperSlide>
         ))}

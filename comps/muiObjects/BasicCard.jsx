@@ -21,10 +21,9 @@ export default function BasicCard({ children, title }) {
         m:2,
         height:{xs:"200px",sm:'268px',md:"268px",lg:"268px"},
         maxHeight:"211px",
-        width:{xs:"148px",sm:"190px",md:"209px",lg:'208px'},
+        width:{xs:"128px",sm:"190px",md:"209px",lg:'208px'},
         minWidth:{sm:"240px",md:"180px",lg:'208px'},
         fontWeight:'700',
-        fontSize:{sx:"14px"},
         transition:'1s',
       }}
     >
@@ -49,7 +48,7 @@ export default function BasicCard({ children, title }) {
         <Box>{children}</Box>
       </CardContent>
       </CardContent>
-      <Typography sx={{ textAlign: "center", my: 2 }}>{title}</Typography>
+      <Typography variant='p' sx={{ textAlign: "center", my: 2, fontSize:{xs:'14px',sm:'18px'} }}>{title}</Typography>
     </Card>
   );
 }
