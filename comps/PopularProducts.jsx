@@ -3,7 +3,7 @@ import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import BasicCard from "./muiObjects/BasicCard";
-import PopularProductsCard from "./muiObjects/PopularProsuctsCard";
+import PopularProductsCard from "./muiObjects/PopularProductsCard";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { useTheme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";

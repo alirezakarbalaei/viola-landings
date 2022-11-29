@@ -6,7 +6,7 @@ import CardContent from "@mui/material/CardContent";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 
-function PopularProsuctsCard({ children, title }) {
+function NewsCard({ children, title }) {
   return (
     <Card
       sx={{
@@ -82,4 +82,4 @@ function PopularProsuctsCard({ children, title }) {
   );
 }
 
-export default PopularProsuctsCard;
+export default NewsCard;

@@ -10,7 +10,7 @@ import WhyViola from '../comps/WhyViola'
 import DownloadApp from '../comps/DownloadApp'
 import Faq from '../comps/Faq';
 import UserExperience from '../comps/UserExperience';
-import MiddleCards from '../comps/MiddleCards';
+import News from '../comps/News';
 import LandingCalc from '../comps/LandingClac'
 import PopularProducts from '../comps/PopularProducts';
 
@@ -38,7 +38,7 @@ export default function Home() {
       <PopularProducts/>
       <VideoSection />
       <WhyViola />
-      <MiddleCards />
+      <News />
       <DownloadApp />
       <Faq />
       <UserExperience />
