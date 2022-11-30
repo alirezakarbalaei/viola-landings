@@ -55,6 +55,7 @@ function PopularProducts() {
         محصولات پر مخاطب
       </Typography>
       <Swiper
+         grabCursor={true}
       spaceBetween={lessThanMd? lessThanSm ? 300 : 200 : 420}
         style={{width:'100%'}}
         slidesPerView={lessThanMd? lessThanSm ? 1 : 2 : 4}

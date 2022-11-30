@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 // Import Swiper React components
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Paper } from "@mui/material";
@@ -8,7 +8,6 @@ import Divider from "@mui/material/Divider";
 import { useTheme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
 
-
 // Import Swiper styles
 import "swiper/css";
 import "swiper/css/effect-coverflow";
@@ -17,53 +16,98 @@ import "swiper/css/navigation";
 import { EffectCoverflow, Navigation } from "swiper";
 
 export default function UserExperience() {
-  let currentBreakPoint = useTheme()
-  let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down('md'))
+  let currentBreakPoint = useTheme();
+  let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
+
+  // store swiper instance
+  const [swiper, setSwiper] = useState(null);
+
+  const slideTo = (index) => swiper.slideTo(index);
+  console.log("swiper test: ", swiper);
+
+  const usersDetail = [
+    {
+      userName: 'علی رضایی"',
+      userPic: "/assets/dummyPics/11.jpg",
+      userComment:"لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است",
+      jobField: "مدیریت مجموعه ایکس",
+    },
+    {
+      userName: "هُرمز شاهی",
+      userPic: "/assets/dummyPics/22.jpg",
+      userComment:"لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است",
+      jobField: "مدیریت مجموعه ایکس",
+    },
+    {
+      userName: "هومن علی‌زمانی",
+      userPic: "/assets/dummyPics/33.jpg",
+      userComment:"لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز",
+      jobField: "مدیریت مجموعه ایکس",
+    },
+    {
+      userName: "فرهاد خدادادی",
+      userPic: "/assets/dummyPics/44.jpg",
+      userComment:
+        "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط",
+      jobField: "مدیریت مجموعه ایکس",
+    },
+    {
+      userName: "فریبرز خمسه",
+      userPic: "/assets/dummyPics/55.jpg",
+      userComment:
+        "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است.",
+      jobField: "مدیریت مجموعه ایکس",
+    },
+  ];
+
   return (
     <>
-    <Typography variant="h5" textAlign='center' sx={{mb:10}} color="text.primary" >کاربران ویولا چه می گویند؟</Typography>
+      <Typography
+        variant="h5"
+        textAlign="center"
+        sx={{ mt: 10, color: "#7A00D9", fontWeight: "700" }}
+        color="text.primary"
+      >
+        دیگران درباره ویولا چه می‌گویند؟
+      </Typography>
       <Swiper
-      style={{width:'100%'}}
-        effect={"coverflow"}
+      spaceBetween={40}
+        style={{ width: "100%", padding: "100px" }}
         grabCursor={true}
         centeredSlides={true}
-        // spaceBetween={200}
-        slidesPerView={lessThanMd ? 1 : 2}
-        initialSlide={2}
-        loop={true}
+        slidesPerView={lessThanMd ? 1 : 3}
+        initialSlide={1}
+        // loop={true}
         autoplay={{
           delay: 500,
-          disableOnInteraction: false
-      }}
-        coverflowEffect={{
-          rotate: 0, // Slide rotate in degrees
-          stretch: 30, // Stretch space between slides (in px)
-          depth: 100, // Depth offset in px (slides translate in Z axis)
-          modifier: 4, // Effect multipler
-          slideShadows: true ,// Enables
+          disableOnInteraction: false,
         }}
         // pagination={true}
         navigation={true}
         modules={[EffectCoverflow, Navigation]}
-        className="mySwiper"
+        onSlideChange={(e) => {
+          console.log(e.activeIndex);
+        }}
+        className="userExperience"
       >
-        <SwiperSlide>
-          <CommentCard avatar="/assets/users/1.jpg" comment="با سلام دوستان تیم ویولا در خرید شخصی خودم ظرف کمتر از ده دقیقه بدون وقفه خرید را انجام داد. اعتماد به مشتری و رضایت مشتری و احترام به مشتری اصول ویولا است . " />
-        </SwiperSlide>
-        <SwiperSlide>
-          <CommentCard avatar="/assets/users/2.jpg" comment="با سلام دوستان تیم ویولا در خرید شخصی خودم ظرف کمتر از ده دقیقه بدون وقفه خرید را انجام داد. اعتماد به مشتری و رضایت مشتری و احترام به مشتری اصول ویولا است . " />
-        </SwiperSlide>
-        <SwiperSlide>
-          <CommentCard avatar="/assets/users/3.jpg" comment="با سلام دوستان تیم ویولا در خرید شخصی خودم ظرف کمتر از ده دقیقه بدون وقفه خرید را انجام داد. اعتماد به مشتری و رضایت مشتری و احترام به مشتری اصول ویولا است . " />
-        </SwiperSlide>
-        <SwiperSlide>
-          <CommentCard avatar="/assets/users/3.jpg" comment="با سلام دوستان تیم ویولا در خرید شخصی خودم ظرف کمتر از ده دقیقه بدون وقفه خرید را انجام داد. اعتماد به مشتری و رضایت مشتری و احترام به مشتری اصول ویولا است . " />
-        </SwiperSlide>
-        <SwiperSlide>
-          <CommentCard avatar="/assets/users/3.jpg" comment="با سلام دوستان تیم ویولا در خرید شخصی خودم ظرف کمتر از ده دقیقه بدون وقفه خرید را انجام داد. اعتماد به مشتری و رضایت مشتری و احترام به مشتری اصول ویولا است . " />
-        </SwiperSlide>
-
-
+        {usersDetail.map((userDetail, index) => (
+          <SwiperSlide
+            key={index}
+            style={{
+              boxShadow: "2px 2px 20px rgba(0, 0, 0, 0.1)",
+              background:'#FFFFFF',
+              borderRadius: "15px",
+              filter: " blur(2px)",
+            }}
+          >
+            <CommentCard
+              userName={userDetail.userName}
+              userPic={userDetail.userPic}
+              userComment={userDetail.userComment}
+              jobField={userDetail.jobField}
+            />
+          </SwiperSlide>
+        ))}
       </Swiper>
     </>
   );

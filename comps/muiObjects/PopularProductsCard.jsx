@@ -27,7 +27,6 @@ function PopularProductsCard({ children, title }) {
         transition: "1s",
         boxShadow: "3px 3px 10px rgba(0, 0, 0, 0.1)",
         ":hover": {
-          cursor: "pointer",
           boxShadow: "1px 2px 10px black",
           zIndex: "1",
         },

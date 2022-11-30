@@ -34,7 +34,7 @@ export default function Services({scrollToRef}) {
   return (
     <Box ref={scrollToRef} sx={{ mt: 18, mb:5,width:"100%"}}>
       <Typography variant="h4" sx={{ textAlign: "center", mb: 3, fontWeight:'700' }} color="text.primary" >
-      با ویولا، خدمات ارزی تو مشتته
+      با ویولا، خدمات ارزی تو 
       </Typography>
       <Grid  container sx={{display:"flex",justifyContent:"center"}}>
 

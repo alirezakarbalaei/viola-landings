@@ -1,10 +1,14 @@
 .swiper {
-    width: 80%;
-    padding-top: 50px;
-    padding-bottom: 50px;
+    width: 100%;
+    padding: 100px auto;
   }
   
  
-  
+  .userExperience .swiper-slide {
+    transition:0.5s;
+  }
 
-  
+.userExperience .swiper-slide-active {
+filter:blur(0) !important;
+z-index: 2;
+}

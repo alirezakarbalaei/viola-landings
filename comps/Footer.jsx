@@ -24,7 +24,7 @@ const Item = styled(Paper)(({ theme }) => ({
 function Footer() {
   const footerDirection = useTheme().direction;
   return (
-    <Box sx={{ px: "40px", mt: "100px", textAlign: "right",background:'#282828' }}>
+    <Box sx={{ px: "40px", mt: "", textAlign: "right",background:'#282828' }}>
       <Grid container>
         {/* this grid is for subscribe textfield */}
         <Grid item sx={{display:'flex',flexDirection:'column', gap:'22px',my:3,alignItems:{xs:'center',sm:'center',md:'flex-start',lg:"flex-start"}}} xs={12} md={6}>

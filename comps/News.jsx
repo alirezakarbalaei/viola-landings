@@ -44,7 +44,7 @@ function News() {
     {
       postThumbnail: "/assets/dummyPics/4.jpg",
       tags: ["پایداری", "امنیت"],
-      postTitle: "",
+      postTitle: "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ",
       publisherName: "فرهاد خدادادی",
       publisherPic: "/assets/dummyPics/44.jpg",
       publishedDate: "1401/9/05",
@@ -53,7 +53,7 @@ function News() {
     {
       postThumbnail: "/assets/dummyPics/5.jpg",
       tags: ["مارکتینگ", "ارز دیجیتال"],
-      postTitle: "",
+      postTitle: "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ",
       publisherName: "فریبرز خمسه",
       publisherPic: "/assets/dummyPics/55.jpg",
       publishedDate: "1401/5/30",
@@ -61,7 +61,7 @@ function News() {
     },
   ];
   return (
-    <Box sx={{ mt: 18, mb: 5, width: "100%" }}>
+    <Box sx={{ mb: 5, width: "100%" }}>
       <Typography
         variant="h5"
         sx={{ mb: 3, fontWeight: "500" }}
@@ -71,7 +71,7 @@ function News() {
       </Typography>
       <Swiper
         style={{width:'100%',background:'#fff'}}
-        spaceBetween={lessThanMd ? 200 : -300}
+        spaceBetween={lessThanMd ? 200 : -200}
         slidesPerView={lessThanMd ? 3 : 3}
         onSlideChange={() => console.log("slide change")}
         onSwiper={(swiper) => console.log(swiper)}
