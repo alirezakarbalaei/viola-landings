@@ -34,7 +34,7 @@ function PopularProductsCard({ children, title }) {
     >
       <CardContent
         sx={{
-          height: "300%",
+          height: "100%",
           width: "30%",
           background: "#F8F8F8",
           display: "flex",
@@ -57,11 +57,11 @@ function PopularProductsCard({ children, title }) {
         }}
       >
         <Typography
-          variant="p"
+          variant="cardHeader"
           sx={{
             fontWeight: "500",
             color:'#000000',
-            fontSize: { xs: "18px", md: "24px" },
+            my:2
           }}
         >
           {title}

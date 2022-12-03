@@ -92,15 +92,11 @@ function HeroHeader() {
       sx={{
         position:'relative',
         // height: "90vh",
-        px:'71px',
-        pb:'10px',
-        boxShadow:'3px 3px 50px 3px rgba(0, 0, 0, 0.15)'
-      }}
-      style={{
+        boxShadow:'3px 3px 50px 3px rgba(0, 0, 0, 0.15)',
         background:"#673ab7",
       }}
     >
-        <Container maxWidth='xl' >
+        <Container maxWidth='xl' sx={{position:'relative'}} >
         <Grid
           container
           sx={{
@@ -144,7 +140,7 @@ function HeroHeader() {
                 my: 2,
               }}
             >
-              <Typography variant="h6" color="text.tritary">
+              <Typography variant="h1" color="text.tritary">
               ویولا، امن‌ترین راهکار پرداخت ارزی
               </Typography>
               <Typography variant="subtitle" color="text.tritary" mt={2}>
@@ -158,14 +154,14 @@ function HeroHeader() {
                 ثبت سفارش
               </Button> */}
             </Box>
-            <Grid container>
+            <Grid container sx={{width:'100%'}}>
               {headerCards.map((headerCard,index) => (
-                <Grid item xs={4} sm={2} md={4} lg={3}  sx={{
+                <Grid item xs={3} sm={2} md={3} lg={3}  sx={{
                   display:'flex',
                   justifyContent:'center',
                   alignItems:'center',
                 }}>
-                  <img style={{width:lessThanMid ? '74px' : '131px',height:'131px'}} src={headerCard.src} key={index} alt="" />
+                  <img style={{width:lessThanMid ? '74px' : '111px',height:'131px'}} src={headerCard.src} key={index} alt="" />
                 </Grid>
               ))
               }
@@ -177,7 +173,7 @@ function HeroHeader() {
           </Grid>
           <Grid
             item
-            sx={{ direction: heroDirection === "rtl" ? "rtl" : "ltr" }}
+            sx={{ direction: heroDirection === "rtl" ? "rtl" : "ltr",position:'relative',mb:{xs:10,} }}
             xs={12}
             md={6}
           >
@@ -194,7 +190,7 @@ function HeroHeader() {
               src="/assets/header/heroHeader-logo.svg"
               alt=""
             />
-              <Typography my={1} variant="h5" color="text.tritary">
+              <Typography my={1} variant="h1" color="text.tritary">
               ویولا، امن‌ترین راهکار پرداخت ارزی
               </Typography>
             </Box>
@@ -205,7 +201,7 @@ function HeroHeader() {
          {/* end header information in desktop mode */}
       <Box sx={{
                 position:'absolute',
-                bottom:'-4%',
+                bottom:'-30px',
                 display:{xs:'none',sm:'none',md:'none',lg:'flex'},
                 width:'100%',
                 left:'0',
@@ -225,11 +221,12 @@ function HeroHeader() {
                   background: 'linear-gradient(to right, #ffe259, #ffa751)',
                  position:'relative',
                   borderRadius:'15px',
-                  width:'284px',
-                  height:'68px',
+                  width:'264px',
+                  height:'60px',
                   color:'#555555',
                   display:'flex',
-                  fontSize:{xs:'12px',md:'18px'},
+                  fontSize:{xs:'12px',md:'16px'},
+                  fontWeight:'600',
                   justifyContent:'center',
                   alignItems:'center',
                   boxShadow: '3px 3px 30px rgba(0, 0, 0, 0.15)',
@@ -242,7 +239,7 @@ function HeroHeader() {
       </Box>
       <Box  sx={{
         position:'absolute',
-        bottom:'-5%',
+        bottom:'-30px',
         display:{xs:'flex',sm:'flex',md:'flex',lg:'none'},
         width:'100%',
         left:'0',
@@ -250,7 +247,6 @@ function HeroHeader() {
         flexDirection:'row',
         justifyContent:'space-around',
         alignItems:'center',
-        fontSize:'18px',
         fontWeight:'500'
       }}  >
         
@@ -260,8 +256,8 @@ function HeroHeader() {
                     background: '-webkit-linear-gradient(to right, #ffe259, #ffa751)',
                     background: 'linear-gradient(to right, #ffe259, #ffa751)',
                   borderRadius:'15px',
-                  width:'284px',
-                  height:'68px',
+                  width:'264px',
+                  height:'60px',
                   display:'flex',
                   justifyContent:'center',
                   alignItems:'center',

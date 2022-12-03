@@ -62,7 +62,7 @@ function FreeConsultation() {
       }}
     >
       <Grid item xs={12} sm={12} md={6}>
-        <Box sx={{ height: "490px" }}>
+        <Box sx={{ height: "100%" }}>
           <img
             width="100%"
             height="100%"
@@ -109,7 +109,7 @@ function FreeConsultation() {
             </Box>
           ) )}
           </Box>
-          <Typography variant="h5" sx={{fontSize:{xs:'16px', sm:'16px',ms:'20px',lg:'20px'}}} >
+          <Typography variant="h1" >
           ۷ روز هفته ۲۴ ساعته پاسخ‌گوی شما هستیم
           </Typography>
         </Box>

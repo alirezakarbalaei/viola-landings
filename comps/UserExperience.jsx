@@ -72,7 +72,7 @@ export default function UserExperience() {
       </Typography>
       <Swiper
       spaceBetween={40}
-        style={{ width: "100%", padding: "100px" }}
+        style={{ width: "100%", padding: "100px 0" }}
         grabCursor={true}
         centeredSlides={true}
         slidesPerView={lessThanMd ? 1 : 3}

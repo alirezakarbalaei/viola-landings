@@ -46,10 +46,10 @@ function PopularProducts() {
       },
   ];
   return (
-    <Box sx={{ mt: 18, mb: 5, width: "100%" }}>
+    <Box sx={{ mt: 9, mb: 5, width: "100%" }}>
       <Typography
-        variant="h5"
-        sx={{ mb: 3, fontWeight: "500" }}
+        variant="h1"
+        sx={{ mb: 3}}
         color="text.primary"
       >
         محصولات پر مخاطب

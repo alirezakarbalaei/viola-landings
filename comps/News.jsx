@@ -11,7 +11,10 @@ import useMediaQuery from "@mui/material/useMediaQuery";
 function News() {
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
+  let upThanLg = useMediaQuery(currentBreakPoint.breakpoints.up("lg"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
+  console.log('md in news:', lessThanMd)
+  console.log('sm in news:', lessThanSm)
 
   const newsPosts = [
     {
@@ -63,16 +66,16 @@ function News() {
   return (
     <Box sx={{ mb: 5, width: "100%" }}>
       <Typography
-        variant="h5"
-        sx={{ mb: 3, fontWeight: "500" }}
+        variant="h1"
+        sx={{ mb: 3 }}
         color="text.primary"
       >
          اخبار دنیای پرداخت ارزی 
       </Typography>
       <Swiper
         style={{width:'100%',background:'#fff'}}
-        spaceBetween={lessThanMd ? 200 : -200}
-        slidesPerView={lessThanMd ? 3 : 3}
+        spaceBetween={lessThanMd ? lessThanSm? 130 : 100 : upThanLg ? 300 : 20}
+        slidesPerView={lessThanMd ? lessThanSm ? 2 : 3 : upThanLg ? 4 : 3}
         onSlideChange={() => console.log("slide change")}
         onSwiper={(swiper) => console.log(swiper)}
         navigation={lessThanMd ? true : false}
@@ -91,7 +94,7 @@ function News() {
               <img
                 width="100%"
                 height='100%'
-                style={{objectFit:'fit'}}
+                style={{objectFit:'cover',backgroundPosition:'center center',backgroundRepeat:'none'}}
                 src={newsPost.postThumbnail}
                 alt=""
               />

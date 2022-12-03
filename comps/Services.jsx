@@ -32,8 +32,8 @@ export default function Services({scrollToRef}) {
     },
   ]
   return (
-    <Box ref={scrollToRef} sx={{ mt: 18, mb:5,width:"100%"}}>
-      <Typography variant="h4" sx={{ textAlign: "center", mb: 3, fontWeight:'700' }} color="text.primary" >
+    <Box ref={scrollToRef} sx={{ mt: 18,width:"100%"}}>
+      <Typography variant="h1" sx={{ textAlign: "center", mb: 3 }} color="text.primary" >
       با ویولا، خدمات ارزی تو 
       </Typography>
       <Grid  container sx={{display:"flex",justifyContent:"center"}}>
@@ -41,7 +41,7 @@ export default function Services({scrollToRef}) {
         {servicesCards.map((servicesCard,index) => (
           <BasicCard title={servicesCard.title}>
               <img
-            width="100px"
+            width="90px"
             src={servicesCard.icon}
             alt=""
           />

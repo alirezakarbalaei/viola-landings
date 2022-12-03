@@ -29,14 +29,13 @@ function NewsCard({
         justifyContent: "center",
         alignItems: "center",
         m: 2,
-        height: { xs: "383px", sm: "383px", md: "481px" },
+        height: { xs: "383px", sm: "383px", md: "431px" },
         maxHeight: "481px",
         width: { xs: "210px", sm: "210px", md: "290px", lg:'360px' },
         maxWidth: { sm: "210px", md: "481px" },
         fontSize: { sx: "14px" },
         transition: "1s",
         ":hover": {
-          cursor: "pointer",
           boxShadow: "3px 1px 10px 3px #c7c7c76e",
           zIndex: "1",
         },
@@ -51,20 +50,30 @@ function NewsCard({
         }}
       >
         {/* this is tag box */}
-        <Box sx={{ position: "absolute", top: "20px" }}>
-          {tags.map((tag, index) => (
-            <span
+        <Box sx={{ position: "absolute", top: "20px",display:'flex',justifyContent:'center',alignItems:'center' }}>
+        <Typography
+         variant='tagSize'
               style={{
                 margin: "10px 17px",
                 background: "#FFFFFF",
                 borderRadius: "8px",
-                padding: "5px",
-                height: "35px",
-                maxHeight: "35px",
+                textAlign:'center'
+              }}
+            >
+              3+
+            </Typography>
+          {tags.map((tag, index) => (
+            <Typography
+            variant='tagSize'
+              style={{
+                margin: "10px 17px",
+                background: "#FFFFFF",
+                borderRadius: "8px",
+                textAlign:'center'
               }}
             >
               {tag}
-            </span>
+            </Typography>
           ))}
         </Box>
 
@@ -116,10 +125,10 @@ function NewsCard({
               borderRadius: "8px 0 0 8px",
               background: "#ffc23d",
               color: "#fff",
-              fontSize: "18px",
+              fontSize: { xs: "14px", md: "15px" },
               height: "42px",
               lineHeight: "42px",
-              width: "146px",
+              width: {xs:'80px',sm:'100px',md:"146px",lg:"146px"},
               textAlign: "center",
               pl: 2,
             }}
@@ -129,7 +138,7 @@ function NewsCard({
         </Box>
 
         {/* this is image box */}
-        <Box sx={{ height: "100%" }}>{children}</Box>
+        <Box sx={{ height: "100%",height:'200px' }}>{children}</Box>
       </Box>
 
       <CardContent
@@ -143,12 +152,12 @@ function NewsCard({
         }}
       >
         <Typography
-          variant="p"
+          variant="cardHeader"
           sx={{
             color: "#000000",
           px:'17px',
 
-            fontSize: { xs: "18px", md: "20px" },
+            fontSize: { xs: "14px", md: "18px" },
           }}
         >
           {title}

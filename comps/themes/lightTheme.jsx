@@ -62,6 +62,25 @@
         fontWeight: 700,
         fontSize: "1rem",
       },
+      h1: {
+        fontSize:'20px',
+        fontWeight:'700'
+      },
+      h2: {
+        fontSize:'18px',
+        fontWeight:'700'
+      },
+      cardHeader: {
+        fontSize:'17px',
+        fontWeight:'400'
+      },
+      cardDetail: {
+        fontSize:'16px'
+      },
+      tagSize: {
+        fontSize:'14px',
+        padding:'6px'
+      }
     },
   }
 

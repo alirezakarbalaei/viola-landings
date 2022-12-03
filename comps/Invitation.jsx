@@ -21,7 +21,6 @@ function Invitation() {
       container
       sx={{
         position: "relative",
-        bottom: "10px",
         overflow: "hidden",
         display: "flex",
         justifyContent: "space-between",
@@ -44,14 +43,14 @@ function Invitation() {
           justifyContent: {
             xs: "center",
             sm: "center",
-            md: "none",
+            md: "flex-start",
             lg: "none",
           },
         }}
       >
         <Typography
           variant="p"
-          sx={{ fontSize: lessThanMd ? "14px" : "18px", color: "#FFFFFF" }}
+          sx={{ color: "#FFFFFF",my:2, fontSize:'18px' }}
         >
           با دعوت دوستان خود به استفاده از خدمات ویولا، شارژ و تخفیف‌های هیجان
           انگیز بگیرید.

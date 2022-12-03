@@ -18,10 +18,10 @@ export default function BasicCard({ children, title }) {
         flexDirection: "column",
         justifyContent:'center',
         alignItems: "center",
-        m:2,
+        m:1,
         height:{xs:"200px",sm:'268px',md:"268px",lg:"268px"},
         maxHeight:"211px",
-        width:{xs:"128px",sm:"190px",md:"209px",lg:'208px'},
+        width:{xs:"134px",sm:"190px",md:"209px",lg:'208px'},
         minWidth:{sm:"240px",md:"180px",lg:'208px'},
         fontWeight:'700',
         transition:'1s',
@@ -45,10 +45,10 @@ export default function BasicCard({ children, title }) {
           height: "43px",
         }}
       >
-        <Box>{children}</Box>
+        <Box sx={{my:1}}>{children}</Box>
       </CardContent>
       </CardContent>
-      <Typography variant='p' sx={{ textAlign: "center", my: 2, fontSize:{xs:'14px',sm:'18px'} }}>{title}</Typography>
+      <Typography variant='cardHeader' sx={{ textAlign: "center", my: 5 }}>{title}</Typography>
     </Card>
   );
 }

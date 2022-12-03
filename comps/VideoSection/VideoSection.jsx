@@ -45,10 +45,13 @@ function VideoSection() {
       <Plyr {...plyrProps} />
       </Grid>
       <Grid item sx={{ width: "100%",gap:'10px',display:'flex',flexDirection:'column',px:3 }} xs={12} sm={12} md={6} lg={6}>
-          <Typography variant="h5" color="text.primary" sx={{my:3}} >
+          <Typography variant="h1" color="text.primary" sx={{my:3}} >
             ویولا، سریع‌ترین راه‌کار پرداخت ارزی
           </Typography>
-          <Typography variant="p" color="text.primary" >
+          <Typography variant="cardDetail" color="text.primary" >
+            اعتماد شما سرمایه ی ماست. شما می توانید در این ویدئو با تیم ویولا و نحوه ارائه خدمات ویولا بیشتر آشنا شوید. همه تلاش تیم ویولا ارائه خدماتی منصفانه در کمترین زمان کاری است. ما در این ویدئو قصد داریم شما را با مجموعه ویولا و نحوه ارائه خدمات ویولا بیشتر آشنا کنیم تا برای شما آرامش خاطر را مهیا کنیم و با شما هم مسیر باشیم.
+          </Typography>
+          <Typography variant="cardDetail" color="text.primary" >
             اعتماد شما سرمایه ی ماست. شما می توانید در این ویدئو با تیم ویولا و نحوه ارائه خدمات ویولا بیشتر آشنا شوید. همه تلاش تیم ویولا ارائه خدماتی منصفانه در کمترین زمان کاری است. ما در این ویدئو قصد داریم شما را با مجموعه ویولا و نحوه ارائه خدمات ویولا بیشتر آشنا کنیم تا برای شما آرامش خاطر را مهیا کنیم و با شما هم مسیر باشیم.
           </Typography>
           <br />
