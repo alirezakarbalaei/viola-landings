@@ -28,19 +28,22 @@ export default function UserExperience() {
     {
       userName: 'علی رضایی"',
       userPic: "/assets/dummyPics/11.jpg",
-      userComment:"لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است",
+      userComment:
+        "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است",
       jobField: "مدیریت مجموعه ایکس",
     },
     {
       userName: "هُرمز شاهی",
       userPic: "/assets/dummyPics/22.jpg",
-      userComment:"لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است",
+      userComment:
+        "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است",
       jobField: "مدیریت مجموعه ایکس",
     },
     {
       userName: "هومن علی‌زمانی",
       userPic: "/assets/dummyPics/33.jpg",
-      userComment:"لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز",
+      userComment:
+        "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز",
       jobField: "مدیریت مجموعه ایکس",
     },
     {
@@ -70,10 +73,11 @@ export default function UserExperience() {
         دیگران درباره ویولا چه می‌گویند؟
       </Typography>
       <Swiper
-      spaceBetween={40}
+        spaceBetween={40}
         style={{ width: "100%", padding: "100px 0" }}
         grabCursor={true}
         centeredSlides={true}
+        loop={true}
         slidesPerView={lessThanMd ? 1 : 3}
         initialSlide={1}
         // loop={true}
@@ -91,7 +95,7 @@ export default function UserExperience() {
             key={index}
             style={{
               boxShadow: "2px 2px 20px rgba(0, 0, 0, 0.1)",
-              background:'#FFFFFF',
+              background: "#FFFFFF",
               borderRadius: "15px",
               filter: " blur(2px)",
             }}
