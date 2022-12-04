@@ -25,8 +25,6 @@ export default function WCavatarCards({ scrollToRef }) {
       // sx={{ my: 5, width: "100%" }}
       spaceBetween={10}
       slidesPerView={lessThanMd ? 2 : 5}
-      onSlideChange={() => console.log("slide change")}
-      onSwiper={(swiper) => console.log(swiper)}
       navigation={lessThanMd ? true : false}
     >
  

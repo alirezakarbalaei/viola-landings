@@ -39,7 +39,7 @@ export default function Services({scrollToRef}) {
       <Grid  container sx={{display:"flex",justifyContent:"center"}}>
 
         {servicesCards.map((servicesCard,index) => (
-          <BasicCard title={servicesCard.title}>
+          <BasicCard key={index} title={servicesCard.title}>
               <img
             width="90px"
             src={servicesCard.icon}

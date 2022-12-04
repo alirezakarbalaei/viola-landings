@@ -13,8 +13,6 @@ function News() {
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let upThanLg = useMediaQuery(currentBreakPoint.breakpoints.up("lg"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
-  console.log('md in news:', lessThanMd)
-  console.log('sm in news:', lessThanSm)
 
   const newsPosts = [
     {
@@ -76,8 +74,6 @@ function News() {
         style={{width:'100%',background:'#fff'}}
         spaceBetween={lessThanMd ? lessThanSm? 130 : 100 : upThanLg ? 300 : 20}
         slidesPerView={lessThanMd ? lessThanSm ? 2 : 3 : upThanLg ? 4 : 3}
-        onSlideChange={() => console.log("slide change")}
-        onSwiper={(swiper) => console.log(swiper)}
         navigation={lessThanMd ? true : false}
       >
         {newsPosts.map((newsPost, index) => (

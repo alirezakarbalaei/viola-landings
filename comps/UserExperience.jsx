@@ -23,7 +23,6 @@ export default function UserExperience() {
   const [swiper, setSwiper] = useState(null);
 
   const slideTo = (index) => swiper.slideTo(index);
-  console.log("swiper test: ", swiper);
 
   const usersDetail = [
     {
@@ -85,9 +84,6 @@ export default function UserExperience() {
         // pagination={true}
         navigation={true}
         modules={[EffectCoverflow, Navigation]}
-        onSlideChange={(e) => {
-          console.log(e.activeIndex);
-        }}
         className="userExperience"
       >
         {usersDetail.map((userDetail, index) => (

@@ -59,7 +59,6 @@ function PopularProducts() {
       spaceBetween={lessThanMd? lessThanSm ? 300 : 200 : 420}
         style={{width:'100%'}}
         slidesPerView={lessThanMd? lessThanSm ? 1 : 2 : 4}
-        onSlideChange={() => console.log("slide change")}
         navigation={lessThanMd ? true : false}
         className="mySwiper"
       >

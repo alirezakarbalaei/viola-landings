@@ -64,6 +64,7 @@ function NewsCard({
             </Typography>
           {tags.map((tag, index) => (
             <Typography
+            key={index}
             variant='tagSize'
               style={{
                 margin: "10px 17px",

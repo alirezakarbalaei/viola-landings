@@ -74,7 +74,6 @@ function ElevationScroll(props) {
 
 function Navbar(props) {
   const router = useRouter();
-  console.log('this is router object: ', router)
   const navDirection = useTheme().direction;
   const { window } = props;
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -164,7 +163,7 @@ function Navbar(props) {
             >
               {/* these navs are shown in desktop mode */}
               {navItems.map((item, index) => (
-                <Link href={item.path}>
+                <Link key={index} href={item.path}>
                     {item.name}
                 </Link>
               ))}

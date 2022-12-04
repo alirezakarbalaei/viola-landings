@@ -9,10 +9,11 @@ import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import { styled } from "@mui/material/styles";
 import Paper from "@mui/material/Paper";
-import { useTheme } from "@mui/material/styles";
 import { InputBase } from "@mui/material";
 import Divider from "@mui/material/Divider";
-import Container from '@mui/material/Container';
+import Container from "@mui/material/Container";
+import useMediaQuery from "@mui/material/useMediaQuery";
+import { useTheme } from "@mui/material/styles";
 
 const Item = styled(Paper)(({ theme }) => ({
   backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
@@ -23,9 +24,36 @@ const Item = styled(Paper)(({ theme }) => ({
 }));
 
 function Footer() {
-  const footerDirection = useTheme().direction;
+  let currentBreakPoint = useTheme();
+  const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
+
+  const socialMedias = [
+    {
+      iconSrc: "/assets/socialMedias/telegram.svg",
+      href: "",
+    },
+    {
+      iconSrc: "/assets/socialMedias/whatsapp.svg",
+      href: "",
+    },
+    {
+      iconSrc: "/assets/socialMedias/instagram.svg",
+      href: "",
+    },
+    {
+      iconSrc: "/assets/socialMedias/twitter.svg",
+      href: "",
+    },
+    {
+      iconSrc: "/assets/socialMedias/linkdin.svg",
+      href: "",
+    },
+  ];
+
+  // const footerDirection = useTheme().direction;
+
   return (
-    <Container maxWidth='xl'>
+    <Container maxWidth="xl" sx={{color:'#fff'}}>
       <Grid container>
         {/* this grid is for subscribe textfield */}
         <Grid
@@ -35,37 +63,69 @@ function Footer() {
             flexDirection: "column",
             gap: "22px",
             my: 3,
-            alignItems: 'center',
-            background:'red'
+            alignItems: "center",
+            background: "red",
           }}
           xs={12}
           md={6}
         >
+        <Box sx={{width:'100%',display:'flex',alignItems:'center'}}>
+        <img width="32px" src="/assets/footer/location.svg" alt="" />
+          <Typography
+            variant="p"
+          >
+            تهران، خیابان ۳۰ تیر، پلاک ۱ واحد ۷
+          </Typography>
+        </Box>
 
-<Typography variant="h2">
-          sdtgsd
-          <img width="45px" src="/assets/footer/location.svg" alt="" />
-        </Typography>
+          <Box
+            sx={{
+              width:'100%',
+              display: "flex",
+              alignItems: "center",
+              background:'orange'
+            }}
+          >
+            <img width='32px' style={{background:'red'}} src="/assets/footer/call.svg" alt="" />
+            
+            {/* this box implemented for handling 2 contact data responsive */}
+            <Box sx={{display:'flex',justifyContent:'space-around',alignItems:'center'}}>
+              <Typography variant='p' mx={3} sx={{background:'crimson'}} >021-88882223</Typography>
+              <Typography variant='p' mx={3} sx={{background:'crimson'}} >12457546452486</Typography>
+            </Box>
+          </Box>
 
-          <img
-            width={90}
-            height={100}
-            src="/assets/logo/nav-logo.svg"
-          />
+          <img width={90} height={100} src="/assets/logo/nav-logo.svg" />
           <Typography
             sx={{ display: "block" }}
             variant="subtitle"
-            color="text.primary"
           >
-            آخرین به‌روزرسانی‌ها را درباره ویژگی‌های جدید و به‌روزرسانی‌های
-            محصول ویولا دریافت کنید.
+            ویولا پرداخت لحظه‌ای سفارشات ارزی شما
           </Typography>
+
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              background:'blue',
+              my: "60px",
+            }}
+          >
+            {socialMedias.map((socialMedia, index) => (
+              <Box
+                sx={{
+                  width: lessThanMd ? "25px" : "28px",
+                  mx: lessThanMd ? "28px" : "21px",
+                }}
+                key={index}
+              >
+                <img width="100%" src={socialMedia.iconSrc} alt="" />
+              </Box>
+            ))}
+          </Box>
         </Grid>
 
-
-
-
-        
         {/* this grid is for list items */}
         <Grid container spacing={2} sx={{ textAlign: "left" }}>
           <Grid item md={4} xs={6} sm={6}>
@@ -201,13 +261,7 @@ function Footer() {
             </List>
           </Grid>
         </Grid>
-        
       </Grid>
-
-
-
-
-
 
       {/* this is for copyright section */}
       <Divider sx={{ display: { xs: "none", sm: "none" } }} variant="middle" />
@@ -237,9 +291,6 @@ function Footer() {
             },
           }}
         >
-    
-
-    
           <Box>
             <Typography
               sx={{

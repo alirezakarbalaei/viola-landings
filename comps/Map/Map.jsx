@@ -13,9 +13,7 @@ function Map() {
         />
         <Marker position={[35.692360, 51.414131]} />
     </MapContainer>
-    {/* <Script src='../../lib/leaflet.js' strategy='onReady' onLoad={() => {
-          console.log('Script has loaded')
-        }} /> */}
+
     </>
   )
 }
