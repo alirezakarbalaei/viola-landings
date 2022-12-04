@@ -69,6 +69,8 @@ function Footer() {
           xs={12}
           md={6}
         >
+
+          {/* location box */}
         <Box sx={{width:'100%',display:'flex',alignItems:'center'}}>
         <img width="32px" src="/assets/footer/location.svg" alt="" />
           <Typography
@@ -78,6 +80,7 @@ function Footer() {
           </Typography>
         </Box>
 
+{/* contact box */}
           <Box
             sx={{
               width:'100%',
@@ -109,7 +112,6 @@ function Footer() {
               flexDirection: "row",
               alignItems: "center",
               background:'blue',
-              my: "60px",
             }}
           >
             {socialMedias.map((socialMedia, index) => (
@@ -126,9 +128,8 @@ function Footer() {
           </Box>
         </Grid>
 
-        {/* this grid is for list items */}
-        <Grid container spacing={2} sx={{ textAlign: "left" }}>
-          <Grid item md={4} xs={6} sm={6}>
+        {/* this grid is for list items in desktop mode */}
+          <Grid item xs={12} sm={6} md={6} lg={6} sx={{display:{xs:'none',sm:'none',md:'flex',lg:'flex',},justifyContent:'space-around',width:'100%',background:'purple'}}>
             <List
               sx={{
                 fontSize: {
@@ -183,7 +184,7 @@ function Footer() {
                 فرصت های شغلی
               </ListItem>
             </List>
-          </Grid>
+
           <Grid item md={4} xs={6} sm={6}>
             <List
               sx={{
@@ -231,6 +232,7 @@ function Footer() {
                 gap: "10px",
               }}
             >
+              
               <Typography variant="h5" color="text.primary">
                 اطلاعات قانونی
               </Typography>
@@ -259,6 +261,7 @@ function Footer() {
                 حریم خصوصی
               </ListItem>
             </List>
+
           </Grid>
         </Grid>
       </Grid>
