@@ -11,7 +11,7 @@ function index() {
       justifyContent: 'center',
       alignItems: 'center',
       perspective: '1000px',
-    }} > </NotFound>
+    }} > </No
   )
 }
 
