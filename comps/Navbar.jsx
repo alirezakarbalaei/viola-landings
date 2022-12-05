@@ -29,13 +29,15 @@ const drawerWidth = 240;
 const navItems = [
   // {name:'سوالات متداول',path:'/faq'},
   // {name:'راهنمای استفاده',path:'/guide'},
-  {name:'مسابقه',path:"/worldcup"},
-  {name:'وبلاگ',path:"/"},
-  { name: "تماس با ما", path: "contactUs" },
-  { name: "درباره ما", path: "/aboutUs" },
-  {name:'خدمات ما',path:'/'},
-  {name:'قوانین',path:'/privacyPolicy'},
-  {name:'خانه',path:"/"}
+  // { name: "تماس با ما", path: "contactUs" },
+  // { name: "درباره ما", path: "/aboutUs" },
+  // {name:'قوانین',path:'/privacyPolicy'},
+  // {name:'وبلاگ',path:"/"},
+  {name:'پشتیبانی',path:"/"},
+  {name:'پرداخت بین‌الملل',path:"/"},
+  {name:'رمز ارز',path:'/'},
+  {name:'کارت‌های اعتباری',path:'/'},
+  {name:'خانه',path:"/"},
 ];
 
 function ElevationScroll(props) {
@@ -89,7 +91,7 @@ function Navbar(props) {
         width={90}
         height={90}
         layout="fill"
-        src="/assets/logo/footer-logo.svg"
+        src="/assets/logo/colorful-logo.svg"
       />
       <Divider />
       <List>
@@ -169,10 +171,10 @@ function Navbar(props) {
               ))}
               {/* this is desktop logo */}
               <img
-                src="/assets/logo/nav-logo.svg"
+                src="/assets/logo/white-logo.svg"
                 alt="Picture of the author"
-                width={50}
-                height={50}
+                width={40}
+                height={40}
                 layout="fill"
               />
             </Box>
