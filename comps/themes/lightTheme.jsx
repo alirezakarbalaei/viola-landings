@@ -80,6 +80,12 @@
       tagSize: {
         fontSize:'14px',
         padding:'6px'
+      },
+      footer: {
+        fontSize:'15px'
+      },
+      copyRight: {
+        fontSize:'12px'
       }
     },
   }
