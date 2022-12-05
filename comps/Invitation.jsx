@@ -49,8 +49,8 @@ function Invitation() {
         }}
       >
         <Typography
-          variant="p"
-          sx={{ color: "#FFFFFF",my:2, fontSize:'18px' }}
+          variant="cardDetail"
+          sx={{ color: "#FFFFFF",my:2 }}
         >
           با دعوت دوستان خود به استفاده از خدمات ویولا، شارژ و تخفیف‌های هیجان
           انگیز بگیرید.
