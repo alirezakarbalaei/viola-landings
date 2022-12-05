@@ -126,7 +126,7 @@ function HeroHeader() {
               width="111px"
               height="88px"
               style={{display:lessThanMid ? 'block' : 'none'}}
-              src="/assets/header/heroHeader-logo.svg"
+              src="/assets/logo/white-logo.svg"
               alt=""
             />
             {/* start header information in mobile mode */}
@@ -187,10 +187,10 @@ function HeroHeader() {
               <img
               width="164px"
               height="130px"
-              src="/assets/header/heroHeader-logo.svg"
+              src="/assets/logo/white-logo.svg"
               alt=""
             />
-              <Typography my={1} variant="h1" color="text.tritary">
+              <Typography mt={3} variant="h1" color="text.tritary">
               ویولا، امن‌ترین راهکار پرداخت ارزی
               </Typography>
             </Box>
