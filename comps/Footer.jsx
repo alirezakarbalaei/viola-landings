@@ -16,7 +16,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AddIcon from "@mui/icons-material/Add";
 import Stack from "@mui/material/Stack";
 import Button from "@mui/material/Button";
-import Link from 'next/link';
+import Link from "next/link";
 
 const Item = styled(Paper)(({ theme }) => ({
   backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
@@ -31,62 +31,58 @@ function Footer() {
   const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
 
   const footerLists = [
-     {
-        headerName:'ویولا',
-        headerLinks: [
-          {
-            linkName:'درباره ما',
-            route:'/example1'
-          },
-          {
-            linkName:'ورود و ثبت نام',
-            route:'/example2'
-          },
-          {
-            linkName:'نقشه سایت',
-            route:'/example3'
-          },
-        ]
-      },
-      {
-        headerName:'پشتیبانی',
-        headerLinks: [
-          {
-            linkName:'تماس با ما',
-            route:'/sampleComponent'
-          },
-          {
-            linkName:'سوالات متداول',
-            route:'/faq'
-          },
-          {
-            linkName:'انتقادات و پیشنهادات',
-            route:'/exampleroute1'
-          }
-        ]
-      },
-      {
-        headerName:'اطلاعات قانونی',
-        headerLinks: [
-          {
-            linkName:'قوانین و مقررات',
-            route:'/lowRoute'
-          },
-          {
-            linkName:'شرایط استفاد',
-            route:'/useGuide'
-          },
-          {
-            linkName:'حریم خصوصی',
-            route:'/userPrivacy'
-          }
-        ]
-
-      }
-
-    
-  ]
-  
+    {
+      headerName: "ویولا",
+      headerLinks: [
+        {
+          linkName: "درباره ما",
+          route: "/example1",
+        },
+        {
+          linkName: "ورود و ثبت نام",
+          route: "/example2",
+        },
+        {
+          linkName: "نقشه سایت",
+          route: "/example3",
+        },
+      ],
+    },
+    {
+      headerName: "پشتیبانی",
+      headerLinks: [
+        {
+          linkName: "تماس با ما",
+          route: "/sampleComponent",
+        },
+        {
+          linkName: "سوالات متداول",
+          route: "/faq",
+        },
+        {
+          linkName: "انتقادات و پیشنهادات",
+          route: "/exampleroute1",
+        },
+      ],
+    },
+    {
+      headerName: "اطلاعات قانونی",
+      headerLinks: [
+        {
+          linkName: "قوانین و مقررات",
+          route: "/lowRoute",
+        },
+        {
+          linkName: "شرایط استفاد",
+          route: "/useGuide",
+        },
+        {
+          linkName: "حریم خصوصی",
+          route: "/userPrivacy",
+        },
+      ],
+    },
+  ];
 
   const socialMedias = [
     {
@@ -199,7 +195,7 @@ function Footer() {
                 flexDirection: "column",
                 alignItems: "center",
                 gap: "19px",
-                mb:3
+                mb: 3,
               }}
             >
               <img width={90} height={100} src="/assets/logo/white-logo.svg" />
@@ -216,7 +212,7 @@ function Footer() {
                 }}
               >
                 {socialMedias.map((socialMedia, index) => (
-                  <Button key={index} sx={{borderRadius:'10px'}} >
+                  <Button key={index} sx={{ borderRadius: "10px" }}>
                     <Box
                       sx={{
                         width: lessThanMd ? "25px" : "28px",
@@ -249,7 +245,7 @@ function Footer() {
                 }}
               >
                 <img width="32px" src="/assets/footer/location.svg" alt="" />
-                <Typography variant='footer' mx={2}>
+                <Typography variant="footer" mx={2}>
                   تهران، خیابان ۳۰ تیر، پلاک ۱ واحد ۷
                 </Typography>
               </Box>
@@ -285,11 +281,16 @@ function Footer() {
           </Grid>
 
           {/* this grid is for list items in desktop mode */}
-            <Box md={6} sx={{width:'100%',display:{xs:'none',sm:'none',md:'flex',lg:'flex'}, gap:'100px'}}>
-
-            {
-              footerLists.map((footerList,i) => (
-                <List
+          <Grid item
+            md={6}
+            sx={{
+              width: "100%",
+              display: { xs: "none", sm: "none", md: "flex", lg: "flex" },
+              gap: "100px",
+            }}
+          >
+            {footerLists.map((footerList, i) => (
+              <List
                 key={i}
                 sx={{
                   fontSize: {
@@ -301,23 +302,27 @@ function Footer() {
                 }}
               >
                 <Typography variant="h1">{footerList.headerName}</Typography>
-                  {footerList.headerLinks.map((footerList,j) => (
-                    <Link href={footerList.route} >
-                <ListItem
-                key={j}
-                  sx={{
-                    padding: { xs: "0", sm: "0", textAlign: "right",cursor:'pointer',textAlign:'left' },
-                  }}
-                >
-                    {footerList.linkName}
-                </ListItem>
-                    </Link>
-                  ))}
+                {footerList.headerLinks.map((footerList, j) => (
+                  <Link href={footerList.route} key={j}>
+                    <ListItem
+                      key={j}
+                      sx={{
+                        padding: {
+                          xs: "0",
+                          sm: "0",
+                          textAlign: "right",
+                          cursor: "pointer",
+                          textAlign: "left",
+                        },
+                      }}
+                    >
+                      {footerList.linkName}
+                    </ListItem>
+                  </Link>
+                ))}
               </List>
-
-              ))
-            }
-            </Box>
+            ))}
+          </Grid>
           {/* end of the list items grid for desktop mode */}
 
           {/* this grid contains list items for xs and sm breakpoint */}
@@ -352,37 +357,55 @@ function Footer() {
         </Grid>
 
         {/* this is for copyright section */}
-        
+
         <Grid
           container
           sx={{
             display: "flex",
             flexDirection: "row",
             justifyContent: "space-between",
-            py:1,
+            py: 1,
             borderTop: "1px solid #fff",
           }}
         >
-          
-            <Box
+          <Box
+            sx={{
+              width: "100%",
+              display: "flex",
+              justifyContent: "space-between",
+              padding: "14px",
+            }}
+          >
+            {/* nested typography for copyright design handling and this 2 typography just show in mobile and tablet mode */}
+            <Typography variant="copyRight">
+              تمامی حقوق این سایت نزد ویولا محفوظ است
+              <Typography
+                mx={3}
+                sx={{
+                  display: {
+                    xs: "none",
+                    sm: "none",
+                    md: "inline-block",
+                    lg: "inline-block",
+                  },
+                }}
+                variant="copyRight"
+              >
+                2010 - 2022
+              </Typography>
+            </Typography>
+            {/* end of nested typography for copyright handling design */}
+
+            {/* below typography just used in justify between in box parent for show in desktop mode breakpoinst */}
+            <Typography
+              variant="copyRight"
               sx={{
-                width: "100%",
-                display: "flex",
-                justifyContent: "space-between",
-                padding: "14px"
+                display: { xs: "block", sm: "block", md: "none", lg: "none" },
               }}
             >
-
-              {/* nested typography for copyright design handling and this 2 typography just show in mobile and tablet mode */}
-              <Typography variant="copyRight">
-                تمامی حقوق این سایت نزد ویولا محفوظ است
-              <Typography mx={3} sx={{display:{xs:'none',sm:'none',md:'inline-block',lg:'inline-block'}}} variant="copyRight">2010 - 2022</Typography>
-              </Typography>
-              {/* end of nested typography for copyright handling design */}
-
-                {/* below typography just used in justify between in box parent for show in desktop mode breakpoinst */}
-              <Typography variant="copyRight" sx={{display:{xs:'block',sm:'block',md:'none',lg:'none'}}} >2010 - 2022</Typography>
-            </Box>
+              2010 - 2022
+            </Typography>
+          </Box>
         </Grid>
       </Container>
     </Box>

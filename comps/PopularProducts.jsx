@@ -19,30 +19,35 @@ function PopularProducts() {
       imgSrc: "/assets/header/figma.svg",
       basePrice: "450000",
       profit: "32",
+      productType:'figma'
     },
     {
       title: "شارژ اکانت ترندیول",
       imgSrc: "/assets/header/trendyol.svg",
       basePrice: "100000",
       profit: "5",
+      productType:'trendyol'
     },
     {
       title: "شارژ اکانت اسپاتیفای",
       imgSrc: "/assets/header/spotify.svg",
       basePrice: "400000",
       profit: "24",
+      productType:'spotify'
     },
     {
         title: "شارژ اکانت ترندیول",
         imgSrc: "/assets/header/trendyol.svg",
         basePrice: "100000",
         profit: "5",
+        productType:'giftcard'
       },
     {
         title: "شارژ اکانت اسپاتیفای",
         imgSrc: "/assets/header/spotify.svg",
         basePrice: "400000",
         profit: "24",
+        productType:'other'
       },
   ];
   return (
@@ -64,7 +69,7 @@ function PopularProducts() {
       >
         {popularProducts.map((popularProduct, index) => (
           <SwiperSlide key={index} style={{padding:'20px auto',display:'flex', justifyContent: lessThanSm? 'center' : null }} >
-            <PopularProductsCard title={popularProduct.title}>
+            <PopularProductsCard title={popularProduct.title} productType={popularProduct.productType}>
               <img width={lessThanMd ? '75px' : '114px'} src={popularProduct.imgSrc} alt={popularProduct.title} />
             </PopularProductsCard>
           </SwiperSlide>

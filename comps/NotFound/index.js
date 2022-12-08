@@ -1,6 +1,7 @@
 import styles from "./notfound.module.css";
+import Box from '@mui/material/Box';
 
-function index() {
+function NotFound() {
   return (
     <div className={`${styles.container} ${styles.item}`}>
       <div className={`${styles.rail} ${styles.item}`}>
@@ -41,4 +42,4 @@ function index() {
   );
 }
 
-export default index;
+export default NotFound;

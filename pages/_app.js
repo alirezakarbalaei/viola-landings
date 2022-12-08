@@ -13,7 +13,7 @@ import { CacheProvider } from '@emotion/react';
 import createCache from '@emotion/cache';
 
 const cacheRtl = createCache({
-  key: 'muirtl',
+  key: 'css',
   stylisPlugins: [prefixer, rtlPlugin],
 });
 

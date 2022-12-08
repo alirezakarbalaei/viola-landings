@@ -126,10 +126,21 @@ function Navbar(props) {
               sx={{ flexGrow: 1, display: { xs:'flex',sm: "flex", md: "none" },alignItems: "center" }}
             >
               {/* mobile logo place */}
-              <AccountCircleOutlinedIcon sx={{ mx: 1, color: "primary.light" }} />
-              <HeadsetMicOutlinedIcon sx={{ mx: 1, color: "primary.light" }} />
-              {/* <SearchIcon sx={{ mx: 3, color: "primary.light" }} /> */}
-              <SearchOutlinedIcon sx={{ mx: 1, color: "primary.light" }} />
+              <Link href='/userpanel'>
+                <Button>
+              <AccountCircleOutlinedIcon sx={{ color: "primary.light" }} />
+                </Button>
+              </Link>
+              <Link href='/userpanel'>
+                <Button>
+              <HeadsetMicOutlinedIcon sx={{  color: "primary.light" }} />
+              </Button>
+              </Link>
+              <Link href='/userpanel'>
+                <Button>
+              <SearchOutlinedIcon sx={{ color: "primary.light" }} />
+              </Button>
+              </Link>
             </Box>
 
             {/* this box is for user profile and search btns */}
@@ -140,10 +151,21 @@ function Navbar(props) {
                 alignItems: "center",
               }}
             >
-              <AccountCircleOutlinedIcon sx={{ mx: 1, color: "primary.light" }} />
-              <HeadsetMicOutlinedIcon sx={{ mx: 1, color: "primary.light" }} />
-              {/* <SearchIcon sx={{ mx: 3, color: "primary.light" }} /> */}
-              <SearchOutlinedIcon sx={{ mx: 1, color: "primary.light" }} />
+              <Link href='/userpanel'>
+                <Button>
+              <AccountCircleOutlinedIcon sx={{ color: "primary.light" }} />
+                </Button>
+              </Link>
+              <Link href='/userpanel'>
+                <Button>
+              <HeadsetMicOutlinedIcon sx={{  color: "primary.light" }} />
+              </Button>
+              </Link>
+              <Link href='/userpanel'>
+                <Button>
+              <SearchOutlinedIcon sx={{ color: "primary.light" }} />
+              </Button>
+              </Link>
             </Box>
             <IconButton
               aria-label="open drawer"
@@ -193,7 +215,7 @@ function Navbar(props) {
             keepMounted: true, // Better open performance on mobile.
           }}
           sx={{
-            display: { xs: "block", sm: "none" },
+            display: { xs: "block", sm: "block",md:'block' },
             "& .MuiDrawer-paper": {
               boxSizing: "border-box",
               width: drawerWidth,
