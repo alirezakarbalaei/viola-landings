@@ -101,7 +101,6 @@ function HeroHeader() {
           container
           sx={{
             direction: "rtl",
-            paddingTop:"80px",
             display:'flex',
             flexDirection:'row',
             justifyContent: "center",

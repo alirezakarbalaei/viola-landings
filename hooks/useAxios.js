@@ -26,4 +26,5 @@ export const useAxios = (axiosParams) => {
     // custom hook returns value
     return { response, error, loading }
 }
+
 }

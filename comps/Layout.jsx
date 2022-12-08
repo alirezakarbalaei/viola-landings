@@ -10,7 +10,7 @@ function Layout({children}) {
       <CssBaseline />
         <Navbar />
         {/* children wrapped with main tag to prevent header and footer stick together in undesigned and empty pages  */}
-        <main style={{minHeight:'100vh'}} >
+        <main style={{minHeight:'100vh',paddingTop:'80px'}} >
          {children}
         </main>
         <Footer />
