@@ -1,9 +1,11 @@
-import React from "react";
+import { Grid } from "@mui/material";
+import Figma from '../../../public/assets/Products/figma.svg';
+import Giftcard from '../../../public/assets/Products/giftcard.svg';
 
-export default function Illustration() {
+export default function Illustration({illustrationSrc}) {
   return (
-   <div style={{background:'gray'}}>
-Lorem ipsum dolor sit, amet consectetur adipisicing elit. Id maxime voluptatum blanditiis consequuntur dolor! Quos molestias ipsa error omnis animi dolorem dolor dignissimos voluptatum, possimus voluptatibus perferendis a excepturi, atque fuga facilis similique illum voluptas rerum nobis nostrum inventore magnam quae. Placeat in doloribus, officiis laudantium dolores, expedita nihil recusandae deserunt, incidunt voluptates magni quo qui quod debitis necessitatibus similique dolor repudiandae. Dolore, pariatur nesciunt nihil rem voluptas possimus! Eius vitae veritatis dolore sit voluptatibus aut temporibus culpa cum ducimus, quam hic fugiat aperiam, consectetur suscipit? Minus animi vitae, optio in a dolores natus tempore quia velit facilis fugiat nemo voluptate enim recusandae quae temporibus rerum! Enim illum ad in quo exercitationem distinctio voluptate repellendus aspernatur nulla nihil at dolor culpa quos officia, voluptates eius alias deserunt voluptatibus sapiente aliquam modi nesciunt est quam! Iste esse repellat expedita tempora quos eveniet, accusantium totam qui nobis architecto non quisquam labore alias voluptatibus quis quam optio voluptatum? Natus facilis reiciendis, veritatis dignissimos culpa ratione porro fuga animi placeat ipsa perferendis unde voluptatibus debitis sequi reprehenderit consequatur minus, hic illum beatae illo. Ipsam excepturi impedit ab harum ex deleniti quisquam sed voluptates? Sapiente facilis esse sequi expedita reiciendis rem nam voluptates dolore. Ipsum et amet harum. Iste assumenda laudantium quibusdam tenetur quisquam perferendis corporis ratione placeat officia eligendi! Reiciendis itaque repellendus inventore totam suscipit similique vero ab ipsum ut praesentium! Exercitationem saepe nemo quasi consequuntur commodi ex reiciendis vel tenetur repudiandae, rem aut fuga vitae sapiente voluptatem corporis aperiam ducimus corrupti perferendis, libero, quae velit. Quidem quae deserunt tempora officiis quia. Facilis repellendus nulla iste dolor consequuntur dolorem officia hic nam quo quibusdam quae deleniti, voluptatum ab dolores numquam nemo, saepe perferendis sed? Suscipit consequatur deserunt et aut in fugiat maxime quod necessitatibus nostrum eveniet autem dolore placeat doloremque omnis, repudiandae cumque totam?
-   </div>
+   <Grid item sx={{width:'100%'}} xs={12} sm={12} md={6} lg={6}  >
+    <Giftcard style={{width:'100%'}} />
+   </Grid>
   );
 }

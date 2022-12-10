@@ -17,6 +17,7 @@ function index() {
       alignItems: 'center',
       perspective: '1000px',
       fontFamily:'sans-serif',
+      marginTop:'-60px'
     
     }} >
        <div style={{height:'70%', display:'flex', flexDirection:'column', alignItems:'center',gap:'20px'}} >
