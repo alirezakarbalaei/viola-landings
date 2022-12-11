@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Paper from "@mui/material/Paper";
 import { styled } from "@mui/material/styles";
-import Calculator from "./muiObjects/Calculator";
+import Calculator from "./violaObjects/Calculator";
 import Typography from "@mui/material/Typography";
 import { useTheme } from "@mui/material/styles";
 import Container from "@mui/material/Container";

@@ -11,7 +11,8 @@ import {
   GiftcardPrice,
   ProductForm,
   ProductDetail,
-  ProductComments    
+  ProductComments,
+  FormF,    
 } from './ProductsComps';
 import Us from '../../public/assets/Products/flags/us.svg';
 import England from '../../public/assets/Products/flags/gb-eng.svg'
@@ -52,18 +53,14 @@ export default function Products({productDetails}) {
       "countryName": "ایران"
   }
   ]
-    
-  const fetchData = async (slug) => {
-     const res = await fetch('https://violapayment.com/api/site/product/figma')
-     console.log(res);
-  }
-  fetchData(slug);
+
     
     return (
     <Container maxWidth='xl' >
       <BreadCrumbs />
       <Grid container sx={{justifyContent:'center',alignItems:'center',flexDirection:{xs:'column-reverse',sm:'column-Reverse', md:'row',lg:'row'}}} >
-      <Flags countries={countries} />
+      {/* <Flags countries={countries} /> */}
+      <FormF />
       <Illustration />
       </Grid>
       <GiftcardPrice prices={prices}  />

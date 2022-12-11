@@ -2,7 +2,7 @@ import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import Container from "@mui/material/Container";
 import VideoSection from "../comps/VideoSection";
-import BasicCard from "../comps/muiObjects/BasicCard";
+import BasicCard from "../comps/violaObjects/BasicCard";
 import Cctus from '../public/assets/permissions/cctus.svg'
 import Enamad from '../public/assets/permissions/enamad.svg'
 import RandT from '../public/assets/permissions/randt.svg'

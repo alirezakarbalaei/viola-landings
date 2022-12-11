@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect } from "react";
 // Import Swiper React components
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Paper } from "@mui/material";
-import CommentCard from "./muiObjects/CommentCard";
+import CommentCard from "./violaObjects/CommentCard";
 import Typography from "@mui/material/Typography";
 import Divider from "@mui/material/Divider";
 import { useTheme } from "@mui/material/styles";

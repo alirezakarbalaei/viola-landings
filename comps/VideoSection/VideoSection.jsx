@@ -1,7 +1,7 @@
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import Container from "@mui/material/Container";
-import BasicCard from "../muiObjects/BasicCard";
+import BasicCard from "../violaObjects/BasicCard";
 import { useMediaQuery } from "@mui/material";
 import { useTheme } from "@mui/material";
 import Plyr from "plyr-react"

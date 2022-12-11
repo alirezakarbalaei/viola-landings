@@ -1,14 +1,17 @@
-import * as React from "react";
+import React, {useContext} from "react";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-import BasicCard from "./muiObjects/BasicCard";
-import PopularProductsCard from "./muiObjects/PopularProductsCard";
+import BasicCard from "./violaObjects/BasicCard";
+import PopularProductsCard from "./violaObjects/PopularProductsCard";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { useTheme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
+import ProductsContext from '../context/ProductsContext';
 
 function PopularProducts() {
+  const products = useContext(ProductsContext);
+  console.log('retrives products from products context in PopularProducts: ', products)
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
@@ -19,35 +22,41 @@ function PopularProducts() {
       imgSrc: "/assets/header/figma.svg",
       basePrice: "450000",
       profit: "32",
-      productType:'figma'
+      productType:'figma',
+      path:`/products/account-recharge/`
+
     },
     {
       title: "شارژ اکانت ترندیول",
       imgSrc: "/assets/header/trendyol.svg",
       basePrice: "100000",
       profit: "5",
-      productType:'trendyol'
+      productType:'trendyol',
+      path:`/products/account-recharge/`
     },
     {
       title: "شارژ اکانت اسپاتیفای",
       imgSrc: "/assets/header/spotify.svg",
       basePrice: "400000",
       profit: "24",
-      productType:'spotify'
+      productType:'spotify',
+      path:`/products/account-recharge/`
     },
     {
         title: "شارژ اکانت ترندیول",
         imgSrc: "/assets/header/trendyol.svg",
         basePrice: "100000",
         profit: "5",
-        productType:'giftcard'
+        productType:'giftcard',
+        path:`/products/account-recharge/`
       },
     {
         title: "شارژ اکانت اسپاتیفای",
         imgSrc: "/assets/header/spotify.svg",
         basePrice: "400000",
         profit: "24",
-        productType:'other'
+        productType:'other',
+        path:`/products/account-recharge/`
       },
   ];
   return (

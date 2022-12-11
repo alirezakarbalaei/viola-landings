@@ -2,7 +2,7 @@ import * as React from "react";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-import BasicCard from "./muiObjects/BasicCard";
+import BasicCard from "./violaObjects/BasicCard";
 
 export default function Services({scrollToRef}) {
   const servicesCards = [
