@@ -75,7 +75,7 @@
         fontWeight:'400'
       },
       cardDetail: {
-        fontSize:'16px'
+        fontSize:'15px'
       },
       tagSize: {
         fontSize:'14px',
