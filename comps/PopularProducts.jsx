@@ -10,8 +10,9 @@ import useMediaQuery from "@mui/material/useMediaQuery";
 import ProductsContext from '../context/ProductsContext';
 
 function PopularProducts() {
-  const products = useContext(ProductsContext);
-  console.log('retrives products from products context in PopularProducts: ', products)
+  const {products} = useContext(ProductsContext);
+  const populars = products.products;
+  console.log('this is popular products: ', populars)
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
@@ -76,10 +77,10 @@ function PopularProducts() {
         navigation={lessThanMd ? true : false}
         className="mySwiper"
       >
-        {popularProducts.map((popularProduct, index) => (
-          <SwiperSlide key={index} style={{padding:'20px auto',display:'flex', justifyContent: lessThanSm? 'center' : null }} >
-            <PopularProductsCard title={popularProduct.title} productType={popularProduct.productType}>
-              <img width={lessThanMd ? '75px' : '114px'} src={popularProduct.imgSrc} alt={popularProduct.title} />
+        {populars.map((popular) => (
+          <SwiperSlide key={popular.id} style={{padding:'20px auto',display:'flex', justifyContent: lessThanSm? 'center' : null }} >
+            <PopularProductsCard title={popular.title} slug={popular.slug} price={popular.price} productType={popular.productType}>
+              <img width={lessThanMd ? '75px' : '114px'} src={popular.logo} alt={popular.alt_title} />
             </PopularProductsCard>
           </SwiperSlide>
         ))}

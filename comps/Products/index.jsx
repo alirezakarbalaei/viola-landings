@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useContext} from "react";
 import { Grid } from "@mui/material";
 import Box from "@mui/material";
 import { Typography } from "@mui/material";
@@ -20,8 +20,10 @@ import England from "../../public/assets/Products/flags/gb-eng.svg";
 import Canada from "../../public/assets/Products/flags/ca.svg";
 import Spain from "../../public/assets/Products/flags/ea.svg";
 import RelatedProducts from "./ProductsComps/RelatedProducts";
+import ProductsContext from "../../context/ProductsContext";
 
 export default function Products({ productDetails }) {
+  const products = useContext(ProductsContext)
   const router = useRouter();
   const { slug } = router.query;
 

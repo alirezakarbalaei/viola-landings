@@ -1,4 +1,4 @@
-import * as React from "react";
+import React , {useState, useContext} from 'react';
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardActions from "@mui/material/CardActions";
@@ -7,7 +7,8 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Link from 'next/link';
 
-function PopularProductsCard({ children, title,productType }) {
+function PopularProductsCard({ children, title,productType, slug }) {
+ 
   return (
     <Card
       sx={{
@@ -76,9 +77,9 @@ function PopularProductsCard({ children, title,productType }) {
           <Typography variant="p" sx={{color:'#7A00D9', fontFamily:'normal'}} >UAED 10</Typography>
         </Box>
         <Box sx={{display:'flex',justifyContent:'flex-end',width:'100%'}} >
-          <Link href={productType} >
+          {/* <Link href={`/products/${dynamicCat}/${slug}`} >
         <Button sx={{ background: "#FFC23D", width:'131px', fontWeight:'500' }}>شارژ اکانت</Button>
-          </Link>
+          </Link> */}
         </Box>
       </CardContent>
     </Card>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import Head from 'next/head'
 import Image from 'next/image'
 import styles from '../styles/Home.module.css'
@@ -12,14 +12,32 @@ import UserExperience from '../comps/UserExperience';
 import News from '../comps/News';
 import LandingCalc from '../comps/LandingClac'
 import PopularProducts from '../comps/PopularProducts';
+import ProductsContext from '../context/ProductsContext';
+import { useEffect } from 'react';
+
+export const getStaticProps = async () => {
+  const res = await fetch(`${process.env.REACT_APP_API_ROUTE}landing`)
+  const productsData = await res.json()
+
+  return {
+    props: {
+      productsData,
+    }
+  }
+}
 
 
+export default function Home({productsData}) {
 
-export default function Home() {
+  const [ products, setProducts] = useState(productsData)
   const scrollToRef = React.useRef(null);
   const handleMouseIcon = () => {
     scrollToRef.current?.scrollIntoView({behavior:'smooth'});
   };
+
+  useEffect(() => {
+    setProducts(productsData)
+  },[productsData,products])
 
   return (
     <>
@@ -30,6 +48,7 @@ export default function Home() {
     <title>Viola</title>
         <link rel="icon" href="/favicon.ico" />
       </Head>
+      <ProductsContext.Provider value={{products, setProducts}} >
       <HeroHeader handleMouseIcon={handleMouseIcon} />
       <Container  maxWidth='xl'>
       <LandingCalc/>
@@ -41,6 +60,7 @@ export default function Home() {
       <UserExperience />
       </Container>
       <Invitation />
+      </ProductsContext.Provider>
     </>
   )
 }

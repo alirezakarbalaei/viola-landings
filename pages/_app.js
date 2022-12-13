@@ -11,16 +11,14 @@ import rtlPlugin from 'stylis-plugin-rtl';
 import { prefixer } from 'stylis';
 import { CacheProvider } from '@emotion/react';
 import createCache from '@emotion/cache';
-import ProductsContext from '../context/ProductsContext';
 
 const cacheRtl = createCache({
   key: 'css',
   stylisPlugins: [prefixer, rtlPlugin],
 });
 
-function MyApp({ Component, pageProps,productsData }) {
+function MyApp({ Component, pageProps }) {
 
-  console.log('products: ', productsData);
 
   const [darkMode, setDarkMode] = useState(false);
 
@@ -30,12 +28,10 @@ function MyApp({ Component, pageProps,productsData }) {
   return (
     <CacheProvider value={cacheRtl}>
     <ThemeProvider  theme={darkMode ? createTheme(darkTheme) : createTheme(lightTheme)}>
-    <ProductsContext.Provider >
       <CssBaseline />
         <Layout>
           <Component {...pageProps} />
         </Layout>
-    </ProductsContext.Provider>
     </ThemeProvider>
     </CacheProvider>
   );
