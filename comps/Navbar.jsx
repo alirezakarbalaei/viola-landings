@@ -74,6 +74,8 @@ function ElevationScroll(props) {
   });
 }
 
+
+
 function Navbar(props) {
   const router = useRouter();
   const navDirection = useTheme().direction;

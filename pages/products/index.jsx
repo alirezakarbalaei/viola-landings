@@ -16,9 +16,7 @@ const productsData = data.data
 
 export default function index({productsData}) {
 
-  const products = productsData
 
-console.log('products in products page: ', products)
   return (
     <div>
         {/* {products.map((product) =>(
