@@ -16,7 +16,7 @@ import ProductsContext from '../context/ProductsContext';
 import { useEffect } from 'react';
 
 export const getStaticProps = async () => {
-  const res = await fetch(`${process.env.REACT_APP_API_ROUTE}landing`)
+  const res = await fetch(`${process.env.REACT_APP_API_ROUTE}landing`) 
   const productsData = await res.json()
 
   return {

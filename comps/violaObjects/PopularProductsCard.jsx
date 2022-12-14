@@ -7,7 +7,7 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Link from 'next/link';
 
-function PopularProductsCard({ children, title,productType, slug }) {
+function PopularProductsCard({ children, title,productType, slug,price }) {
  
   return (
     <Card
@@ -70,16 +70,16 @@ function PopularProductsCard({ children, title,productType, slug }) {
         </Typography>
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <Typography variant="p">شروع قیمت از</Typography>
-          <Typography variant="p">۳۰۰.۰۰۰ تومن</Typography>
+          <Typography variant="p">{price} تومن</Typography>
         </Box>
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <Typography variant="p">سود شما از خرید</Typography>
           <Typography variant="p" sx={{color:'#7A00D9', fontFamily:'normal'}} >UAED 10</Typography>
         </Box>
         <Box sx={{display:'flex',justifyContent:'flex-end',width:'100%'}} >
-          {/* <Link href={`/products/${dynamicCat}/${slug}`} >
+          <Link href='/' >
         <Button sx={{ background: "#FFC23D", width:'131px', fontWeight:'500' }}>شارژ اکانت</Button>
-          </Link> */}
+          </Link>
         </Box>
       </CardContent>
     </Card>

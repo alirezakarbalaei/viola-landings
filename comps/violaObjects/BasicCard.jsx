@@ -25,6 +25,8 @@ export default function BasicCard({ children, title }) {
         minWidth:{sm:"240px",md:"180px",lg:'208px'},
         fontWeight:'700',
         transition:'1s',
+        border:'none',
+        boxShadow:'none'
       }}
     >
       <CardContent
