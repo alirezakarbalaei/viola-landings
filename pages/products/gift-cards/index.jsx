@@ -14,7 +14,9 @@ export const getStaticProps = async () => {
 }
 
 export default function index({giftCardsCat}) {
-  console.log(giftCardsCat)
+
+
+  // console.log(giftCardsCat)
   return (
     <div>
         {

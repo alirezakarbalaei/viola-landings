@@ -52,9 +52,9 @@ export default function Home({productsData}) {
       <HeroHeader handleMouseIcon={handleMouseIcon} />
       <Container  maxWidth='xl'>
       <LandingCalc/>
-      <Services scrollToRef={scrollToRef} />
-      <PopularProducts/>
-      <VideoSection />
+      <Services scrollToRef={scrollToRef}  />
+      <PopularProducts />
+      {/* <VideoSection /> */}
       <News />
       <FreeConsultation />
       <UserExperience />
