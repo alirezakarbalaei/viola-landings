@@ -1,30 +1,13 @@
-import Grid from "@mui/material/Grid";
-import Box from "@mui/material/Grid";
-import List from "@mui/material/List";
-import ListItem from "@mui/material/ListItem";
-import Typography from "@mui/material/Typography";
-import { styled } from "@mui/material/styles";
-import Paper from "@mui/material/Paper";
-import Divider from "@mui/material/Divider";
-import Container from "@mui/material/Container";
-import useMediaQuery from "@mui/material/useMediaQuery";
-import { useTheme } from "@mui/material/styles";
-import Accordion from "@mui/material/accordion";
-import AccordionSummary from "@mui/material/AccordionSummary";
-import AccordionDetails from "@mui/material/AccordionDetails";
+
+
+import { styled, useTheme } from "@mui/material/styles";
+import {Paper, Box , Grid, ListItem, List, Typography ,Divider, Container, useMediaQuery, Accordion, AccordionSummary, AccordionDetails, Stack, Button} from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AddIcon from "@mui/icons-material/Add";
-import Stack from "@mui/material/Stack";
-import Button from "@mui/material/Button";
 import Link from "next/link";
 
-const Item = styled(Paper)(({ theme }) => ({
-  backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
-  ...theme.typography.body2,
-  padding: theme.spacing(1),
-  textAlign: "center",
-  color: theme.palette.text.secondary,
-}));
+
+
 
 function Footer() {
   let currentBreakPoint = useTheme();
@@ -339,16 +322,12 @@ function Footer() {
             <Accordion>
               <AccordionSummary
                 expandIcon={<AddIcon />}
-                aria-controls="panel1a-content"
-                id="panel1a-header"
               >
-                <Typography>viola account</Typography>
+              viola account
               </AccordionSummary>
               <AccordionDetails>
-                <Typography>
                   im lorem ipsum and have no idea why you should use my junk
                   content only for development!!!!
-                </Typography>
               </AccordionDetails>
             </Accordion>
           </Grid>
