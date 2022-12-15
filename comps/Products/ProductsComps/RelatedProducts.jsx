@@ -5,8 +5,8 @@ import PopularProductsCard from '../../violaObjects/PopularProductsCard';
 import { Swiper, SwiperSlide } from "swiper/react";
 import { useTheme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
-import dummyProducts from '../dummyProducts.json'
-function RelatedProducts({...dummyProducts}) {
+
+function RelatedProducts() {
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));

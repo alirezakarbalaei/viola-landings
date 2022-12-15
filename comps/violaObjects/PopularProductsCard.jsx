@@ -6,9 +6,13 @@ import CardContent from "@mui/material/CardContent";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Link from 'next/link';
+import ProductsContext from '../../context/ProductsContext';
 
-function PopularProductsCard({ children, title,productType, slug,price }) {
+function PopularProductsCard({ children, title,price, category, slug }) {
  
+  // console.log('this is product category: ', category)
+ 
+//  console.log('product card: ', productsData)
   return (
     <Card
       sx={{
@@ -77,7 +81,7 @@ function PopularProductsCard({ children, title,productType, slug,price }) {
           <Typography variant="p" sx={{color:'#7A00D9', fontFamily:'normal'}} >UAED 10</Typography>
         </Box>
         <Box sx={{display:'flex',justifyContent:'flex-end',width:'100%'}} >
-          <Link href='/' >
+          <Link  href={`/products/${category}/${slug}`} >
         <Button sx={{ background: "#FFC23D", width:'131px', fontWeight:'500' }}>شارژ اکانت</Button>
           </Link>
         </Box>

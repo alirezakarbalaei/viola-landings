@@ -10,10 +10,10 @@ import useMediaQuery from "@mui/material/useMediaQuery";
 import ProductsContext from '../context/ProductsContext';
 import SampleSvg from '../public/assets/header/figma.svg'
 
-function PopularProducts() {
+function PopularProducts({productsData}) {
   const {products} = useContext(ProductsContext);
   const populars = products.products;
-  console.log('this is popular products: ', populars)
+  // console.log('this is popular products: ', populars)
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
@@ -38,7 +38,7 @@ function PopularProducts() {
       >
         {populars.map((popular,i) => (
           <SwiperSlide key={i} style={{padding:'20px auto',display:'flex', justifyContent: lessThanSm? 'center' : null }} >
-            <PopularProductsCard title={popular.title} slug={popular.slug} price={popular.price} productType={popular.productType}>
+            <PopularProductsCard  title={popular.title} category={popular.ProductType} slug={popular.slug} price={popular.price} >
               <img width={lessThanMd ? '75px' : '114px'} src={popular.logo} alt={popular.alt_title} />
             </PopularProductsCard>
           </SwiperSlide>

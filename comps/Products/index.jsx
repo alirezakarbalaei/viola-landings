@@ -1,4 +1,4 @@
-import React, {useContext} from "react";
+import React, {useContext, useState} from "react";
 import { Grid } from "@mui/material";
 import Box from "@mui/material";
 import { Typography } from "@mui/material";
@@ -22,13 +22,30 @@ import Spain from "../../public/assets/Products/flags/ea.svg";
 import RelatedProducts from "./ProductsComps/RelatedProducts";
 import ProductsContext from "../../context/ProductsContext";
 
-export default function Products({ productDetails }) {
+export default function Products({ productDetails, cpConfig }) {
+// started states for dyamic components
+// Cp keys define component and Cf key defines Config
+const [breadCrumbsCp, setBreadCrumbsCp] = useState(cpConfig.breadCrumbsCf);
+const [commentCp, setCommentCp] = useState('')
+const [ relatedCp, setRelatedCp] = useState('')
+const [rechargeFormCp, setRechargeFormCp] = useState(cpConfig.rechargeFormCf)
+const [invoiceCp, setInvoiceCp] = useState('')
+const [invoiceFormCp, setInvoiceFormCp] = useState('')
+const [illustrationCp, setIllustrationCp] = useState('')
+const [giftCardsCp, setGiftCardsCp] = useState('')
+const [flagsCp, setFlags] = useState(cpConfig.flagsCf)
+const [datailCp, setDetailCp] = useState('')
+const [otherProductsCp, setOtherProductsCp] = useState('')
+
+
+
   const products = useContext(ProductsContext)
   const router = useRouter();
   const { slug } = router.query;
 
-  console.log("this is product slug in products landing from router: ", slug);
-  console.log(" with previus param: ", router.pathname);
+  console.log('this is product component configs: ', cpConfig)
+  // console.log("this is product slug in products landing from router: ", slug);
+  // console.log(" with previus param: ", router.pathname);
 
   const countries = [
     { name: "آمریکا", countryCode: "us", countryFlag: <Us /> },
@@ -54,8 +71,7 @@ export default function Products({ productDetails }) {
 
   return (
     <Container maxWidth="xl">
-      <BreadCrumbs />
-
+{breadCrumbsCp && <BreadCrumbs/> }
       <Grid
         container
         sx={{
@@ -70,8 +86,8 @@ export default function Products({ productDetails }) {
         }}
         mb='100px'
       >
-        {/* <Flags countries={countries} /> */}
-        <FormF />
+      {flagsCp && <Flags countries={countries} />}
+        {rechargeFormCp && <FormF /> }
         <Illustration />
       </Grid>
       {/* <GiftcardPrice prices={prices}  /> */}

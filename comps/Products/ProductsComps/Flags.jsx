@@ -41,6 +41,7 @@ const Flags = ({ countries }) => {
             }}
             aria-label ={country.name}
             value={country.name}
+            key={i}
           >
             <Box
               sx={{

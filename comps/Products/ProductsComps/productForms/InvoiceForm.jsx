@@ -12,7 +12,7 @@ import England from '../../../../public/assets/Products/flags/gb-eng.svg'
 const InvoiceForm = () => {
 
     const handleSubmit = (values) => {
-        console.log(values);
+        // console.log(values);
       };
 
   return (

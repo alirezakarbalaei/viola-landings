@@ -17,7 +17,7 @@ export default function ProductDetail({ title, descripton }) {
 
   const handleExpands = () => {
     setOpen(!open)
-    console.log(open)
+    // console.log(open)
   }
   return (
     <Box
