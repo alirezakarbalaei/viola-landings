@@ -4,8 +4,13 @@ import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Button from "@mui/material/Button";
 import { ToggleButtonGroup, ToggleButton } from "@mui/material";
+import DollarSvg from '../../../public/assets/Products/dollar.svg';
 
-export default function GiftcardPrice({prices}) {
+
+export default function GiftcardPrices({prices}) {
+
+ 
+
   const [flag, setFlag] = React.useState('us')
   const handleFlags = (event, newFlag) => {
     setFlag(newFlag)
@@ -23,7 +28,7 @@ export default function GiftcardPrice({prices}) {
               overflow:'hidden',
               background: "red",
               display: "flex",
-              flexDirection: "column",
+              flexDirection: "row",
               alignItems: "center",
               justifyContent: "center",
               gap: "2px",
@@ -39,9 +44,10 @@ export default function GiftcardPrice({prices}) {
                 filter:'grayscale(0)',
               }
             }}
-            aria-label ={price.name}
-            value={price.name}
+            aria-label ={price.unit}
+            value={price.amount}
           >
+        
             <Box
               sx={{
                 position: "relative",
@@ -52,11 +58,12 @@ export default function GiftcardPrice({prices}) {
                 width: "100px",
                 height: "70px",
                 borderRadius: "10px",
+                background:'#8F00FF'
               }}
             >
-              
+                <DollarSvg/>
             </Box>
-            <Typography variant="cardDetail">`گیفت کارت ${}`</Typography>
+            <Typography variant="cardDetail">{`گیفت کارت ${price.amount} دلاری`}</Typography>
           </ToggleButton>
         ))}
       </ToggleButtonGroup>

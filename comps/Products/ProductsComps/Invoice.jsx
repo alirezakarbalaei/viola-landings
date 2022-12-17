@@ -21,7 +21,7 @@ const Invoice = () => {
       }}
       p={2}
 >
-<Typography variant="h1" my={1}>
+<Typography variant="h1" my={2}>
         مجموع فاکتور شما
       </Typography>
       <Box
@@ -43,28 +43,31 @@ const Invoice = () => {
       >
         با این خرید ۳۲ توکن UAED دریافت کنید
       </Box>
-      <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+      <Box sx={{ display: "flex", justifyContent: "space-between", fontWeight:'500' }} my={1} >
         <Typography variant="p">مبلغ پرداختی</Typography>
         <Typography variant="p">10 $</Typography>
       </Box>
-      <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+      <Box sx={{ display: "flex", justifyContent: "space-between", fontWeight:'500' }} my={1}>
         <Typography variant="p">مبلغ پرداختی</Typography>
         <Typography variant="p">10 $</Typography>
       </Box>
-      <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+      <Box sx={{ display: "flex", justifyContent: "space-between", fontWeight:'500' }} my={1} mb={3}>
         <Typography variant="p">مبلغ پرداختی</Typography>
         <Typography variant="p">10 $</Typography>
       </Box>
 
       <Divider variant="middle" />
 
-      <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+      <Box sx={{ display: "flex", justifyContent: "space-between", fontWeight:'500' }} my={1} mt={3}>
         <Typography variant="p">مبلغ نهایی</Typography>
         <Typography variant="p">۴۰۰.۰۰۰ تومان</Typography>
       </Box>
 
-      <Box sx={{ width: "100%", display: "flex", justifyContent: "flex-end" }}>
-        <Button variant="contained" sx={{ background: "#FFC23D" }}>
+      <Box sx={{ width: "100%", display: "flex", justifyContent: "flex-end" }} my={2}>
+        <Button variant="contained" sx={{ background: "#FFC23D", color:'#3F3F3F', ':hover' : {
+          background:'green',
+          color:'#fff'
+        } }}>
           ثبت و پرداخت
         </Button>
       </Box>

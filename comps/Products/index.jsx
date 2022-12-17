@@ -8,11 +8,11 @@ import {
   BreadCrumbs,
   Flags,
   Illustration,
-  GiftcardPrice,
+  GiftcardPrices,
   ProductInvoice,
   ProductDetail,
   ProductComments,
-  FormF,
+  RechargeForm,
   Invoice,
 } from "./ProductsComps";
 import Us from "../../public/assets/Products/flags/us.svg";
@@ -32,7 +32,7 @@ const [rechargeFormCp, setRechargeFormCp] = useState(cpConfig.rechargeFormCf)
 const [invoiceCp, setInvoiceCp] = useState('')
 const [invoiceFormCp, setInvoiceFormCp] = useState('')
 const [illustrationCp, setIllustrationCp] = useState('')
-const [giftCardsCp, setGiftCardsCp] = useState('')
+const [giftCardsCp, setGiftCardsCp] = useState(cpConfig.giftCardsCf)
 const [flagsCp, setFlags] = useState(cpConfig.flagsCf)
 const [datailCp, setDetailCp] = useState('')
 const [otherProductsCp, setOtherProductsCp] = useState('')
@@ -87,10 +87,10 @@ const [otherProductsCp, setOtherProductsCp] = useState('')
         mb='100px'
       >
       {flagsCp && <Flags countries={countries} />}
-        {rechargeFormCp && <FormF /> }
+        {rechargeFormCp && <RechargeForm /> }
         <Illustration />
+      {giftCardsCp && <GiftcardPrices prices={prices} />}
       </Grid>
-      {/* <GiftcardPrice prices={prices}  /> */}
 
       <Grid container sx={{ justifyContent: "space-between" }} spacing={3} mb='100px' >
         <ProductInvoice />

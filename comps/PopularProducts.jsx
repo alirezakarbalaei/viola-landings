@@ -38,7 +38,7 @@ function PopularProducts({productsData}) {
       >
         {populars.map((popular,i) => (
           <SwiperSlide key={i} style={{padding:'20px auto',display:'flex', justifyContent: lessThanSm? 'center' : null }} >
-            <PopularProductsCard  title={popular.title} category={popular.ProductType} slug={popular.slug} price={popular.price} >
+            <PopularProductsCard  title={popular.title} id={popular.id} category={popular.ProductType} slug={popular.slug} price={popular.price} >
               <img width={lessThanMd ? '75px' : '114px'} src={popular.logo} alt={popular.alt_title} />
             </PopularProductsCard>
           </SwiperSlide>

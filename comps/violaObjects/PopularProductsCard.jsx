@@ -8,7 +8,7 @@ import Typography from "@mui/material/Typography";
 import Link from 'next/link';
 import ProductsContext from '../../context/ProductsContext';
 
-function PopularProductsCard({ children, title,price, category, slug }) {
+function PopularProductsCard({ children, title,price, category, slug, id }) {
  
   // console.log('this is product category: ', category)
  
@@ -81,7 +81,7 @@ function PopularProductsCard({ children, title,price, category, slug }) {
           <Typography variant="p" sx={{color:'#7A00D9', fontFamily:'normal'}} >UAED 10</Typography>
         </Box>
         <Box sx={{display:'flex',justifyContent:'flex-end',width:'100%'}} >
-          <Link  href={`/products/${category}/${slug}`} >
+          <Link  href={`/products/${category}/${id}`} >
         <Button sx={{ background: "#FFC23D", width:'131px', fontWeight:'500' }}>شارژ اکانت</Button>
           </Link>
         </Box>

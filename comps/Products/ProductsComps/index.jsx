@@ -5,6 +5,6 @@ export { default as ProductInvoice } from './ProductInvoice';
 export { default as Invoice } from './Invoice';
 export { default as BreadCrumbs } from './BreadCrumbs';
 export { default as ProductComments } from './ProductComments';
-export { default as GiftcardPrice } from './GiftcardPrice';
-export { default as FormF } from './productForms/FormF';
+export { default as GiftcardPrices } from './GiftcardPrices';
+export { default as RechargeForm } from './productForms/RechargeForm';
 export { default as RelatedProducts } from './RelatedProducts'

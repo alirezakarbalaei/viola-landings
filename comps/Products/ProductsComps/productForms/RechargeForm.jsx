@@ -28,7 +28,7 @@ const currencies = [
   },
 ];
 
-export default function FormF() {
+export default function RechargeForm() {
   const handleSubmit = (values) => {
     // console.log(values);
   };

@@ -1,6 +1,15 @@
 
  const lightTheme = {
     direction:"rtl",
+    components: {
+      MuiInputBase: {
+        styleOverrides: {
+            input: {
+              border:'orange',
+            },
+        }
+    }
+    },
     palette: {
         mode:"light",
         common:{

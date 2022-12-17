@@ -4,10 +4,8 @@ import { useField } from 'formik';
 import { alpha, styled, useTheme } from '@mui/material/styles';
 
 
-const ViolaInput = ({label, ...props}) => {
-    const [ field, meta] = useField(props);
-    // console.log('field: ', field);
-    // console.log('meta: ', meta);
+const ViolaInput = ({label, value}) => {
+
 
   return (
     <Box sx={{display:'flex', flexDirection:'column',mb:'16px'}} >
@@ -21,7 +19,7 @@ const ViolaInput = ({label, ...props}) => {
             boxShadow:'3px 3px 10px rgba(0, 0, 0, 0.1)',
           },    
         }}
-        my={1} {...field} {...props} />
+        my={1} />
     </Box>
   )
 }
