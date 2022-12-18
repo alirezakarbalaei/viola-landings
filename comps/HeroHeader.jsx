@@ -175,17 +175,19 @@ function HeroHeader() {
             sx={{ direction: heroDirection === "rtl" ? "rtl" : "ltr",position:'relative',mb:{xs:10,} }}
             xs={12}
             md={6}
+            my={8}
           >
             <Box
               sx={{
                 display: { xs: "none", sm: "none", md: "flex" },
                 flexDirection: "column",
                 alignItems: "center",
+                mr:2
               }}
             >
               <img
-              width="164px"
-              height="130px"
+              width="264px"
+              height="230px"
               src="/assets/logo/white-logo.svg"
               alt=""
             />
@@ -193,7 +195,7 @@ function HeroHeader() {
               ویولا، امن‌ترین راهکار پرداخت ارزی
               </Typography>
             </Box>
-            <Calculator />
+            {/* <Calculator /> */}
           </Grid>
         </Grid>
   

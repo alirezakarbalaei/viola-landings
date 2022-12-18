@@ -1,12 +1,36 @@
-import Box from "@mui/material/Box";
-import Grid from "@mui/material/Grid";
-import Typography from "@mui/material/Typography";
+import React, {useContext, useState} from 'react';
+import {Grid, Box, Typography, useMediaQuery} from "@mui/material";
 import PopularProductsCard from '../violaObjects/PopularProductsCard';
 import { Swiper, SwiperSlide } from "swiper/react";
 import { useTheme } from "@mui/material/styles";
-import useMediaQuery from "@mui/material/useMediaQuery";
+import ProductsContext from "../../context/ProductsContext";
 
-function RelatedProducts() {
+const dummyProducts = [
+  {
+    title:'1',
+    productType:'gift-cards',
+    imgSrc:'/assets/products/spotify.svg',
+  },
+  {
+    title:'2',
+    productType:'gift-cards',
+    imgSrc:'/assets/products/spotify.svg',
+  },
+  {
+    title:'3',
+    productType:'gift-cards',
+    imgSrc:'/assets/products/spotify.svg',
+  },
+  {
+    title:'4',
+    productType:'gift-cards',
+    imgSrc:'/assets/products/spotify.svg',
+  },
+]
+
+function RelatedProducts({populars}) {
+
+
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
@@ -22,17 +46,17 @@ function RelatedProducts() {
         محصولات پر مخاطب
       </Typography>
       <Swiper
-         grabCursor={true}
-      spaceBetween={lessThanMd? lessThanSm ? 300 : 200 : 420}
+      spaceBetween={lessThanMd? lessThanSm ? 300 : 200 : 410}
         style={{width:'100%'}}
+        loop={true}
         slidesPerView={lessThanMd? lessThanSm ? 1 : 2 : 4}
         navigation={lessThanMd ? true : false}
         className="mySwiper"
       >
-        {dummyProducts.map((dummyProduct, index) => (
-          <SwiperSlide key={index} style={{padding:'20px auto',display:'flex', justifyContent: lessThanSm? 'center' : null }} >
-            <PopularProductsCard title={dummyProduct.title} productType={dummyProduct.productType}>
-              <img width={lessThanMd ? '75px' : '114px'} src={dummyProduct.imgSrc} alt={dummyProduct.title} />
+        {populars.map((popular,i) => (
+          <SwiperSlide key={i} style={{padding:'20px auto',display:'flex', justifyContent: lessThanSm? 'center' : null }} >
+            <PopularProductsCard  title={popular.title} id={popular.id} category={popular.ProductType} slug={popular.slug} price={popular.price} >
+              <img width={lessThanMd ? '75px' : '114px'} src={popular.logo} alt={popular.alt_title} />
             </PopularProductsCard>
           </SwiperSlide>
         ))}

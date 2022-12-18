@@ -16,33 +16,27 @@ export default function GiftcardPrices({prices}) {
     setFlag(newFlag)
   }
   return (
-    <Grid item sx={{ width: "100%" }} xs={12} sm={12} md={12} lg={12} py={2} sx={{background:'red'}}>
+    <Grid item sx={{ width: "100%",height:'auto' }} xs={12} sm={12} md={12} lg={12} py={2}>
     <Typography variant="h1" mb={3}>
     مبلغ گیفت کارت را انتخاب کنید
     </Typography>
-    <ToggleButtonGroup value={flag} exclusive sx={{ display: "flex", flexDirection: "row", gap: "12px" }} onChange={ handleFlags} >
+    <Grid container value={flag} exclusive sx={{ display: "flex",width:'100%',flexDirection: "row", gap: "40px", height:'53px' }} onChange={ handleFlags} >
         {prices.map((price, i) => (
-          <ToggleButton
+          <Grid item xs={12} sm={12} md={2} lg={2}>
+          <Button
+          key={i}
             sx={{
               position: "relative",
               overflow:'hidden',
-              background: "red",
               display: "flex",
               flexDirection: "row",
               alignItems: "center",
-              justifyContent: "center",
-              gap: "2px",
-              width: "100%",
-              background: "#FFF",
-              width: "fit-content",
-              padding: "10px",
+              width: "258px",
               borderRadius: "8px",
               boxShadow: "3px 3px 30px rgba(0, 0, 0, 0.1)",
-              border:'none',
-              filter:'grayscale(1)',
-              "&:focus" : {
-                filter:'grayscale(0)',
-              }
+              padding:0,
+              lineHeight:0
+          
             }}
             aria-label ={price.unit}
             value={price.amount}
@@ -52,21 +46,18 @@ export default function GiftcardPrices({prices}) {
               sx={{
                 position: "relative",
                 overflow: "hidden",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                width: "100px",
-                height: "70px",
-                borderRadius: "10px",
-                background:'#8F00FF'
+                background:'#8F00FF',
+                height:'100%',
+                width:'30%'
               }}
             >
                 <DollarSvg/>
             </Box>
-            <Typography variant="cardDetail">{`گیفت کارت ${price.amount} دلاری`}</Typography>
-          </ToggleButton>
+            <Typography variant="cardDetail" sx={{width:'70%'}}>{`گیفت کارت ${price.amount} دلاری`}</Typography>
+          </Button>
+          </Grid>
         ))}
-      </ToggleButtonGroup>
+      </Grid>
   </Grid>
   )
 }

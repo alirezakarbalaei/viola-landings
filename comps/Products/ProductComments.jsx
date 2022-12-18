@@ -1,7 +1,5 @@
-import React from 'react'
+import React, {useState} from 'react'
 import {Grid, Box, Typography, Avatar} from '@mui/material';
-
-
 
 
 
@@ -41,7 +39,8 @@ const dummyComments = [
    userName:'کاربر شماره یک',
    date:'1401.10.08',
    body:'با سلام، چطور میتونم پرداخت اشتراکی برای محص.لات داشته باشم؟این یک متن تست لورم ایپسوم می باشد.',
-   adminReplay:'true',
+   adminReplay:true,
+   replayer:'مدیر',
    replayDate:'1401.10.26',
    avatarSrc:'https://violapay.com/assets/avatar/sample.svg',
    replayBody:'لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ'
@@ -51,26 +50,34 @@ const dummyComments = [
       userName:'کاربر شماره دو',
       date:'1401.06.10',
       body:'با سلام، چطور میتونم پرداخت اشتراکی برای محص.لات داشته باشم؟این یک متن تست لورم ایپسوم می باشد.',
-      adminReplay:'false',
+      adminReplay:false,
       replayDate:'',
       avatarSrc:'',
       replayBody:''
        },
 ]
 
+
+
 const ProductComments = () => {
+
+  
+
+
+
   return (
     <Grid container >
       {dummyComments.map((comment ) => (
-      <Grid item xs={12} sm={12} md={12} lg={12} key={comment.id} >
+      <Grid item xs={12} sm={12} md={12} lg={12} key={comment.id} mt={5}>
         <Box sx={{display:'flex',flexDirection:'row',alignItems:'center',gap:'20px',width:'100%'}}>
         <Avatar sx={{width:56, height:56}} {...stringAvatar('علی قدیمی')} />
             <Typography variant='h1'>{comment.userName}</Typography>
-            <Typography variant='subtitle' >{comment.date}</Typography>
+            <Typography variant='subtitle' mx={8} >{comment.date}</Typography>
         </Box>
         <Typography>
           {comment.body}
         </Typography>
+        { comment.adminReplay && <SubComment sx={{background:'red'}} subKey={comment.id} userName={comment.replayer} date={comment.replayDate} body={comment.replayBody} />}
       </Grid>
       ))}
     </Grid>
@@ -78,3 +85,20 @@ const ProductComments = () => {
 }
 
 export default ProductComments
+
+
+
+export const SubComment = ({subKey, userName, date, body}) => {
+  return (
+    <Grid item xs={12} sm={12} md={12} lg={12} key={subKey} sx={{width:'80%',ml:7, mt:2}} >
+         <Box sx={{display:'flex',flexDirection:'row',alignItems:'center',gap:'20px',width:'100%'}}>
+        <Avatar sx={{width:56, height:56}} {...stringAvatar('علی قدیمی')} />
+            <Typography variant='h1'>{userName}</Typography>
+            <Typography variant='subtitle' mx={8} >{date}</Typography>
+        </Box>
+        <Typography>
+          {body}
+        </Typography>
+    </Grid>
+  )
+}

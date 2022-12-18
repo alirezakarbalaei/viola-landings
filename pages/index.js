@@ -51,7 +51,7 @@ export default function Home({productsData}) {
       <ProductsContext.Provider value={{products, setProducts}} >
       <HeroHeader handleMouseIcon={handleMouseIcon} />
       <Container  maxWidth='xl'>
-      <LandingCalc/>
+      {/* <LandingCalc/> */}
       <Services scrollToRef={scrollToRef}  />
       <PopularProducts />
       {/* <VideoSection /> */}

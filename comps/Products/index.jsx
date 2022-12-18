@@ -7,4 +7,5 @@ export { default as BreadCrumbs } from './BreadCrumbs';
 export { default as ProductComments } from './ProductComments';
 export { default as GiftcardPrices } from './GiftcardPrices';
 export { default as RechargeForm } from './productForms/RechargeForm';
-export { default as RelatedProducts } from './RelatedProducts'
+export { default as RelatedProducts } from './RelatedProducts';
+export { default as CommentForm } from './productForms/CommentForm';

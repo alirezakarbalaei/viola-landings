@@ -11,5 +11,4 @@ export const accountRecharge = {
         flagsCf:false,
         datailCf:false,
         otherProductsCf:false,
-    
 }

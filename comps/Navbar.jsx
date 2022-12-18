@@ -1,29 +1,30 @@
-import * as React from "react";
-import PropTypes from "prop-types";
-import AppBar from "@mui/material/AppBar";
-import Box from "@mui/material/Box";
-import Divider from "@mui/material/Divider";
-import Drawer from "@mui/material/Drawer";
-import IconButton from "@mui/material/IconButton";
-import List from "@mui/material/List";
-import ListItem from "@mui/material/ListItem";
-import ListItemButton from "@mui/material/ListItemButton";
-import ListItemText from "@mui/material/ListItemText";
+import React, { useState } from "react";
 import MenuIcon from "@mui/icons-material/Menu";
-import Toolbar from "@mui/material/Toolbar";
-import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
-import { makeStyles } from "@mui/styles";
+import {
+  Button,
+  Grid,
+  Typography,
+  Toolbar,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemText,
+  Divider,
+  Drawer,
+  Box,
+  AppBar,
+  IconButton,
+  Popper,
+  Avatar,
+  Fade
+} from "@mui/material";
 import useScrollTrigger from "@mui/material/useScrollTrigger";
-import Image from "next/image";
-import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
-import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined';
-import HeadsetMicOutlinedIcon from '@mui/icons-material/HeadsetMicOutlined';
+import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
+import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
+import HeadsetMicOutlinedIcon from "@mui/icons-material/HeadsetMicOutlined";
 import { useTheme } from "@mui/material/styles";
-import Container from "@mui/material/Container";
-import Grid from "@mui/material/Grid";
 import Link from "next/link";
-import { useRouter } from 'next/router';
+import { useRouter } from "next/router";
 
 const drawerWidth = 240;
 const navItems = [
@@ -33,11 +34,11 @@ const navItems = [
   // { name: "درباره ما", path: "/aboutUs" },
   // {name:'قوانین',path:'/privacyPolicy'},
   // {name:'وبلاگ',path:"/"},
-  {name:'پشتیبانی',path:"/"},
-  {name:'پرداخت بین‌الملل',path:"/"},
-  {name:'رمز ارز',path:'/'},
-  {name:'کارت‌های اعتباری',path:'/'},
-  {name:'خانه',path:"/"},
+  { name: "پشتیبانی", path: "/" },
+  { name: "پرداخت بین‌الملل", path: "/" },
+  { name: "رمز ارز", path: "/" },
+  { name: "کارت‌های اعتباری", path: "/" },
+  { name: "خانه", path: "/" },
 ];
 
 function ElevationScroll(props) {
@@ -74,9 +75,10 @@ function ElevationScroll(props) {
   });
 }
 
-
-
 function Navbar(props) {
+  const [acChecked, setAcChecked] = useState(false) // for animate account popper
+  const [anchorEl, setAnchorEl] = React.useState(null); //for account popper
+  const [arrowRef, setArrowRef] = useState(null); // its for popper arrow
   const router = useRouter();
   const navDirection = useTheme().direction;
   const { window } = props;
@@ -85,6 +87,99 @@ function Navbar(props) {
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
   };
+
+  const acAnimation = () => {
+    setAcChecked(!acChecked)
+  }
+
+  // start the avatar color and word generator function
+  function stringToColor(string) {
+    let hash = 0;
+    let i;
+
+    /* eslint-disable no-bitwise */
+    for (i = 0; i < string.length; i += 1) {
+      hash = string.charCodeAt(i) + ((hash << 5) - hash);
+    }
+
+    let color = "#";
+
+    for (i = 0; i < 3; i += 1) {
+      const value = (hash >> (i * 8)) & 0xff;
+      color += `00${value.toString(16)}`.slice(-2);
+    }
+    /* eslint-enable no-bitwise */
+
+    return color;
+  }
+
+  function stringAvatar(name) {
+    return {
+      sx: {
+        bgcolor: stringToColor(name),
+      },
+      children: `${name.split(" ")[0][0]}`,
+    };
+  }
+  // end the avatar color and word generator function
+
+  const handleClick = (event) => {
+    setAnchorEl(anchorEl ? null : event.currentTarget);
+  }; // for popper
+
+  const open = Boolean(anchorEl);
+  const id = open ? "simple-popper" : undefined; // for popper
+
+  const violaPopper = (
+    <Popper
+      id={id}
+      open={open}
+      anchorEl={anchorEl}
+      sx={{zIndex:1100,position:'absolute'}}
+    >
+   
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          width: "300px",
+          p:3,
+          background:'#fff',
+          borderRadius:'15px 15px 15px 15px'
+        }}
+      >
+   <Box sx={{display:'flex', alignItems:'center'}} my={2} >
+   <Avatar sx={{ width: 56, height: 56 }} {...stringAvatar("علی قدیمی")} />
+        <Typography variant="cardDetail" mx={2} >علی قدیمی</Typography>
+   </Box>
+      <Divider variant="middle" />
+      <Box sx={{display:'flex', justifyContent:'center', alignItems:'center', gap:'10px'}} mt={1} >
+      <Link href='/signup' >
+      <Button variant='text' >
+        ثبت نام
+      </Button>
+      </Link>
+      |
+      <Link href='/signin' >
+      <Button variant='text' >
+        ورود
+      </Button>
+      </Link>
+      </Box>
+      
+      <Link href='/' >
+      <Button variant='text' textAlign='center' >
+        گردونه شانس
+      </Button>
+      </Link>
+      <Link href='/' >
+      <Button variant='text' textAlign='center' >
+        پشتیبانی
+      </Button>
+      </Link>
+      </Box>
+    </Popper>
+  );
 
   const drawer = (
     <Box onClick={handleDrawerToggle} sx={{ textAlign: "center" }}>
@@ -117,7 +212,7 @@ function Navbar(props) {
   return (
     <Box
       position="absolute"
-      sx={{ direction: navDirection === "rtl" ? "rtl" : "ltr"}}
+      sx={{ direction: navDirection === "rtl" ? "rtl" : "ltr" }}
     >
       <ElevationScroll>
         <AppBar component="nav" color="transparent">
@@ -125,23 +220,27 @@ function Navbar(props) {
             <Box
               variant="h6"
               component="div"
-              sx={{ flexGrow: 1, display: { xs:'flex',sm: "flex", md: "none" },alignItems: "center" }}
+              sx={{
+                flexGrow: 1,
+                display: { xs: "flex", sm: "flex", md: "none" },
+                alignItems: "center",
+              }}
             >
               {/* mobile logo place */}
-              <Link href='/userpanel'>
+              {/* <Link href='/userpanel'> */}
+              <Button aria-describedby={id} type="button" onClick={handleClick}  >
+                <AccountCircleOutlinedIcon sx={{ color: "primary.light" }} />
+              </Button>
+              {/* </Link> */}
+              <Link href="/userpanel">
                 <Button>
-              <AccountCircleOutlinedIcon sx={{ color: "primary.light" }} />
+                  <HeadsetMicOutlinedIcon sx={{ color: "primary.light" }} />
                 </Button>
               </Link>
-              <Link href='/userpanel'>
+              <Link href="/userpanel">
                 <Button>
-              <HeadsetMicOutlinedIcon sx={{  color: "primary.light" }} />
-              </Button>
-              </Link>
-              <Link href='/userpanel'>
-                <Button>
-              <SearchOutlinedIcon sx={{ color: "primary.light" }} />
-              </Button>
+                  <SearchOutlinedIcon sx={{ color: "primary.light" }} />
+                </Button>
               </Link>
             </Box>
 
@@ -153,20 +252,22 @@ function Navbar(props) {
                 alignItems: "center",
               }}
             >
-              <Link href='/userpanel'>
+              <Button aria-describedby={id} type="button" onClick={handleClick} onChange={acAnimation}>
+                <AccountCircleOutlinedIcon sx={{ color: "primary.light" }} />
+              </Button>
+                <Fade in={acChecked} timeout={1000}>
+
+              {violaPopper}
+                </Fade>
+              <Link href="/userpanel">
                 <Button>
-              <AccountCircleOutlinedIcon sx={{ color: "primary.light" }} />
+                  <HeadsetMicOutlinedIcon sx={{ color: "primary.light" }} />
                 </Button>
               </Link>
-              <Link href='/userpanel'>
+              <Link href="/userpanel">
                 <Button>
-              <HeadsetMicOutlinedIcon sx={{  color: "primary.light" }} />
-              </Button>
-              </Link>
-              <Link href='/userpanel'>
-                <Button>
-              <SearchOutlinedIcon sx={{ color: "primary.light" }} />
-              </Button>
+                  <SearchOutlinedIcon sx={{ color: "primary.light" }} />
+                </Button>
               </Link>
             </Box>
             <IconButton
@@ -175,22 +276,28 @@ function Navbar(props) {
               onClick={handleDrawerToggle}
               sx={{
                 mr: 2,
-                display: { sm: "block", md: "block",lg:'none' },
-                color:'#fff',
+                display: { sm: "block", md: "block", lg: "none" },
+                color: "#fff",
               }}
             >
               <MenuIcon />
             </IconButton>
             <Box
               sx={{
-                display: { xs: "none", sm: "none", md: "none",lg:'flex',gap:'20px' },
+                display: {
+                  xs: "none",
+                  sm: "none",
+                  md: "none",
+                  lg: "flex",
+                  gap: "20px",
+                },
                 alignItems: { sm: "center" },
               }}
             >
               {/* these navs are shown in desktop mode */}
               {navItems.map((item, index) => (
                 <Link key={index} href={item.path}>
-                    {item.name}
+                  {item.name}
                 </Link>
               ))}
               {/* this is desktop logo */}
@@ -217,11 +324,11 @@ function Navbar(props) {
             keepMounted: true, // Better open performance on mobile.
           }}
           sx={{
-            display: { xs: "block", sm: "block",md:'block' },
+            display: { xs: "block", sm: "block", md: "block" },
             "& .MuiDrawer-paper": {
               boxSizing: "border-box",
               width: drawerWidth,
-              left:'0'
+              left: "0",
             },
           }}
         >

@@ -101,6 +101,7 @@ function Footer() {
         boxShadow: "3px 3px 50px 3px rgba(0, 0, 0, 0.15)",
         background: "#282828",
         pt: 5,
+        mt:5
       }}
     >
       <Container maxWidth="xl" sx={{ color: "#fff" }}>
