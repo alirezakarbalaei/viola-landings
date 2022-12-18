@@ -15,8 +15,7 @@ import {
   AppBar,
   IconButton,
   Popper,
-  Avatar,
-  Fade
+  Avatar
 } from "@mui/material";
 import useScrollTrigger from "@mui/material/useScrollTrigger";
 import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
@@ -25,6 +24,7 @@ import HeadsetMicOutlinedIcon from "@mui/icons-material/HeadsetMicOutlined";
 import { useTheme } from "@mui/material/styles";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import shadows from "@mui/material/styles/shadows";
 
 const drawerWidth = 240;
 const navItems = [
@@ -76,7 +76,7 @@ function ElevationScroll(props) {
 }
 
 function Navbar(props) {
-  const [acChecked, setAcChecked] = useState(false) // for animate account popper
+  const [cookie, setCookie] = useState(false) // set the specific places to show  to th user after login or register whit get cookie
   const [anchorEl, setAnchorEl] = React.useState(null); //for account popper
   const [arrowRef, setArrowRef] = useState(null); // its for popper arrow
   const router = useRouter();
@@ -88,9 +88,6 @@ function Navbar(props) {
     setMobileOpen(!mobileOpen);
   };
 
-  const acAnimation = () => {
-    setAcChecked(!acChecked)
-  }
 
   // start the avatar color and word generator function
   function stringToColor(string) {
@@ -148,12 +145,12 @@ function Navbar(props) {
           borderRadius:'15px 15px 15px 15px'
         }}
       >
-   <Box sx={{display:'flex', alignItems:'center'}} my={2} >
+    {cookie && <Box sx={{display:'flex', alignItems:'center'}} my={2} >
    <Avatar sx={{ width: 56, height: 56 }} {...stringAvatar("علی قدیمی")} />
         <Typography variant="cardDetail" mx={2} >علی قدیمی</Typography>
-   </Box>
-      <Divider variant="middle" />
-      <Box sx={{display:'flex', justifyContent:'center', alignItems:'center', gap:'10px'}} mt={1} >
+   </Box>}
+      {cookie && <Divider variant="middle" sx={{mb:2}} />}
+      { !cookie && <Box sx={{display:'flex', justifyContent:'center', alignItems:'center', gap:'10px'}}  >
       <Link href='/signup' >
       <Button variant='text' >
         ثبت نام
@@ -165,8 +162,13 @@ function Navbar(props) {
         ورود
       </Button>
       </Link>
-      </Box>
+      </Box>}
       
+      { cookie && <Link href='/' >
+      <Button variant='text' textAlign='center' >
+         داشبورد
+      </Button>
+      </Link>}
       <Link href='/' >
       <Button variant='text' textAlign='center' >
         گردونه شانس
@@ -177,6 +179,11 @@ function Navbar(props) {
         پشتیبانی
       </Button>
       </Link>
+      { cookie && <Link href='/' >
+      <Button variant='text' textAlign='center' >
+        خروج
+      </Button>
+      </Link> }
       </Box>
     </Popper>
   );
@@ -252,13 +259,10 @@ function Navbar(props) {
                 alignItems: "center",
               }}
             >
-              <Button aria-describedby={id} type="button" onClick={handleClick} onChange={acAnimation}>
+              <Button aria-describedby={id} type="button" onClick={handleClick} >
                 <AccountCircleOutlinedIcon sx={{ color: "primary.light" }} />
               </Button>
-                <Fade in={acChecked} timeout={1000}>
-
-              {violaPopper}
-                </Fade>
+              {violaPopper} {/*fade component called via variable*/} 
               <Link href="/userpanel">
                 <Button>
                   <HeadsetMicOutlinedIcon sx={{ color: "primary.light" }} />
