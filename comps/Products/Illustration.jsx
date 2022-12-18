@@ -1,6 +1,6 @@
 import { Grid } from "@mui/material";
-import Figma from '../../../public/assets/Products/figma.svg';
-import Giftcard from '../../../public/assets/Products/giftcard.svg';
+import Figma from '../../public/assets/Products/figma.svg';
+import Giftcard from '../../public/assets/Products/giftcard.svg';
 
 export default function Illustration({illustrationSrc}) {
   return (

@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Button from "@mui/material/Button";
 import { ToggleButtonGroup, ToggleButton } from "@mui/material";
-import DollarSvg from '../../../public/assets/Products/dollar.svg';
+import DollarSvg from '../../public/assets/Products/dollar.svg';
 
 
 export default function GiftcardPrices({prices}) {

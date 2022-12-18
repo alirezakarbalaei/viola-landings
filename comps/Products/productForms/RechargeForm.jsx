@@ -3,11 +3,11 @@ import { Formik, Form, Field, useField, ErrorMessage } from "formik";
 import axios from "axios";
 import { object, string } from "yup";
 import { Box, Typography, TextField, Button, Grid } from "@mui/material";
-import ViolaInput from "../../../violaObjects/ViolaInput";
-import ViolaMenuItem from '../../../violaObjects/ViolaMenuItem';
-import SpotifyIconSvg from '../../../../public/assets/Products/spotify-icon.svg';
-import Us from '../../../../public/assets/Products/flags/us.svg';
-import England from '../../../../public/assets/Products/flags/gb-eng.svg'
+import ViolaInput from "../../violaObjects/ViolaInput";
+import ViolaMenuItem from '../../violaObjects/ViolaMenuItem';
+import SpotifyIconSvg from '../../../public/assets/Products/spotify-icon.svg';
+import Us from '../../../public/assets/Products/flags/us.svg';
+import England from '../../../public/assets/Products/flags/gb-eng.svg'
 
 const NameValidation = object().shape({
   email: string().email().required("Required"),

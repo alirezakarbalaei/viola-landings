@@ -8,7 +8,7 @@ import {
   AccordionSummary,
   AccordionDetails,
 } from "@mui/material";
-import SpotifySvg from "../../../public/assets/Products/spotify.svg";
+import SpotifySvg from "../../public/assets/Products/spotify.svg";
 import {ExpandMore, ExpandLess} from '@mui/icons-material';
 
 
