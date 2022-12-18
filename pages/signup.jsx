@@ -2,6 +2,8 @@ import React from 'react'
 import { Container, Box, Button, Typography, Paper } from '@mui/material';
 import Link from 'next/link';
 import ViolaLogo from '../public/assets/logo/colorful-logo.svg'
+import OtpInput from "react-otp-input";
+
 
 const signup = () => {
   return (
@@ -19,6 +21,7 @@ const signup = () => {
             <Typography variant='h2' >
             لطفا کد 6 رقمی پیامک شده را وارد کنید
             </Typography>
+            <OtpInput />
         </Paper>
     </Container>
   )
