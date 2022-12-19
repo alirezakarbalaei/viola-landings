@@ -30,8 +30,9 @@ import { giftCards } from "./FeaturesConfig";
 export const getStaticPaths = async () => {
       const res = await fetch(process.env.REACT_APP_GIFTCARDS_CATEGORY);
       const data = await res.json();
+      const products = data.data.items
 
-      const paths = await data.map( giftCard => {
+      const paths = await products.map( giftCard => {
         return {
           params: {slug: giftCard.slug.toString()}
         }
@@ -45,11 +46,12 @@ export const getStaticPaths = async () => {
 
     export const getStaticProps = async (context) => {
      const slug = context.params.slug;
+     console.log('this is product slug in ssg: ',slug)
      const res = await fetch(`https://violapayment.com/api/site/product/${slug}`)
      const data = await res.json();
 
      return {
-      props: {product: data}
+      props: {product: data.data.product}
      }
 
     }
@@ -57,7 +59,15 @@ export const getStaticPaths = async () => {
 
 
 export default function Products({product}) {
-  console.log('products from gift card dynamic route: ', product)
+
+  console.log('this is ssg product: ', product)
+  // const fetchData = async () => {
+  //   const res = await fetch(process.env.REACT_APP_GIFTCARDS_CATEGORY)
+  //   const data = await res.json();
+  //   const products = data.data.items
+  //   console.log('this is fetched data: ',products)
+  // }
+  // fetchData();
   // started states for dyamic components
   // Cp keys define component and Cf key defines Config
   const [breadCrumbsCp, setBreadCrumbsCp] = useState(giftCards.breadCrumbsCf);
