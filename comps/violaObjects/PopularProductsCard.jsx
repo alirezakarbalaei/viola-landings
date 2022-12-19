@@ -81,7 +81,7 @@ function PopularProductsCard({ children, title,price, category, slug, id }) {
           <Typography variant="p" sx={{color:'#7A00D9', fontFamily:'normal'}} >UAED 10</Typography>
         </Box>
         <Box sx={{display:'flex',justifyContent:'flex-end',width:'100%'}} >
-          <Link  href={`/products/${category}/${id}`} >
+          <Link  href={`/products/${category}/${slug}`} >
         <Button sx={{ background: "#FFC23D", width:'131px', fontWeight:'500' }}>شارژ اکانت</Button>
           </Link>
         </Box>

@@ -1,13 +1,6 @@
 import * as React from "react";
-import Box from "@mui/material/Box";
-import Card from "@mui/material/Card";
-import CardActions from "@mui/material/CardActions";
-import CardContent from "@mui/material/CardContent";
-import Button from "@mui/material/Button";
-import Typography from "@mui/material/Typography";
+import {Box, Card, CardActions, CardContent, Button, Typography, Avatar, Stack} from "@mui/material";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
-import Avatar from "@mui/material/Avatar";
-import Stack from "@mui/material/Stack";
 
 function NewsCard({
   children,
@@ -19,11 +12,13 @@ function NewsCard({
   views,
 }) {
   return (
+    <Button variant='text' sx={{border:'none', borderRadius:'10px'}} >
     <Card
       sx={{
         position: "relative",
         overflow: "hidden",
         borderRadius: "10px",
+        boxShadow:'3px 3px 30px rgba(0, 0, 0, 0.1)',
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -54,7 +49,7 @@ function NewsCard({
         <Typography
          variant='tagSize'
               style={{
-                margin: "10px 17px",
+                margin: "10px 7px",
                 background: "#FFFFFF",
                 borderRadius: "8px",
                 textAlign:'center'
@@ -67,7 +62,7 @@ function NewsCard({
             key={index}
             variant='tagSize'
               style={{
-                margin: "10px 17px",
+                margin: "10px 3px",
                 background: "#FFFFFF",
                 borderRadius: "8px",
                 textAlign:'center'
@@ -106,7 +101,7 @@ function NewsCard({
           <Box
             sx={{
               position:'absolute',
-              right:'40px',
+              right:'54px',
               height: "35px",
               background: "#ffc23d",
               color: "#fff",
@@ -156,9 +151,7 @@ function NewsCard({
           variant="cardHeader"
           sx={{
             color: "#000000",
-          px:'17px',
-
-            fontSize: { xs: "14px", md: "18px" },
+            textAlign:'left',
           }}
         >
           {title}
@@ -172,6 +165,7 @@ function NewsCard({
         </Box>
       </CardContent>
     </Card>
+    </Button>
   );
 }
 

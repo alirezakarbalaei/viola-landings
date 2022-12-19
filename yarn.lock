@@ -3588,6 +3588,11 @@ react-leaflet@^4.1.0:
   dependencies:
     "@react-leaflet/core" "^2.1.0"
 
+react-otp-input@^2.4.0:
+  version "2.4.0"
+  resolved "https://registry.yarnpkg.com/react-otp-input/-/react-otp-input-2.4.0.tgz#0f0a3de1d8c8d564e2e4fbe5d6b7b56e29e3a6e6"
+  integrity sha512-AIgl7u4sS9BTNCxX1xlaS5fPWay/Zml8Ho5LszXZKXrH1C/TiFsTQGmtl13UecQYO3mSF3HUzG2rrDf0sjEFmg==
+
 react-phone-input-material-ui@^2.17.4:
   version "2.17.4"
   resolved "https://registry.yarnpkg.com/react-phone-input-material-ui/-/react-phone-input-material-ui-2.17.4.tgz#2297de7bc519b755d69ecede61a7075af7364344"

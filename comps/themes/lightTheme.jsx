@@ -87,7 +87,7 @@
         fontSize:'15px'
       },
       tagSize: {
-        fontSize:'14px',
+        fontSize:'.6rem',
         padding:'6px'
       },
       footer: {

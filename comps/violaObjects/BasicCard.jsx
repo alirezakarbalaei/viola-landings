@@ -8,6 +8,8 @@ import Typography from "@mui/material/Typography";
 
 export default function BasicCard({ children, title }) {
   return (
+    <Button variant='text' sx={{  border: 'none',
+        borderRadius: '10px'}} >
     <Card
       sx={{
         position:'relative',
@@ -18,15 +20,15 @@ export default function BasicCard({ children, title }) {
         flexDirection: "column",
         justifyContent:'center',
         alignItems: "center",
-        m:1,
         height:{xs:"200px",sm:'268px',md:"268px",lg:"268px"},
         maxHeight:"211px",
         width:{xs:"134px",sm:"190px",md:"209px",lg:'208px'},
         minWidth:{sm:"240px",md:"180px",lg:'208px'},
         fontWeight:'700',
         transition:'1s',
-        border:'none',
-        boxShadow:'none'
+        boxShadow:'none',
+        border: '1px solid #E6E6E6',
+        borderRadius: '10px',
       }}
     >
       <CardContent
@@ -52,5 +54,6 @@ export default function BasicCard({ children, title }) {
       </CardContent>
       <Typography variant='cardHeader' sx={{ textAlign: "center", my: 5 }}>{title}</Typography>
     </Card>
+    </Button>
   );
 }

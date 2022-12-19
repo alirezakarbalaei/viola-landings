@@ -24,7 +24,40 @@ import Spain from "../../../public/assets/Products/flags/ea.svg";
 import ProductsContext from "../../../context/ProductsContext";
 import { giftCards } from "./FeaturesConfig";
 
-export default function Products() {
+
+
+
+export const getStaticPaths = async () => {
+      const res = await fetch(process.env.REACT_APP_GIFTCARDS_CATEGORY);
+      const data = await res.json();
+
+      const paths = await data.map( giftCard => {
+        return {
+          params: {slug: giftCard.slug.toString()}
+        }
+      });
+
+      return {
+        paths: paths,
+        fallback: false
+      }
+    }
+
+    export const getStaticProps = async (context) => {
+     const slug = context.params.slug;
+     const res = await fetch(`https://violapayment.com/api/site/product/${slug}`)
+     const data = await res.json();
+
+     return {
+      props: {product: data}
+     }
+
+    }
+
+
+
+export default function Products({product}) {
+  console.log('products from gift card dynamic route: ', product)
   // started states for dyamic components
   // Cp keys define component and Cf key defines Config
   const [breadCrumbsCp, setBreadCrumbsCp] = useState(giftCards.breadCrumbsCf);
@@ -41,55 +74,9 @@ export default function Products() {
   const [datailCp, setDetailCp] = useState("");
   const [otherProductsCp, setOtherProductsCp] = useState("");
 
-  const {products} = useContext(ProductsContext);
-  const populars = products.products;
-  const router = useRouter();
-  const { slug } = router.query;
-  console.log(populars)
 
-  console.log("this is product component configs: ", giftCards);
-  // console.log("this is product slug in products landing from router: ", slug);
-  // console.log(" with previus param: ", router.pathname);
 
-  const countries = [
-    { name: "آمریکا", countryCode: "us", countryFlag: <Us /> },
-    { name: "انگلیس", countryCode: "gb-eng", countryFlag: <England /> },
-    { name: "کانادا", countryCode: "ca", countryFlag: <Canada /> },
-    { name: "اسپانیا", countryCode: "ea", countryFlag: <Spain /> },
-  ];
 
-  const prices = [
-    {
-      unit: "USD",
-      amount: [30, 50],
-      countryCode: "USA",
-      countryName: "آمریکا",
-    },
-    {
-      unit: "IRR",
-      amount: [55],
-      countryCode: "IR",
-      countryName: "ایران",
-    },
-    {
-      unit: "IRR",
-      amount: [55],
-      countryCode: "IR",
-      countryName: "ایران",
-    },
-    {
-      unit: "IRR",
-      amount: [55],
-      countryCode: "IR",
-      countryName: "ایران",
-    },
-    {
-      unit: "IRR",
-      amount: [55],
-      countryCode: "IR",
-      countryName: "ایران",
-    }
-  ];
 
   return (
     <Container maxWidth="xl">
@@ -108,10 +95,10 @@ export default function Products() {
         }}
         mb="100px"
       >
-        {flagsCp && <Flags countries={countries} />}
+        {/* {flagsCp && <Flags countries={countries} />} */}
         {rechargeFormCp && <RechargeForm />}
         <Illustration />
-        {giftCardsCp && <GiftcardPrices prices={prices} />}
+        {/* {giftCardsCp && <GiftcardPrices prices={prices} />} */}
       </Grid>
 
 
@@ -125,7 +112,7 @@ export default function Products() {
         <Invoice />
       </Grid>
       <ProductDetail />
-      <RelatedProducts populars={populars} />
+      {/* <RelatedProducts populars={populars} /> */}
       <CommentForm />
       <ProductComments />
     </Container>

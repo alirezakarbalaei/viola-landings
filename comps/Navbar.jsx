@@ -132,7 +132,9 @@ function Navbar(props) {
       id={id}
       open={open}
       anchorEl={anchorEl}
-      sx={{zIndex:1100,position:'absolute'}}
+      sx={{zIndex:1100,position:'absolute',
+      boxShadow:' 3px 3px 30px rgba(0, 0, 0, 0.1)'
+      }}
     >
    
       <Box
@@ -142,7 +144,7 @@ function Navbar(props) {
           width: "300px",
           p:3,
           background:'#fff',
-          borderRadius:'15px 15px 15px 15px'
+          borderRadius:'15px'
         }}
       >
     {cookie && <Box sx={{display:'flex', alignItems:'center'}} my={2} >

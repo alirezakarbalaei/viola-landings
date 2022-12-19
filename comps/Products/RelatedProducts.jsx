@@ -3,7 +3,6 @@ import {Grid, Box, Typography, useMediaQuery} from "@mui/material";
 import PopularProductsCard from '../violaObjects/PopularProductsCard';
 import { Swiper, SwiperSlide } from "swiper/react";
 import { useTheme } from "@mui/material/styles";
-import ProductsContext from "../../context/ProductsContext";
 
 const dummyProducts = [
   {

@@ -5,7 +5,7 @@ import styles from '../styles/Home.module.css'
 import Container from '@mui/material/Container';
 import HeroHeader from '../comps/HeroHeader'
 import Services from '../comps/Services'
-import VideoSection from '../comps/VideoSection'
+import VideoSection from '../comps/VideoSection/VideoSection'
 import Invitation from '../comps/Invitation'
 import FreeConsultation from '../comps/FreeConsultation';
 import UserExperience from '../comps/UserExperience';
@@ -34,7 +34,6 @@ export default function Home({productsData}) {
   const handleMouseIcon = () => {
     scrollToRef.current?.scrollIntoView({behavior:'smooth'});
   };
-
   useEffect(() => {
     setProducts(productsData)
   },[productsData,products])
@@ -54,7 +53,7 @@ export default function Home({productsData}) {
       {/* <LandingCalc/> */}
       <Services scrollToRef={scrollToRef}  />
       <PopularProducts />
-      {/* <VideoSection /> */}
+      <VideoSection />
       <News />
       <FreeConsultation />
       <UserExperience />
