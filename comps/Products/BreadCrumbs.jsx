@@ -9,14 +9,12 @@ import Box from '@mui/material/Box'
 
 function handleClick(event) {
     event.preventDefault();
-    // console.info('You clicked a breadcrumb.');
   }
 
   
 
 export default function BreadCrumbs({currentRoute}) {
   const router = useRouter();
-  // console.log('this router in breadCrumb component: ', router)
   return (
     <div role="presentation" onClick={handleClick} style={{marginBottom:'20px'}} >
            <Breadcrumbs aria-label="breadcrumb">

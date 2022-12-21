@@ -30,7 +30,6 @@ const currencies = [
 
 export default function RechargeForm() {
   const handleSubmit = (values) => {
-    // console.log(values);
   };
 
   return (
@@ -55,7 +54,6 @@ export default function RechargeForm() {
             >پرداخت ارزی در سایت‌های بین المللی</Typography>
             </Box>
             <Typography variant="h2" my={2}>اطلاعات خرید خود را وارد کنید</Typography>
-            {/* {console.log(formik)} */}
             <Form>
               <Grid container spacing={1} >
                 <Grid item xs={12} sm={12} md={12} lg={12}>

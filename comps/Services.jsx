@@ -8,7 +8,6 @@ import ProductsContext from '../context/ProductsContext';
 export default function Services({scrollToRef}) {
   const {products} = useContext(ProductsContext);
   const categories = products.categories;
-  // console.log('products retrived from servicers field: ', categories)
   
   return (
     <Box ref={scrollToRef} sx={{ mt: 18,width:"100%"}}>

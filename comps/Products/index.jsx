@@ -9,3 +9,4 @@ export { default as GiftcardPrices } from './GiftcardPrices';
 export { default as RechargeForm } from './productForms/RechargeForm';
 export { default as RelatedProducts } from './RelatedProducts';
 export { default as CommentForm } from './productForms/CommentForm';
+export { default as OtherProducts } from './OtherProducts';

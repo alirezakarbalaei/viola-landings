@@ -17,7 +17,6 @@ export default function ProductDetail({ title, descripton }) {
 
   const handleExpands = () => {
     setOpen(!open)
-    // console.log(open)
   }
   return (
     <Box
@@ -28,7 +27,7 @@ export default function ProductDetail({ title, descripton }) {
         boxShadow: "3px 3px 10px rgba(0, 0, 0, 0.1)",
       
     }}
-    mb='100px'
+    my='100px'
     >
     <Accordion sx={{
    

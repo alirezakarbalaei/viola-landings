@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState, useEffect} from 'react';
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
@@ -7,24 +7,20 @@ import { ToggleButtonGroup, ToggleButton } from "@mui/material";
 import DollarSvg from '../../public/assets/Products/dollar.svg';
 
 
-export default function GiftcardPrices({prices}) {
+export default function GiftcardPrices({filterPrice,handleGiftCard,giftCard,setGiftCard}) {
+useEffect(() => {
+},[])
+console.log('from gift cards: ',filterPrice)
 
- 
-
-  const [flag, setFlag] = React.useState('us')
-  const handleFlags = (event, newFlag) => {
-    setFlag(newFlag)
-  }
   return (
     <Grid item sx={{ width: "100%",height:'auto' }} xs={12} sm={12} md={12} lg={12} py={2}>
     <Typography variant="h1" mb={3}>
     مبلغ گیفت کارت را انتخاب کنید
     </Typography>
-    <Grid container value={flag} exclusive sx={{ display: "flex",width:'100%',flexDirection: "row", gap: "40px", height:'53px' }} onChange={ handleFlags} >
-        {prices.map((price, i) => (
-          <Grid item xs={12} sm={12} md={2} lg={2}>
+    {/* <Grid container value={giftCard} exclusive sx={{ display: "flex",width:'100%',flexDirection: "row", gap: "40px", height:'53px' }} onChange={ handleGiftCard} >
+        {amount.map((j, i) => (
+          <Grid item xs={12} sm={12} md={2} lg={2} key={i} >
           <Button
-          key={i}
             sx={{
               position: "relative",
               overflow:'hidden',
@@ -38,8 +34,8 @@ export default function GiftcardPrices({prices}) {
               lineHeight:0
           
             }}
-            aria-label ={price.unit}
-            value={price.amount}
+            // aria-label ={price.unit}
+            // value={price.amount}
           >
         
             <Box
@@ -53,11 +49,11 @@ export default function GiftcardPrices({prices}) {
             >
                 <DollarSvg/>
             </Box>
-            <Typography variant="cardDetail" sx={{width:'70%'}}>{`گیفت کارت ${price.amount} دلاری`}</Typography>
+            <Typography variant="cardDetail" sx={{width:'70%'}}>{j}</Typography>
           </Button>
           </Grid>
         ))}
-      </Grid>
+      </Grid> */}
   </Grid>
   )
 }

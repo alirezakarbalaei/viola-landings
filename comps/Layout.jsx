@@ -16,7 +16,6 @@ function Layout({children}) {
     },[router])
     }
  
-  console.log('this is router from layout: ', router.asPath)
   return (
     <>
       <CssBaseline />

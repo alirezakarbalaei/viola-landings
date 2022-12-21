@@ -25,7 +25,6 @@ const ProductInvoice = () => {
   })
 
    
-      console.log('these are formik values',formik)
 
   return (
       <form>

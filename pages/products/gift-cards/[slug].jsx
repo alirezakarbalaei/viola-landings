@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Grid } from "@mui/material";
 import Box from "@mui/material";
 import { Typography } from "@mui/material";
@@ -16,6 +16,7 @@ import {
   RelatedProducts,
   Invoice,
   CommentForm,
+  OtherProducts
 } from "../../../comps/Products";
 import Us from "../../../public/assets/Products/flags/us.svg";
 import England from "../../../public/assets/Products/flags/gb-eng.svg";
@@ -23,6 +24,7 @@ import Canada from "../../../public/assets/Products/flags/ca.svg";
 import Spain from "../../../public/assets/Products/flags/ea.svg";
 import ProductsContext from "../../../context/ProductsContext";
 import { giftCards } from "./FeaturesConfig";
+import { useFormik } from 'formik';
 
 
 
@@ -46,12 +48,11 @@ export const getStaticPaths = async () => {
 
     export const getStaticProps = async (context) => {
      const slug = context.params.slug;
-     console.log('this is product slug in ssg: ',slug)
      const res = await fetch(`https://violapayment.com/api/site/product/${slug}`)
      const data = await res.json();
 
      return {
-      props: {product: data.data.product}
+      props: {product: data.data}
      }
 
     }
@@ -59,15 +60,14 @@ export const getStaticPaths = async () => {
 
 
 export default function Products({product}) {
+  const [relatedProducts, setRelatedProducts] = useState(product.related_products)
+  const [otherProducts, setOtherProducts] = useState(product.other_services)
+  const [prices, setPrices] = useState(product.product.body.profile_data.prices);
+  const [flag, setFlag] = useState()
+  const [filterPrice, setFilterPrice] = useState(prices[0].amount)
+const [countries, setCountries] = useState(prices.countryName)
+const [giftCard, setGiftCard] = useState()
 
-  console.log('this is ssg product: ', product)
-  // const fetchData = async () => {
-  //   const res = await fetch(process.env.REACT_APP_GIFTCARDS_CATEGORY)
-  //   const data = await res.json();
-  //   const products = data.data.items
-  //   console.log('this is fetched data: ',products)
-  // }
-  // fetchData();
   // started states for dyamic components
   // Cp keys define component and Cf key defines Config
   const [breadCrumbsCp, setBreadCrumbsCp] = useState(giftCards.breadCrumbsCf);
@@ -85,7 +85,16 @@ export default function Products({product}) {
   const [otherProductsCp, setOtherProductsCp] = useState("");
 
 
+ 
+  const handleGiftCard = (event, newGiftCard) => {
+    setGiftCard(newGiftCard)
+  }
 
+  useEffect(() => {
+    const filteredObj = prices.filter((price) => price.countryCode === flag)
+    setFilterPrice(filteredObj)
+  },[flag])
+console.log(filterPrice)
 
 
   return (
@@ -105,10 +114,13 @@ export default function Products({product}) {
         }}
         mb="100px"
       >
-        {/* {flagsCp && <Flags countries={countries} />} */}
+        {flagsCp && <Flags flag={flag} setFlag={setFlag} prices={prices} />}
         {rechargeFormCp && <RechargeForm />}
         <Illustration />
-        {/* {giftCardsCp && <GiftcardPrices prices={prices} />} */}
+        
+        {giftCardsCp && <GiftcardPrices filterPrice={filterPrice} giftCard={giftCard} setGiftCard={setGiftCard} handleGiftCard={handleGiftCard}  />}
+
+         
       </Grid>
 
 
@@ -121,8 +133,9 @@ export default function Products({product}) {
         <ProductInvoice />
         <Invoice />
       </Grid>
+      <RelatedProducts relatedProducts={relatedProducts} />
       <ProductDetail />
-      {/* <RelatedProducts populars={populars} /> */}
+      <OtherProducts otherProducts={otherProducts} />
       <CommentForm />
       <ProductComments />
     </Container>

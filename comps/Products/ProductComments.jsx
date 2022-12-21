@@ -67,8 +67,8 @@ const ProductComments = () => {
 
   return (
     <Grid container >
-      {dummyComments.map((comment ) => (
-      <Grid item xs={12} sm={12} md={12} lg={12} key={comment.id} mt={5}>
+      {dummyComments.map((comment, i ) => (
+      <Grid item xs={12} sm={12} md={12} lg={12} mt={5}  key={i} >
         <Box sx={{display:'flex',flexDirection:'row',alignItems:'center',gap:'20px',width:'100%'}}>
         <Avatar sx={{width:56, height:56}} {...stringAvatar('علی قدیمی')} />
             <Typography variant='h1'>{comment.userName}</Typography>

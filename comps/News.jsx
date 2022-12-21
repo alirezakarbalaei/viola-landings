@@ -3,7 +3,7 @@ import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import BasicCard from "./violaObjects/BasicCard";
-import NewsCard from "./violaObjects/NewsCard";
+import PostCard from "./violaObjects/PostCard";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { useTheme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
@@ -78,7 +78,7 @@ function News() {
       >
         {newsPosts.map((newsPost, index) => (
           <SwiperSlide key={index}>
-            <NewsCard 
+            <PostCard 
             title={newsPost.postTitle}
             tags={newsPost.tags}
             publisherName={newsPost.publisherName}
@@ -94,7 +94,7 @@ function News() {
                 src={newsPost.postThumbnail}
                 alt=""
               />
-            </NewsCard>
+            </PostCard>
           </SwiperSlide>
         ))}
       </Swiper>

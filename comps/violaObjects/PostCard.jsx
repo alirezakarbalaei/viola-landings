@@ -2,14 +2,15 @@ import * as React from "react";
 import {Box, Card, CardActions, CardContent, Button, Typography, Avatar, Stack} from "@mui/material";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 
-function NewsCard({
-  children,
-  title,
-  tags,
-  publisherName,
-  publisherPic,
-  publishedDate,
-  views,
+function PostCard({
+  children = null,
+  title = null,
+  excerpt = null,
+  tags = null,
+  publisherName = null,
+  publisherPic = null,
+  publishedDate = null,
+  views = null,
 }) {
   return (
     <Button variant='text' sx={{border:'none', borderRadius:'10px'}} >
@@ -41,12 +42,12 @@ function NewsCard({
           position: "relative",
           height: "50%",
           width: "100%",
-          background: "orange",
+          background: "#6A1B9A",
         }}
       >
         {/* this is tag box */}
         <Box sx={{ position: "absolute", top: "20px",display:'flex',justifyContent:'center',alignItems:'center' }}>
-        <Typography
+        {tags != null && <Typography
          variant='tagSize'
               style={{
                 margin: "10px 7px",
@@ -56,8 +57,8 @@ function NewsCard({
               }}
             >
               3+
-            </Typography>
-          {tags.map((tag, index) => (
+            </Typography>}
+          {tags != null && tags.map((tag, index) => (
             <Typography
             key={index}
             variant='tagSize'
@@ -74,7 +75,7 @@ function NewsCard({
         </Box>
 
         {/* this publisher box */}
-        <Box
+        { publisherName && publisherPic != null && <Box
           sx={{
             position: "absolute",
             display: "flex",
@@ -97,7 +98,7 @@ function NewsCard({
             src={publisherPic}
           />
 
-{/* this box connect publisher name to the publisher picture */}
+         {/* this box connect publisher name to the publisher picture */}
           <Box
             sx={{
               position:'absolute',
@@ -132,6 +133,7 @@ function NewsCard({
             {publisherName}
           </Typography>
         </Box>
+        }
 
         {/* this is image box */}
         <Box sx={{ height: "100%",height:'200px' }}>{children}</Box>
@@ -156,12 +158,21 @@ function NewsCard({
         >
           {title}
         </Typography>
+        { excerpt != null && <Typography
+          variant="cardHeader"
+          sx={{
+            color: "#000000",
+            textAlign:'left',
+          }}
+        >
+          {excerpt}
+        </Typography>}
         <Box sx={{ display: "flex",padding:'17px', justifyContent: "space-between", mb: -8}}>
-          <Typography variant="p">{publishedDate}</Typography>
-          <Typography sx={{ display: "flex" }} variant="p">
+        { publishedDate != null && <Typography variant="p">{publishedDate}</Typography>}
+        {views != null &&  <Typography sx={{ display: "flex" }} variant="p">
             <VisibilityOutlinedIcon sx={{ mx: "8px", color: "#969696" }} />
             {views}
-          </Typography>
+          </Typography>}
         </Box>
       </CardContent>
     </Card>
@@ -169,4 +180,4 @@ function NewsCard({
   );
 }
 
-export default NewsCard;
+export default PostCard;

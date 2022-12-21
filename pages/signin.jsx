@@ -21,15 +21,11 @@ const signin = () => {
     setVerification(verification)
      const wordCounter = verification.split('');
      if(wordCounter.length === 10){
-        console.log('counted words: ', wordCounter)
-        console.log('verification: ', verification)
      }else {
-      console.log('invalid otp code')
      }
   };
 
   
-  // console.log('signup otp formik', formik)
   return (
     <Container maxWidth="lg" sx={{ my: "70px", height:'100vh',display:'flex',gap:'20px', flexDirection:'column', alignItems:'center'}} >
         <Box sx={{width:{xs:150, sm:150, md:200, lg:300}}} >

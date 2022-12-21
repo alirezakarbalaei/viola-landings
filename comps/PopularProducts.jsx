@@ -13,7 +13,6 @@ import SampleSvg from '../public/assets/header/figma.svg'
 function PopularProducts({productsData}) {
   const {products} = useContext(ProductsContext);
   const populars = products.products;
-  // console.log('this is popular products: ', populars)
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));

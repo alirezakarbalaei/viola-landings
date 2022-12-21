@@ -10,7 +10,6 @@ const CommentForm = () => {
             description:''
         }
     })
-    console.log('this is commens form formik: ', formik)
 
   return (
     <form action="">

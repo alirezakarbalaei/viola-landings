@@ -1,40 +1,19 @@
-import React, {useContext, useState} from 'react';
-import {Grid, Box, Typography, useMediaQuery} from "@mui/material";
-import PopularProductsCard from '../violaObjects/PopularProductsCard';
+import React from "react";
+import BasicCard from "../violaObjects/BasicCard";
+import PopularProductsCard from "../violaObjects/PopularProductsCard";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { useTheme } from "@mui/material/styles";
+import {useMediaQuery, Box, Typography,} from "@mui/material";
+import "swiper/css";
 
-const dummyProducts = [
-  {
-    title:'1',
-    productType:'gift-cards',
-    imgSrc:'/assets/products/spotify.svg',
-  },
-  {
-    title:'2',
-    productType:'gift-cards',
-    imgSrc:'/assets/products/spotify.svg',
-  },
-  {
-    title:'3',
-    productType:'gift-cards',
-    imgSrc:'/assets/products/spotify.svg',
-  },
-  {
-    title:'4',
-    productType:'gift-cards',
-    imgSrc:'/assets/products/spotify.svg',
-  },
-]
 
-function RelatedProducts({populars}) {
-
+function RelatedProducts({relatedProducts}) {
 
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
 
- 
+  
   return (
     <Box sx={{ mt: 9, mb: 5, width: "100%" }}>
       <Typography
@@ -52,10 +31,10 @@ function RelatedProducts({populars}) {
         navigation={lessThanMd ? true : false}
         className="mySwiper"
       >
-        {populars.map((popular,i) => (
+        {relatedProducts.map((product,i) => (
           <SwiperSlide key={i} style={{padding:'20px auto',display:'flex', justifyContent: lessThanSm? 'center' : null }} >
-            <PopularProductsCard  title={popular.title} id={popular.id} category={popular.ProductType} slug={popular.slug} price={popular.price} >
-              <img width={lessThanMd ? '75px' : '114px'} src={popular.logo} alt={popular.alt_title} />
+            <PopularProductsCard  title={product.title} id={product.id} category={product.ProductType} slug={product.slug} price={product.price} >
+              <img width={lessThanMd ? '75px' : '114px'} src={product.logo} alt={product.alt_title} />
             </PopularProductsCard>
           </SwiperSlide>
         ))}

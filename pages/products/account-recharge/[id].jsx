@@ -44,9 +44,6 @@ const [otherProductsCp, setOtherProductsCp] = useState('')
   const router = useRouter();
   const { slug } = router.query;
 
-  console.log('this is product component configs: ', accountRecharge)
-  // console.log("this is product slug in products landing from router: ", slug);
-  // console.log(" with previus param: ", router.pathname);
 
   const countries = [
     { name: "آمریکا", countryCode: "us", countryFlag: <Us /> },
