@@ -1,11 +1,10 @@
 
+import {useState, useEffect} from 'react';
 import Navbar from "./Navbar"
 import Footer from "./Footer"
-import Container from '@mui/material/Container';
-import CssBaseline from "@mui/material/CssBaseline";
+import {Container, CssBaseline} from "@mui/material";
 import { useRouter } from 'next/router'
 import UserPanelNav from "./UserPanel/UserPanelNav";
-import {useState, useEffect} from 'react';
 
 function Layout({children}) {
   const [userpanel, setUserpanel] = useState(false)

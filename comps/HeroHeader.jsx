@@ -1,22 +1,8 @@
 import React from "react";
-import Grid from "@mui/material/Grid";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Paper from "@mui/material/Paper";
-import { styled } from "@mui/material/styles";
-import Calculator from "./violaObjects/Calculator";
-import Typography from "@mui/material/Typography";
-import { useTheme } from "@mui/material/styles";
-import Container from "@mui/material/Container";
-import useMediaQuery from "@mui/material/useMediaQuery";
+import {Grid, Box, Button, Container, Typography, useTheme } from "@mui/material";
+import useMediaQuery from '@mui/material/useMediaQuery'
 
-// const Item = styled(Paper)(({ theme }) => ({
-//   backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
-//   ...theme.typography.body2,
-//   padding: theme.spacing(1),
-//   textAlign: "center",
-//   color: theme.palette.text.secondary,
-// }));
+
 const heroHeaderPic = {
   width: "80%",
   margin: "50px auto",

@@ -1,9 +1,5 @@
-import React, {useEffect, useState} from 'react';
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
-import Grid from "@mui/material/Grid";
-import Button from "@mui/material/Button";
-import { ToggleButtonGroup, ToggleButton } from "@mui/material";
+import {useState} from 'react';
+import {Typography, Box, Grid, Button, ToggleButtonGroup, ToggleButton} from "@mui/material";
 import { styled } from "@mui/material/styles";
 
 
@@ -42,6 +38,13 @@ const Flags = ({ prices, handlePrices }) => {
               "&.Mui-selected" : {
                 filter:'grayscale(0)',
                 opacity:1
+              },
+              '&.MuiToggleButtonGroup-grouped' : {
+                borderRadius:'15px !important'
+              },
+              ":hover" : {
+                textShadow:'2px 2px 20px purple',
+                transform:'scale(1.1)'
               }
             }}
             onClick={() => {setFlag(price.countryCode); handlePrices(price) }}

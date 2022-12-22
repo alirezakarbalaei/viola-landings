@@ -2,13 +2,21 @@
  const lightTheme = {
     direction:"rtl",
     components: {
-      MuiInputBase: {
+      MuiOutlinedInput: {
         styleOverrides: {
-            input: {
-              border:'orange',
+          root: {
+           boxShadow:'3px 3px 10px rgba(0, 0, 0, 0.1)', // As an example color
+            "& .MuiOutlinedInput-notchedOutline": {
+              border: "none"
             },
+            "&.Mui-focused": {
+              "& .MuiOutlinedInput-notchedOutline": {
+                border: "none"
+              }
+            }
+          }
         }
-    }
+      }
     },
     palette: {
         mode:"light",

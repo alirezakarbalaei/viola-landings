@@ -1,4 +1,3 @@
-import * as React from "react";
 import {Box, Card, CardActions, CardContent, Button, Typography, Avatar, Stack} from "@mui/material";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 

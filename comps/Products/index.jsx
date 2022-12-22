@@ -10,3 +10,4 @@ export { default as RechargeForm } from './productForms/RechargeForm';
 export { default as RelatedProducts } from './RelatedProducts';
 export { default as CommentForm } from './productForms/CommentForm';
 export { default as OtherProducts } from './OtherProducts';
+export { default as StepperForm } from './ProductAuth/StepperForm';

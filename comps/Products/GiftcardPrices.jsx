@@ -1,11 +1,9 @@
-import React, {useState, useEffect, useContext} from 'react';
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
-import Grid from "@mui/material/Grid";
-import Button from "@mui/material/Button";
-import { ToggleButtonGroup, ToggleButton } from "@mui/material";
-import DollarSvg from '../../public/assets/Products/dollar.svg';
+import {useState, useEffect, useContext} from 'react';
+import {Typography, Box, Grid, Button,ToggleButtonGroup, ToggleButton} from "@mui/material";
 import FilteredGiftCards from '../../context/filteredGiftCards';
+import EuroIcon from '@mui/icons-material/Euro';
+import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
+import CurrencyPoundIcon from '@mui/icons-material/CurrencyPound';
 
 
 export default function GiftcardPrices({unit}) {
@@ -16,11 +14,12 @@ console.log('filtered price: ', filterPrice)
 },[filterPrice])
 
   return (
-    <Grid item sx={{ width: "100%",height:'auto' }} xs={12} sm={12} md={12} lg={12} py={2}>
+    <Grid item xs={12} sm={12} md={12} lg={12} mb={8}>
     <Typography variant="h1" mb={3}>
     مبلغ گیفت کارت را انتخاب کنید
     </Typography>
-    <ToggleButtonGroup container value={price}  exclusive sx={{ display: "flex",width:'100%',flexDirection: "row", gap: "40px", height:'53px' }}  >
+    <ToggleButtonGroup 
+    container value={price}  exclusive sx={{ display: "flex",width:'100%',flexDirection: "row", gap: "40px", height:'53px'}}  >
         {filterPrice.map((price, i) => (
       
           <ToggleButton
@@ -32,17 +31,28 @@ console.log('filtered price: ', filterPrice)
               alignItems: "center",
               width: "258px",
               borderRadius: "8px",
+              border:'none',
               boxShadow: "3px 3px 30px rgba(0, 0, 0, 0.1)",
-              padding:0,
-              lineHeight:0,
               transition:'.5s',
               opacity:0.3,
+              transition:'.5s',
+              boxShadow:'3px 3px 30px rgba(0, 0, 0, 0.1)',
               filter:'grayscale(1)',
               "&.Mui-selected" : {
                 filter:'grayscale(0)',
-                opacity:1
+                opacity:1,
+                background:'#fff'
+              },
+              '&.MuiToggleButtonGroup-grouped' : {
+                borderRadius:'15px !important'
+              },
+              ":hover" : {
+                background:'#bbbbbb',
+                color:'black',
+                textShadow:'2px 2px 20px black',
+                transform:'scale(1.1)'
               }
-          
+
             }}
             onClick={() => setPrice(price)}
             aria-label ={price}
@@ -52,16 +62,27 @@ console.log('filtered price: ', filterPrice)
         
             <Box
               sx={{
-                position: "relative",
+                position: "absolute",
                 overflow: "hidden",
                 background:'#8F00FF',
-                height:'100%',
-                width:'30%'
+                height:'100vh',
+                width:'20%',
+                top:0,
+                bottom:'150px',
+                left:0,
+                color:'#fff',
+                padding:'6px'
+               
               }}
             >
-                <DollarSvg/>
+                {unit === 'USD' && <AttachMoneyIcon sx={{fontSize:'40px'}}  /> }
+                {unit === 'EUR' && <EuroIcon sx={{fontSize:'40px'}}  />  }
+                {unit === 'GBP' && <CurrencyPoundIcon sx={{fontSize:'40px'}} />}
+                {unit === 'AED' && <i style={{fontSize:'25px' }} >دإ</i>}
             </Box>
-            <Typography variant="cardDetail" sx={{width:'70%'}}>{price} {unit}</Typography>
+            <Typography variant="cardDetail" sx={{width:'100%'}}>{`گیفت کارت ${price} `}{
+              unit === 'USD' && 'دلاری' || unit === 'EUR' && 'یورویی' || unit === 'GBP' && 'پوندی' || unit === 'AED' && 'درهمی'
+            }</Typography>
           </ToggleButton>
      
         )

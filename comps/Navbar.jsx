@@ -15,13 +15,13 @@ import {
   AppBar,
   IconButton,
   Popper,
-  Avatar
+  Avatar,
+  useTheme,
 } from "@mui/material";
 import useScrollTrigger from "@mui/material/useScrollTrigger";
-import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
+import SearchOutlined from "@mui/icons-material/SearchOutlined";
 import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
 import HeadsetMicOutlinedIcon from "@mui/icons-material/HeadsetMicOutlined";
-import { useTheme } from "@mui/material/styles";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import shadows from "@mui/material/styles/shadows";
@@ -248,7 +248,7 @@ function Navbar(props) {
               </Link>
               <Link href="/userpanel">
                 <Button>
-                  <SearchOutlinedIcon sx={{ color: "primary.light" }} />
+                  <SearchOutlined sx={{ color: "primary.light" }} />
                 </Button>
               </Link>
             </Box>
@@ -272,7 +272,7 @@ function Navbar(props) {
               </Link>
               <Link href="/userpanel">
                 <Button>
-                  <SearchOutlinedIcon sx={{ color: "primary.light" }} />
+                  <SearchOutlined sx={{ color: "primary.light" }} />
                 </Button>
               </Link>
             </Box>

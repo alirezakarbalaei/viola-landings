@@ -1,11 +1,7 @@
 import * as React from "react";
-import Box from "@mui/material/Box";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
-import Typography from "@mui/material/Typography";
-import Avatar from "@mui/material/Avatar";
-import { useTheme } from "@mui/material/styles";
-import useMediaQuery from "@mui/material/useMediaQuery";
+import {Box, Card, CardContent, Typography, Avatar} from "@mui/material";
+import { useTheme, useMediaQuery} from '@mui/material/styles'
+
 
 export default function CommentCard({
   userName = "زهیر دانش",

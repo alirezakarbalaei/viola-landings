@@ -23,7 +23,7 @@ export default function index({giftCardsCat}) {
         {
           giftCardsCat.map((giftCard, i) => (
             <Grid item xs={6} sm={6} md={3} lg={3} key={i} >
-            <Link href='/' >
+            <Link href={`/products/gift-cards/${giftCard.slug}`} >
             <Button variant='text' >
             <PostCard 
             title={giftCard.title}

@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import Head from 'next/head'
 import Image from 'next/image'
 import styles from '../styles/Home.module.css'
@@ -13,7 +13,6 @@ import News from '../comps/News';
 import LandingCalc from '../comps/LandingClac'
 import PopularProducts from '../comps/PopularProducts';
 import ProductsContext from '../context/ProductsContext';
-import { useEffect } from 'react';
 
 export const getStaticProps = async () => {
   const res = await fetch(`${process.env.REACT_APP_API_ROUTE}landing`) 

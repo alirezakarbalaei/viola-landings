@@ -1,6 +1,5 @@
 import React from "react";
-import {Box, Typography, TextField, MenuItem, Grid, Divider, Button} from "@mui/material";
-import { useTheme } from "@mui/material/styles";
+import {Box, useTheme, Typography, TextField, MenuItem, Grid, Divider, Button} from "@mui/material";
 
 const currencies = [
   {

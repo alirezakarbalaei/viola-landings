@@ -16,7 +16,8 @@ import {
   RelatedProducts,
   Invoice,
   CommentForm,
-  OtherProducts
+  OtherProducts,
+  StepperForm
 } from "../../../comps/Products";
 import Us from "../../../public/assets/Products/flags/us.svg";
 import England from "../../../public/assets/Products/flags/gb-eng.svg";
@@ -108,10 +109,8 @@ const [unit, setUnit] = useState(null)
         {rechargeFormCp && <RechargeForm />}
         <Illustration />
         
-        {giftCardsCp && <GiftcardPrices unit={unit}  />}
-
-         
       </Grid>
+        {giftCardsCp && <GiftcardPrices unit={unit}  />}
 
 
       <Grid
@@ -128,6 +127,7 @@ const [unit, setUnit] = useState(null)
       <OtherProducts otherProducts={otherProducts} />
       <CommentForm />
       <ProductComments />
+      <StepperForm/>
     </Container>
   );
 }
