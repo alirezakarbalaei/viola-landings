@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
@@ -7,7 +7,9 @@ import { ToggleButtonGroup, ToggleButton } from "@mui/material";
 import { styled } from "@mui/material/styles";
 
 
-const Flags = ({ prices, flag, setFlag }) => {
+const Flags = ({ prices, handlePrices }) => {
+  const [flag, setFlag] = useState(prices[0].countryCode)
+
 
   
   return (
@@ -34,7 +36,7 @@ const Flags = ({ prices, flag, setFlag }) => {
               borderRadius: "8px",
               boxShadow: "3px 3px 30px rgba(0, 0, 0, 0.1)",
               border:'none',
-              transition:'1s',
+              transition:'.5s',
               opacity:0.3,
               filter:'grayscale(1)',
               "&.Mui-selected" : {
@@ -42,7 +44,7 @@ const Flags = ({ prices, flag, setFlag }) => {
                 opacity:1
               }
             }}
-            onClick={() => setFlag(price.countryCode)}
+            onClick={() => {setFlag(price.countryCode); handlePrices(price) }}
             aria-label ={price.countryCode}
             value={price.countryCode}
             key={i}

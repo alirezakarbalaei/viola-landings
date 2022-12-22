@@ -30,6 +30,7 @@ export const getStaticProps = async () => {
 export default function Home({productsData}) {
 
   const [ products, setProducts] = useState(productsData)
+
   const scrollToRef = React.useRef(null);
   const handleMouseIcon = () => {
     scrollToRef.current?.scrollIntoView({behavior:'smooth'});
@@ -59,6 +60,7 @@ export default function Home({productsData}) {
       <UserExperience />
       </Container>
       <Invitation />
+
       </ProductsContext.Provider>
     </>
   )

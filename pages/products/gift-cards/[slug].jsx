@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState,useContext } from "react";
 import { Grid } from "@mui/material";
 import Box from "@mui/material";
 import { Typography } from "@mui/material";
@@ -23,9 +23,9 @@ import England from "../../../public/assets/Products/flags/gb-eng.svg";
 import Canada from "../../../public/assets/Products/flags/ca.svg";
 import Spain from "../../../public/assets/Products/flags/ea.svg";
 import ProductsContext from "../../../context/ProductsContext";
+import FilteredGiftCards from "../../../context/filteredGiftCards";
 import { giftCards } from "./FeaturesConfig";
 import { useFormik } from 'formik';
-
 
 
 
@@ -63,38 +63,28 @@ export default function Products({product}) {
   const [relatedProducts, setRelatedProducts] = useState(product.related_products)
   const [otherProducts, setOtherProducts] = useState(product.other_services)
   const [prices, setPrices] = useState(product.product.body.profile_data.prices);
-  const [flag, setFlag] = useState()
-  const [filterPrice, setFilterPrice] = useState(prices[0].amount)
+ 
 const [countries, setCountries] = useState(prices.countryName)
 const [giftCard, setGiftCard] = useState()
 
   // started states for dyamic components
   // Cp keys define component and Cf key defines Config
   const [breadCrumbsCp, setBreadCrumbsCp] = useState(giftCards.breadCrumbsCf);
-  const [commentCp, setCommentCp] = useState("");
-  const [relatedCp, setRelatedCp] = useState("");
-  const [rechargeFormCp, setRechargeFormCp] = useState(
-    giftCards.rechargeFormCf
-  );
-  const [invoiceCp, setInvoiceCp] = useState("");
-  const [invoiceFormCp, setInvoiceFormCp] = useState("");
-  const [illustrationCp, setIllustrationCp] = useState("");
+  const [rechargeFormCp, setRechargeFormCp] = useState(giftCards.rechargeFormCf);
   const [giftCardsCp, setGiftCardsCp] = useState(giftCards.giftCardsCf);
   const [flagsCp, setFlags] = useState(giftCards.flagsCf);
-  const [datailCp, setDetailCp] = useState("");
-  const [otherProductsCp, setOtherProductsCp] = useState("");
-
-
- 
   const handleGiftCard = (event, newGiftCard) => {
     setGiftCard(newGiftCard)
   }
+const {filterPrice, setFilterPrice} = useContext(FilteredGiftCards);
+const [unit, setUnit] = useState(null)
+  const handlePrices = ( clickedFlag) => {
+   setFilterPrice([...clickedFlag.amount])
+   setUnit(clickedFlag.unit)
+  }
 
-  useEffect(() => {
-    const filteredObj = prices.filter((price) => price.countryCode === flag)
-    setFilterPrice(filteredObj)
-  },[flag])
-console.log(filterPrice)
+
+
 
 
   return (
@@ -114,11 +104,11 @@ console.log(filterPrice)
         }}
         mb="100px"
       >
-        {flagsCp && <Flags flag={flag} setFlag={setFlag} prices={prices} />}
+        {flagsCp && <Flags prices={prices} handlePrices={handlePrices}  />}
         {rechargeFormCp && <RechargeForm />}
         <Illustration />
         
-        {giftCardsCp && <GiftcardPrices filterPrice={filterPrice} giftCard={giftCard} setGiftCard={setGiftCard} handleGiftCard={handleGiftCard}  />}
+        {giftCardsCp && <GiftcardPrices unit={unit}  />}
 
          
       </Grid>

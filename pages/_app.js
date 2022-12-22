@@ -11,6 +11,8 @@ import rtlPlugin from 'stylis-plugin-rtl';
 import { prefixer } from 'stylis';
 import { CacheProvider } from '@emotion/react';
 import createCache from '@emotion/cache';
+import FilteredGiftCards from '../context/filteredGiftCards';
+
 
 const cacheRtl = createCache({
   key: 'css',
@@ -19,6 +21,7 @@ const cacheRtl = createCache({
 
 function MyApp({ Component, pageProps }) {
 
+  const [filterPrice, setFilterPrice] = useState(['?','?']);
 
   const [darkMode, setDarkMode] = useState(false);
 
@@ -29,9 +32,12 @@ function MyApp({ Component, pageProps }) {
     <CacheProvider value={cacheRtl}>
     <ThemeProvider  theme={darkMode ? createTheme(darkTheme) : createTheme(lightTheme)}>
       <CssBaseline />
+      <FilteredGiftCards.Provider value={{filterPrice, setFilterPrice}}>
+
         <Layout>
           <Component {...pageProps} />
         </Layout>
+</FilteredGiftCards.Provider>
     </ThemeProvider>
     </CacheProvider>
   );
