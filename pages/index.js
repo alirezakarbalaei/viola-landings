@@ -1,8 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import Head from 'next/head'
-import Image from 'next/image'
-import styles from '../styles/Home.module.css'
-import Container from '@mui/material/Container';
+import {Container} from '@mui/material';
 import HeroHeader from '../comps/HeroHeader'
 import Services from '../comps/Services'
 import VideoSection from '../comps/VideoSection/VideoSection'
@@ -10,7 +8,6 @@ import Invitation from '../comps/Invitation'
 import FreeConsultation from '../comps/FreeConsultation';
 import UserExperience from '../comps/UserExperience';
 import News from '../comps/News';
-import LandingCalc from '../comps/LandingClac'
 import PopularProducts from '../comps/PopularProducts';
 import ProductsContext from '../context/ProductsContext';
 

@@ -1,12 +1,8 @@
-import React, { useRef, useState, useEffect } from "react";
+import React, {useState } from "react";
 // Import Swiper React components
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Paper } from "@mui/material";
 import CommentCard from "./violaObjects/CommentCard";
-import Typography from "@mui/material/Typography";
-import Divider from "@mui/material/Divider";
-import { useTheme } from "@mui/material/styles";
-import useMediaQuery from "@mui/material/useMediaQuery";
+import {Typography, Divider, useTheme, useMediaQuery} from "@mui/material";
 
 // Import Swiper styles
 import "swiper/css";

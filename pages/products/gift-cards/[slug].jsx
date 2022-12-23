@@ -1,8 +1,5 @@
-import React, { useEffect, useState,useContext } from "react";
+import React, {useState,useContext } from "react";
 import { Grid } from "@mui/material";
-import Box from "@mui/material";
-import { Typography } from "@mui/material";
-import { useRouter } from "next/router";
 import Container from "@mui/material/Container";
 import {
   BreadCrumbs,
@@ -19,14 +16,8 @@ import {
   OtherProducts,
   StepperForm
 } from "../../../comps/Products";
-import Us from "../../../public/assets/Products/flags/us.svg";
-import England from "../../../public/assets/Products/flags/gb-eng.svg";
-import Canada from "../../../public/assets/Products/flags/ca.svg";
-import Spain from "../../../public/assets/Products/flags/ea.svg";
-import ProductsContext from "../../../context/ProductsContext";
 import FilteredGiftCards from "../../../context/filteredGiftCards";
-import { giftCards } from "./FeaturesConfig";
-import { useFormik } from 'formik';
+import { giftCards } from "../../../comps/Products/VisualConfigs/GiftCards";
 
 
 

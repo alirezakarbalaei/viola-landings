@@ -6,7 +6,7 @@ import OtpInput from "react-otp-input";
 import { useFormik } from 'formik';
 
 
-const signup = () => {
+const Signup = () => {
   const [verification, setVerification] = useState('')
   const currentBreakPoint = useTheme();
   const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
@@ -82,4 +82,4 @@ const signup = () => {
   )
 }
 
-export default signup
+export default Signup

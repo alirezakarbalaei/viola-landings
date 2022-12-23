@@ -1,6 +1,5 @@
 import * as React from "react";
-import {Box, Card, CardContent, Typography, Avatar} from "@mui/material";
-import { useTheme, useMediaQuery} from '@mui/material/styles'
+import {Box, Card, CardContent, Typography, Avatar, useTheme, useMediaQuery} from "@mui/material";
 
 
 export default function CommentCard({

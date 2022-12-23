@@ -1,6 +1,5 @@
 import React from "react";
-import {Grid, Box, Button, Container, Typography, useTheme } from "@mui/material";
-import useMediaQuery from '@mui/material/useMediaQuery'
+import {Grid, Box, Button, Container, Typography, useTheme, useMediaQuery } from "@mui/material";
 
 
 const heroHeaderPic = {

@@ -17,8 +17,8 @@ import {
   Popper,
   Avatar,
   useTheme,
+  useScrollTrigger
 } from "@mui/material";
-import useScrollTrigger from "@mui/material/useScrollTrigger";
 import SearchOutlined from "@mui/icons-material/SearchOutlined";
 import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
 import HeadsetMicOutlinedIcon from "@mui/icons-material/HeadsetMicOutlined";

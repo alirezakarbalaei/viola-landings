@@ -17,8 +17,8 @@ export default function AccountRecharge({rechargeCat}) {
   return (
     <div>
       {
-        rechargeCat.map((category) => (
-          <h1>{category.title}</h1>
+        rechargeCat.map((category,i) => (
+          <h1 key={i} >{category.title}</h1>
         ))
       }
     </div>

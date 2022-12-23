@@ -1,14 +1,7 @@
-import Box from "@mui/material/Box";
-import Grid from "@mui/material/Grid";
-import TextField from "@mui/material/TextField";
-import Typography from "@mui/material/Typography";
-import Container from "@mui/material/Container";
+import {Box, Grid, TextField, Typography, Container, Button} from "@mui/material";
 import * as yup from "yup";
 import { useFormik } from 'formik';
-import Script from "next/script";
-import Link from "next/link";
 import Map from "../comps/Map";
-import Button from '@mui/material/Button';
 
 
 
@@ -31,7 +24,7 @@ schema
     valid; // => true
   });
 
-export default function contactUs() {
+export default function ContactUs() {
   const formik = useFormik({
     initialValues: {
       firstName:"",

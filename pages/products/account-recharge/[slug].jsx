@@ -18,7 +18,7 @@ import Canada from "../../../public/assets/Products/flags/ca.svg";
 import Spain from "../../../public/assets/Products/flags/ea.svg";
 import RelatedProducts from "../../../comps/Products";
 import ProductsContext from "../../../context/ProductsContext";
-import { accountRecharge } from './FeaturesConfig';
+import { accountRecharge } from '../../../comps/Products/VisualConfigs/AccountRecharge';
 
 export default function Products({ productDetails }) {
 // started states for dyamic components

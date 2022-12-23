@@ -1,7 +1,5 @@
 import UserPanel from "../comps/UserPanel";
-import Box from '@mui/material/Box';
-import Grid from "@mui/material/Grid";
-import Container from "@mui/material/Container";
+import {Box, Grid, Container} from '@mui/material/Box';
 
 function userpanel() {
   return (

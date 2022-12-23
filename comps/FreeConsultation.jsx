@@ -1,23 +1,6 @@
 import React from "react";
-import Box from "@mui/material/Box";
-import Grid from "@mui/material/Grid";
-import Container from "@mui/material/Container";
-import Paper from "@mui/material/Paper";
-import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
+import {Box,Grid ,Container, Paper, Typography, Button, Stack, useTheme, useMediaQuery, styled} from "@mui/material";
 import PhoneIcon from "@mui/icons-material/Phone";
-import Stack from "@mui/material/Stack";
-import { styled } from "@mui/material/styles";
-import { useTheme } from '@mui/material/styles';
-import useMediaQuery from '@mui/material/useMediaQuery';
-
-const Item = styled(Paper)(({ theme }) => ({
-  backgroundColor: theme.palette.mode === "dark" ? "#1A2027" : "#fff",
-  ...theme.typography.body2,
-  padding: theme.spacing(1),
-  textAlign: "center",
-  color: theme.palette.text.secondary,
-}));
 
 function FreeConsultation() {
   let currentBreakPoint = useTheme();

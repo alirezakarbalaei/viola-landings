@@ -1,12 +1,8 @@
 import * as React from "react";
-import Box from "@mui/material/Box";
-import Grid from "@mui/material/Grid";
-import Typography from "@mui/material/Typography";
+import {Box, Grid, Typography, useTheme, useMediaQuery} from "@mui/material";
 import BasicCard from "./violaObjects/BasicCard";
 import PostCard from "./violaObjects/PostCard";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { useTheme } from "@mui/material/styles";
-import useMediaQuery from "@mui/material/useMediaQuery";
 
 function News() {
   let currentBreakPoint = useTheme();

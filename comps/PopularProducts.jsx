@@ -1,14 +1,8 @@
 import React, {useContext} from "react";
-import Box from "@mui/material/Box";
-import Grid from "@mui/material/Grid";
-import Typography from "@mui/material/Typography";
-import BasicCard from "./violaObjects/BasicCard";
+import {Box, Grid, Typography, useTheme, useMediaQuery } from "@mui/material";
 import PopularProductsCard from "./violaObjects/PopularProductsCard";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { useTheme } from "@mui/material/styles";
-import useMediaQuery from "@mui/material/useMediaQuery";
 import ProductsContext from '../context/ProductsContext';
-import SampleSvg from '../public/assets/header/figma.svg'
 
 function PopularProducts({productsData}) {
   const {products} = useContext(ProductsContext);
