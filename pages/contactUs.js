@@ -2,7 +2,7 @@ import {Box, Grid, TextField, Typography, Container, Button} from "@mui/material
 import * as yup from "yup";
 import { useFormik } from 'formik';
 import Map from "../comps/Map";
-
+import Image from 'next/image';
 
 
 

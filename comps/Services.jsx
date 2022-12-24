@@ -2,6 +2,7 @@ import React, { useContext } from 'react';
 import {Box, Grid, Typography} from "@mui/material";
 import BasicCard from "./violaObjects/BasicCard";
 import ProductsContext from '../context/ProductsContext';
+import Image from 'next/image';
 
 export default function Services({scrollToRef}) {
   const {products} = useContext(ProductsContext);
@@ -16,10 +17,10 @@ export default function Services({scrollToRef}) {
 
         {categories.map((category) => (
           <BasicCard key={category.id} title={category.name}>
-              <img
-            width="90px"
+              <Image
+            width="100%"
+            height='100%'
             src={category.image}
-            alt=""
           />
           </BasicCard>
         ))}

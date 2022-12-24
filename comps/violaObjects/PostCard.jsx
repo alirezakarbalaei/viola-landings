@@ -101,6 +101,7 @@ function PostCard({
           <Box
             sx={{
               position:'absolute',
+              zIndex:1,
               right:'54px',
               height: "35px",
               background: "#ffc23d",
@@ -117,6 +118,8 @@ function PostCard({
           <Typography
             variant="p"
             sx={{
+              position:'relative',
+              zIndex:1,
               height: "35px",
               borderRadius: "8px 0 0 8px",
               background: "#ffc23d",

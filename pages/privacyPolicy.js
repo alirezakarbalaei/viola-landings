@@ -1,7 +1,7 @@
 import {Box,Typography, Container} from '@mui/material'
 
 
-function privacyPolicy() {
+function PrivacyPolicy() {
   return (
     <Container maxWidth="xl" sx={{my:'70px'}} >
         <Typography variant="h5" color="text.primary" my={3} >قوانین و مقررات</Typography>
@@ -54,4 +54,4 @@ function privacyPolicy() {
   )
 }
 
-export default privacyPolicy
+export default PrivacyPolicy

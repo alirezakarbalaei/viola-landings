@@ -3,6 +3,7 @@ import {Box, Grid, Typography, useTheme, useMediaQuery} from "@mui/material";
 import BasicCard from "./violaObjects/BasicCard";
 import PostCard from "./violaObjects/PostCard";
 import { Swiper, SwiperSlide } from "swiper/react";
+import Image from 'next/image';
 
 function News() {
   let currentBreakPoint = useTheme();
@@ -83,13 +84,20 @@ function News() {
             views={newsPost.views}
             >
               
-              <img
+              {/* <img
                 width="100%"
                 height='100%'
                 style={{objectFit:'cover',backgroundPosition:'center center',backgroundRepeat:'none'}}
                 src={newsPost.postThumbnail}
                 alt=""
-              />
+              /> */}
+              <Image 
+                  width="100%"
+                height='100%'
+                layout="fill"
+                src={newsPost.postThumbnail}
+                alt=""
+                />
             </PostCard>
           </SwiperSlide>
         ))}

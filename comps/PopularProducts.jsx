@@ -3,6 +3,7 @@ import {Box, Grid, Typography, useTheme, useMediaQuery } from "@mui/material";
 import PopularProductsCard from "./violaObjects/PopularProductsCard";
 import { Swiper, SwiperSlide } from "swiper/react";
 import ProductsContext from '../context/ProductsContext';
+import Image from 'next/image'
 
 function PopularProducts({productsData}) {
   const {products} = useContext(ProductsContext);
@@ -32,7 +33,7 @@ function PopularProducts({productsData}) {
         {populars.map((popular,i) => (
           <SwiperSlide key={i} style={{padding:'20px auto',display:'flex', justifyContent: lessThanSm? 'center' : null }} >
             <PopularProductsCard  title={popular.title} id={popular.id} category={popular.ProductType} slug={popular.slug} price={popular.price} >
-              <img width={lessThanMd ? '75px' : '114px'} src={popular.logo} alt={popular.alt_title} />
+              <Image width={lessThanMd ? '75px' : '114px'} height='100%' src={popular.logo} alt={popular.alt_title} />
             </PopularProductsCard>
           </SwiperSlide>
         ))}

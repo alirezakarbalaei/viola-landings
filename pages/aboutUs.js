@@ -5,9 +5,10 @@ import Cctus from '../public/assets/permissions/cctus.svg'
 import Enamad from '../public/assets/permissions/enamad.svg'
 import RandT from '../public/assets/permissions/randt.svg'
 import Shaparak from '../public/assets/permissions/shaparak.svg'
+import Image from 'next/image'
 
 
-function aboutUs() {
+function AboutUs() {
   const currentBreakPoint = useTheme();
   const lessThanMid = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
   return (
@@ -38,7 +39,7 @@ function aboutUs() {
         lg={6}
         py={2}
       >
-        <img width={lessThanMid ? '300px' : '80%'} src="/assets/aboutus/illustration.svg" alt="" />
+        <Image width={lessThanMid ? '300px' : '80%'} src="/assets/aboutus/illustration.svg" alt="" />
       </Grid>
       <Grid item sx={{width: "100%",gap:'10px',display:'flex',flexDirection:'column',px:3 }} xs={12} sm={12} md={6} lg={6}>
       
@@ -98,4 +99,4 @@ function aboutUs() {
   )
 }
 
-export default aboutUs
+export default AboutUs

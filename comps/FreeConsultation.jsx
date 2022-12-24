@@ -1,6 +1,8 @@
 import React from "react";
 import {Box,Grid ,Container, Paper, Typography, Button, Stack, useTheme, useMediaQuery, styled} from "@mui/material";
 import PhoneIcon from "@mui/icons-material/Phone";
+import Image from 'next/image';
+
 
 function FreeConsultation() {
   let currentBreakPoint = useTheme();
@@ -45,10 +47,11 @@ function FreeConsultation() {
       }}
     >
       <Grid item xs={12} sm={12} md={6}>
-        <Box sx={{ height: "100%" }}>
-          <img
+        <Box sx={{ height: "100%", position:'relative' }}>
+          <Image
             width="100%"
             height="100%"
+            layout="fill"
             style={{ objectFit: "cover" }}
             src="/assets/dummyPics/2.jpg"
             alt=""

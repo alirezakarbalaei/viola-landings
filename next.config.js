@@ -1,6 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'violapayment.com',
+        pathname: '/api/**',
+      },
+    ],
+  },
   webpack(config) {
     config.module.rules.push({
       test: /\.svg$/,
@@ -9,6 +18,7 @@ const nextConfig = {
 
     return config;
   }
+
 }
 
 module.exports = nextConfig

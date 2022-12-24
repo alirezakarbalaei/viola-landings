@@ -1,7 +1,7 @@
 import UserPanel from "../comps/UserPanel";
-import {Box, Grid, Container} from '@mui/material/Box';
+import {Box, Grid, Container} from '@mui/material';
 
-function userpanel() {
+function Userpanel() {
   return (
     <Container maxWidth="xl" sx={{ my: "70px" }}>
     <Box>
@@ -11,4 +11,4 @@ function userpanel() {
   )
 }
 
-export default userpanel
+export default Userpanel

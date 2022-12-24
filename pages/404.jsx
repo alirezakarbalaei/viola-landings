@@ -3,7 +3,7 @@ import NotFound from '../comps/NotFound'
 import {Box, Button, Typography} from '@mui/material';
 import Link from 'next/link';
 
-function index() {
+function Index() {
   return (
     <Box style={{
         direction:'ltr !important',
@@ -32,4 +32,4 @@ function index() {
   )
 }
 
-export default index
+export default Index
