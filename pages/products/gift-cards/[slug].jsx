@@ -22,8 +22,10 @@ import { giftCards } from "../../../comps/Products/VisualConfigs/GiftCards";
 
 
 export const getStaticPaths = async () => {
+  debugger;
       const res = await fetch(process.env.REACT_APP_GIFTCARDS_CATEGORY);
       const data = await res.json();
+      console.log('test data: ',data)
       const products = data.data.items
 
       const paths = await products.map( giftCard => {

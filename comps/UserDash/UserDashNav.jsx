@@ -12,15 +12,46 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ColorFulLogo from "../../public/assets/logo/colorful-logo.svg";
 import Link from 'next/link';
 import DashboardSvg from '../../public/assets/userpanel/dashboard.svg';
+import Image from 'next/image';
+import DashboardIcon from '../../public/assets/userpanel/dashboard.svg'
+import { useMediaQuery, useTheme } from '@mui/material';
+import {authLevels} from './authLevels'
+import { object } from "yup";
+
+
+
 
 const UserDashNav = () => {
+  const [userLevel, setUserLevel] = useState('level1')
+  const [menuLinks, setMenuLinks] = useState(authLevels)
+  let currentBreakPoint = useTheme();
+  const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
+
+  console.log('auth levels: ', menuLinks);
+
+  const ViolaAccordion = ({value}) => (
+    <Accordion>
+        <AccordionSummary
+        expandIcon={<ExpandMoreIcon />}
+        >
+        <Box sx={{ width:'100%',display:'flex',alignItems:'center'}} >
+        <DashboardIcon/>
+          <Typography variant="upnavText" mx={3} >test</Typography>
+        </Box>
+        </AccordionSummary>
+        <AccordionDetails sx={{background:'#F7F7F7',borderRadius:'10px'}} >
+          submenu test
+        </AccordionDetails>
+       </Accordion>
+  )
+
   return (
     <Box
       style={{
         position: "absolute",
         background: "#fff",
         boxShadow: "3px 3px 30px rgba(0, 0, 0, 0.1)",
-        width: "20%",
+        width: {xs:'40%',sm:'40%',md:'20%',lg:'20%'},
         height: "100vh",
       }}
       pt="90px"
@@ -48,19 +79,9 @@ const UserDashNav = () => {
       <Link href='/userpanel' >
           داشبورد
       </Link>
-       
-       <Accordion>
-        <AccordionSummary
-        expandIcon={<ExpandMoreIcon />}
-        >
-          ef
-        </AccordionSummary>
-        <AccordionDetails>
-          dsgfghfgds
-          dsgfghfgds
-          dsgfghfgds
-        </AccordionDetails>
-       </Accordion>
+       {authLevels.map((value ,index) => (
+        <ViolaAccordion value={value}  />
+       ))}
       </Box>
     </Box>
   );
