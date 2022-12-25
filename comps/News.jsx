@@ -93,7 +93,6 @@ function News() {
               /> */}
               <Image 
                   width="100%"
-                height='100%'
                 layout="fill"
                 src={newsPost.postThumbnail}
                 alt=""

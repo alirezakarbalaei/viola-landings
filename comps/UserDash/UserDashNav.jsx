@@ -6,13 +6,14 @@ import {
   Box,
   Grid,
   Typography,
+  styled
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ColorFulLogo from "../../public/assets/logo/colorful-logo.svg";
 import Link from 'next/link';
-import DashboardSvg from '../../public/assets/userpanel/dashboard.svg'
+import DashboardSvg from '../../public/assets/userpanel/dashboard.svg';
 
-const UserPanelNav = () => {
+const UserDashNav = () => {
   return (
     <Box
       style={{
@@ -65,4 +66,4 @@ const UserPanelNav = () => {
   );
 };
 
-export default UserPanelNav;
+export default UserDashNav;

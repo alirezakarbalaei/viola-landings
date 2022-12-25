@@ -7,7 +7,7 @@ import { useFormik } from 'formik';
 import IRsvg from '../public/assets/flags/iran.svg'
 
 
-const Signin = () => {
+const Auth = () => {
   const [verification, setVerification] = useState('')
   const currentBreakPoint = useTheme();
   const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
@@ -91,4 +91,4 @@ const Signin = () => {
   )
 }
 
-export default Signin
+export default Auth

@@ -18,7 +18,8 @@ export const getStaticProps = async () => {
   return {
     props: {
       productsData,
-    }
+    },
+    revalidate:5
   }
 }
 

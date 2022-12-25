@@ -4,9 +4,10 @@ import Link from 'next/link';
 import ViolaLogo from '../public/assets/logo/colorful-logo.svg'
 import OtpInput from "react-otp-input";
 import { useFormik } from 'formik';
+import UserPanel from '../comps/UserDash';
 
 
-const Signup = () => {
+const Otp = () => {
   const [verification, setVerification] = useState('')
   const currentBreakPoint = useTheme();
   const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
@@ -26,11 +27,13 @@ const Signup = () => {
 
   
   return (
-    <Container maxWidth="lg" sx={{ my: "70px", height:'100vh',display:'flex',gap:'20px', flexDirection:'column', alignItems:'center'}} >
-        <Box sx={{width:{xs:150, sm:150, md:200, lg:300}}} >
+    <Box sx={{position:'relative' ,width:'100%', height:'100vh'}} >
+    <UserPanel fakeDashboard={true} />
+     <Box sx={{display:'flex',flexDirection:'column',justifyContent:'center',alignItems:'center', height:'100vh'}} >
+     <Box sx={{width:{xs:150, sm:150, md:200, lg:300}}} >
         <ViolaLogo />
         </Box>
-        <Typography variant='h1' >
+        <Typography variant='h1' my={3} >
         ویولا، پرداخت آسان ارزی
         </Typography>
         <Paper elevation={1} sx={{width:'100%', height:'40%', display:'flex', flexDirection:'column',alignItems:'center' ,justifyContent:'center'}} >
@@ -78,8 +81,9 @@ const Signup = () => {
             </Link>
             </Box>
         </Paper>
-    </Container>
+     </Box>
+    </Box>
   )
 }
 
-export default Signup
+export default Otp

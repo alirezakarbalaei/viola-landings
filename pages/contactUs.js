@@ -38,10 +38,10 @@ export default function ContactUs() {
         <Grid container spacing={4}>
           <Grid item xs={12} sm={12} md={6} lg={6}>
             <Box sx={{ my: 8 }}>
-              <Typography variant="h6" color="text.primary" mb={2}>
+              <Typography variant="h1" mb={2}>
                 تماس با ویولا
               </Typography>
-              <Typography variant="subtitle" color="text.primary">
+              <Typography variant="subtitle">
                 کاربران گرامی، ویولا آماده دریافت هـرگونه انتقاد، پیشنهاد و
                 نظرات شما است.در صورت داشتن سوال یا ابهام در مورد پرداخت های
                 ارزی ابتدا می توانید سوالات متداول را مطالعه کنید ، چنانچه پاسخ
@@ -50,7 +50,7 @@ export default function ContactUs() {
               </Typography>
             </Box>
 
-            <Typography variant="h6" color="text.primary" mb={2}>
+            <Typography variant="h1" mb={2}>
               ارسال پیام
             </Typography>
             {/* this grid container is for contact us form */}
@@ -72,7 +72,6 @@ export default function ContactUs() {
                   name="firstname"
                   onChange={formik.handleChange}
                   value={formik.values.firstName}
-                  
                   sx={{
                     width:{md:'48%', xs:'100%'},
                     my:1
@@ -123,7 +122,7 @@ export default function ContactUs() {
                         display:'flex',
                         gap:'2px'
                       }}>
-                        <img src="/assets/contactus/support.svg" width="24px" alt="" />
+                        <Image src="/assets/contactus/support.svg" width="24px" height='auto' alt="" />
                         <p>پشتیبانی</p>
                       </Box>
                       <Typography variant="p" color="text.primary" >۰۲۱ - ۶۶۵۳۵۵۴۱</Typography>
@@ -134,8 +133,8 @@ export default function ContactUs() {
                         display:'flex',
                         gap:'2px'
                       }}>
-                        <img src="/assets/contactus/sms.svg" width="24px" alt="" />
-                        <p>ایمیل</p>
+                        <Image src="/assets/contactus/sms.svg" width="24px" height='auto' alt="" />
+                        <Typography variant='caption' >ایمیل</Typography>
                       </Box>
                       <Typography variant="p" color="text.primary" >info@viola.com</Typography>
                     </Grid>
@@ -145,8 +144,8 @@ export default function ContactUs() {
                         display:'flex',
                         gap:'2px'
                       }}>
-                        <img src="/assets/contactus/location.svg" width="24px" alt="" />
-                        <p>آدرس</p>
+                        <Image src="/assets/contactus/location.svg" width="24px" height='auto' alt="" />
+                        <Typography variant="caption" >آدرس</Typography>
                       </Box>
                       <Typography variant="p" color="text.primary" >خیابان سی تیر کوچه مدبر ساختمان ویولا</Typography>
                     </Grid>

@@ -153,13 +153,13 @@ function Navbar(props) {
    </Box>}
       {cookie && <Divider variant="middle" sx={{mb:2}} />}
       { !cookie && <Box sx={{display:'flex', justifyContent:'center', alignItems:'center', gap:'10px'}}  >
-      <Link href='/signup' >
+      <Link href='/auth' >
       <Button variant='text' >
         ثبت نام
       </Button>
       </Link>
       |
-      <Link href='/signin' >
+      <Link href='/auth' >
       <Button variant='text' >
         ورود
       </Button>

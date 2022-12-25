@@ -1,14 +1,8 @@
-import UserPanel from "../comps/UserPanel";
+import UserDash from '../comps/UserDash';
 import {Box, Grid, Container} from '@mui/material';
 
-function Userpanel() {
-  return (
-    <Container maxWidth="xl" sx={{ my: "70px" }}>
-    <Box>
-        <UserPanel />
-    </Box>
-    </Container>
-  )
+function UserPanel() {
+  return <UserDash/>
 }
 
-export default Userpanel
+export default UserPanel
