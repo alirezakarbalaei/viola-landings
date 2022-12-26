@@ -95,11 +95,11 @@
         fontWeight:'700'
       },
       cardHeader: {
-        fontSize:'17px',
+        fontSize:'1rem',
         fontWeight:'400'
       },
       cardDetail: {
-        fontSize:'15px'
+        fontSize:'1rem'
       },
       tagSize: {
         fontSize:'.6rem',

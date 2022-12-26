@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
-axios.defaults.baseURL = "https://violapayment.com/api"
+// axios.defaults.baseURL = "https://violapayment.com/api"
+axios.defaults.baseURL = "http://127.0.0.1:8000/api"
 
 export const useAxios = (axiosParams) => {
     const [ response, setResponse] = useState(undefined)

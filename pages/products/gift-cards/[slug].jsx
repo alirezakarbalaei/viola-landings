@@ -42,7 +42,8 @@ export const getStaticPaths = async () => {
 
     export const getStaticProps = async (context) => {
      const slug = context.params.slug;
-     const res = await fetch(`https://violapayment.com/api/site/product/${slug}`)
+    //  const res = await fetch(`https://violapayment.com/api/site/product/${slug}`)
+     const res = await fetch(`http://127.0.0.1:8000/api/site/product/${slug}`)
      const data = await res.json();
 
      return {

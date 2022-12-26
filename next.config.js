@@ -4,8 +4,9 @@ const nextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'violapayment.com',
+        protocol: 'http',
+        hostname: 'localhost',
+        port:'8000',
         pathname: '/api/**',
       },
     ],
