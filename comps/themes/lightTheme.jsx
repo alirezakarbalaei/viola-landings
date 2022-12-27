@@ -23,6 +23,14 @@
             boxShadow:'none'
           }
         }
+      },
+      MuiBackdrop: {
+        styleOverrides : {
+          root: {
+            backdropFilter: 'blur(3px)',
+            backgroundColor:'rgba(0,0,30,0.4)'
+          }
+        }
       }
     },
     palette: {
@@ -88,11 +96,12 @@
       },
       h1: {
         fontSize:'20px',
-        fontWeight:'700'
+        fontWeight:'500',
+        color:'#3e3e3e'
       },
       h2: {
         fontSize:'18px',
-        fontWeight:'700'
+        fontWeight:'500'
       },
       cardHeader: {
         fontSize:'1rem',
