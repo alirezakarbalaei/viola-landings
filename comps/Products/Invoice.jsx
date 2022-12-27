@@ -1,7 +1,7 @@
 import React from "react";
 import { Box, Grid, Typography, Divider, Button } from "@mui/material";
 
-const Invoice = () => {
+const Invoice = ({handleAuthModal}) => {
   return (
     <Grid
       item
@@ -67,7 +67,7 @@ const Invoice = () => {
         <Button variant="contained" sx={{ background: "#FFC23D", color:'#3F3F3F', ':hover' : {
           background:'green',
           color:'#fff'
-        } }}>
+        } }} onClick={handleAuthModal} >
           ثبت و پرداخت
         </Button>
       </Box>
