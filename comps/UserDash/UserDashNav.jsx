@@ -15,19 +15,15 @@ import DashboardSvg from '../../public/assets/userpanel/dashboard.svg';
 import Image from 'next/image';
 import DashboardIcon from '../../public/assets/userpanel/dashboard.svg'
 import { useMediaQuery, useTheme } from '@mui/material';
-import {authLevels} from './authLevels'
 import { object } from "yup";
 
 
 
 
 const UserDashNav = () => {
-  const [userLevel, setUserLevel] = useState('level1')
-  const [menuLinks, setMenuLinks] = useState(authLevels)
   let currentBreakPoint = useTheme();
   const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
 
-  console.log('auth levels: ', menuLinks);
 
   const ViolaAccordion = ({value}) => (
     <Accordion>
@@ -78,9 +74,7 @@ const UserDashNav = () => {
       <Link href='/userpanel' >
           داشبورد
       </Link>
-       {authLevels.map((value ,index) => (
-        <ViolaAccordion value={value}  />
-       ))}
+ 
       </Box>
     </Box>
   );

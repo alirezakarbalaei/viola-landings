@@ -19,11 +19,12 @@ import {
 import FilteredGiftCards from "../../../context/filteredGiftCards";
 import { giftCards } from "../../../comps/Products/VisualConfigs/GiftCards";
 
-
+import AuthModal from "../../../comps/Auth/AuthModal";
 
 export const getStaticPaths = async () => {
-  debugger;
-      const res = await fetch(process.env.REACT_APP_GIFTCARDS_CATEGORY);
+
+
+  const res = await fetch(process.env.REACT_APP_GIFTCARDS_CATEGORY);
       const data = await res.json();
       console.log('test data: ',data)
       const products = data.data.items
@@ -55,6 +56,12 @@ export const getStaticPaths = async () => {
 
 
 export default function Products({product}) {
+  // it's start of submit modal
+  const [open, setOpen] = React.useState(false);
+  const handleAuthModal = () => setOpen(true);
+  const handleCloseAuthModa = () => setOpen(false);
+// it's end of submit modal
+
   const [relatedProducts, setRelatedProducts] = useState(product.related_products)
   const [otherProducts, setOtherProducts] = useState(product.other_services)
   const [prices, setPrices] = useState(product.product.body.profile_data.prices);
@@ -84,6 +91,7 @@ const [unit, setUnit] = useState(null)
 
   return (
     <Container maxWidth="xl">
+      <AuthModal open={open} setOpen={setOpen} handleAuthModal={handleAuthModal} handleCloseAuthModa={handleCloseAuthModa} /> {/*this modal will open when submit the product*/}
       {breadCrumbsCp && <BreadCrumbs />}
       <Grid
         container
@@ -113,8 +121,8 @@ const [unit, setUnit] = useState(null)
         spacing={3}
         mb="100px"
       >
-        <ProductInvoice />
-        <Invoice />
+        <ProductInvoice  />
+        <Invoice handleAuthModal={handleAuthModal}  />
       </Grid>
       <RelatedProducts relatedProducts={relatedProducts} />
       <ProductDetail />
