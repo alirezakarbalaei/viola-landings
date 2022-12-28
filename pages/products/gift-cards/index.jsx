@@ -3,6 +3,8 @@ import {Box, Grid, Typography, Container, Button} from '@mui/material';
 import PostCard from '../../../comps/violaObjects/PostCard';
 import Link from 'next/link'
 import CategoryCard from '../../../comps/violaObjects/CategoryCard';
+import BreadCrumbs from '../../../comps/Products/BreadCrumbs';
+import {useRouter} from 'next/router'
 
 export const getStaticProps = async () => {
   const res = await fetch(process.env.REACT_APP_GIFTCARDS_CATEGORY)
@@ -17,8 +19,11 @@ export const getStaticProps = async () => {
 }
 
 export default function index({giftCardsCat}) {
+  console.log('from giftcards category page: ', giftCardsCat)
+  const currentRoute = useRouter()
   return (
     <Container maxWidth='xl'>
+      <BreadCrumbs currentRoute={currentRoute} categoryPage={giftCardsCat} />
     <Grid container >
         {
           giftCardsCat.map((giftCard, i) => (

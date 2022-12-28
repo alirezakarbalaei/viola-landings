@@ -31,6 +31,29 @@
             backgroundColor:'rgba(0,0,30,0.4)'
           }
         }
+      },
+      MuiStep: {
+        styleOverrides:{
+          root:{
+            "& .Mui-active" : {
+              color:'#6A1B9A !important'
+            },
+            "& .Mui-completed" : {
+              color:'green !important'
+            },
+          },
+        },
+      },
+      MuiStepConnector : {
+        styleOverrides: {
+          root:{
+            background:'#6A1B9A',
+            height:'2px',
+            "& .Mui-completed" : {
+              background:'#00ff00 !important'
+            }
+          }
+        }
       }
     },
     palette: {

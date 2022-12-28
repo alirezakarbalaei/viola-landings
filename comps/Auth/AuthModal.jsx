@@ -55,7 +55,7 @@ const style = {
 };
 
 export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, setOpen}) {
- 
+  const [uploadWidth, setUploadWidth] = React.useState(true)
 
   return (
     <div >
@@ -75,7 +75,8 @@ export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, s
         border:'none',
         borderRadius:'15px',
         boxShadow:'rgb(0 0 0 / 3%) 1px 1px 3px',
-            opacity:'.8'
+            opacity:'.8',
+            width: uploadWidth ? '90%' : 'auto',
           }}>
           {/* <AtuhOtp />  */}
           {/* <AuthLoginRegister /> */}

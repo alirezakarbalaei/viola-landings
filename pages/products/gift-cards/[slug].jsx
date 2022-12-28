@@ -17,6 +17,7 @@ import {
 } from "../../../comps/Products";
 import FilteredGiftCards from "../../../context/filteredGiftCards";
 import { giftCards } from "../../../comps/Products/VisualConfigs/GiftCards";
+import {useRouter} from 'next/router';
 
 import AuthModal from "../../../comps/Auth/AuthModal";
 
@@ -60,6 +61,8 @@ export default function Products({product}) {
   const handleCloseAuthModa = () => setOpen(false);
 // it's end of submit modal
 
+const currentRoute = useRouter()
+
   const [relatedProducts, setRelatedProducts] = useState(product.related_products)
   const [otherProducts, setOtherProducts] = useState(product.other_services)
   const [prices, setPrices] = useState(product.product.body.profile_data.prices);
@@ -90,7 +93,7 @@ const [unit, setUnit] = useState(null)
   return (
     <Container maxWidth="xl">
       <AuthModal open={open} setOpen={setOpen} handleAuthModal={handleAuthModal} handleCloseAuthModa={handleCloseAuthModa} /> {/*this modal will open when submit the product*/}
-      {breadCrumbsCp && <BreadCrumbs product={product} />}
+      {breadCrumbsCp && <BreadCrumbs currentRoute={currentRoute} product={product} />}
       <Grid
         container
         sx={{
