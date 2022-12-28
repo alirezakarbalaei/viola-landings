@@ -6,6 +6,7 @@ body {
   margin: 0;
   font-family:'IRANSans', -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
     Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+    user-select: none;
 
 }
 
@@ -44,5 +45,3 @@ a {
   transform-origin: top right;
   text-align:right;
  }
-
- 

@@ -26,7 +26,7 @@ function PopularProducts({productsData}) {
       spaceBetween={lessThanMd? lessThanSm ? 300 : 200 : 410}
         style={{width:'100%'}}
         loop={true}
-        slidesPerView={lessThanMd? lessThanSm ? 1 : 2 : 4}
+        slidesPerView={lessThanMd? lessThanSm ? 1 : 2 : 3}
         navigation={lessThanMd ? true : false}
         className="mySwiper"
       >

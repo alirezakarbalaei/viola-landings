@@ -14,7 +14,6 @@ import {
   Invoice,
   CommentForm,
   OtherProducts,
-  StepperForm
 } from "../../../comps/Products";
 import FilteredGiftCards from "../../../context/filteredGiftCards";
 import { giftCards } from "../../../comps/Products/VisualConfigs/GiftCards";
@@ -26,7 +25,6 @@ export const getStaticPaths = async () => {
 
   const res = await fetch(process.env.REACT_APP_GIFTCARDS_CATEGORY);
       const data = await res.json();
-      console.log('test data: ',data)
       const products = data.data.items
 
       const paths = await products.map( giftCard => {
@@ -92,7 +90,7 @@ const [unit, setUnit] = useState(null)
   return (
     <Container maxWidth="xl">
       <AuthModal open={open} setOpen={setOpen} handleAuthModal={handleAuthModal} handleCloseAuthModa={handleCloseAuthModa} /> {/*this modal will open when submit the product*/}
-      {breadCrumbsCp && <BreadCrumbs />}
+      {breadCrumbsCp && <BreadCrumbs product={product} />}
       <Grid
         container
         sx={{
@@ -129,7 +127,6 @@ const [unit, setUnit] = useState(null)
       <OtherProducts otherProducts={otherProducts} />
       <CommentForm />
       <ProductComments />
-      <StepperForm/>
     </Container>
   );
 }

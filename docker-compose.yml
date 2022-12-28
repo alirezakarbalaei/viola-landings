@@ -8,6 +8,9 @@ services:
       - 3000:3000
     volumes:
       - ./comps:/app/comps
+      - ./context:/app/context
+      - ./hooks:/app/hooks
+      - ./libs:/app/libs
       - ./pages:/app/pages
       - ./public:/app/public
       - ./styles:/app/styles

@@ -20,13 +20,12 @@ export default function CommentCard({
         justifyContent: "space-between",
         height: "232px",
         boxShadow: "none",
-        fontSize:lessThanMd ? '14px':'18px'
       }}
     >
       {/* this is partial blur */}
   
       <CardContent>
-        <Typography variant='p' sx={{lineHeight: '38px'}} >{userComment}</Typography>
+        <Typography variant='body2' sx={{lineHeight: '38px'}} >{userComment}</Typography>
       </CardContent>
 
       <CardContent
@@ -56,7 +55,7 @@ export default function CommentCard({
             alt="Remy Sharp"
             src={userPic}
           />
-          <Typography variant="h6" sx={{color:'#8F00FF'}}>{userName}</Typography>
+          <Typography variant="h1" sx={{color:'#8F00FF'}}>{userName}</Typography>
           <Typography variant="subtitle">{jobField}</Typography>
         </Box>
       </CardContent>

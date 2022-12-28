@@ -1,12 +1,14 @@
 import {useState} from 'react';
-import {Typography, Box, Grid, Button, ToggleButtonGroup, ToggleButton} from "@mui/material";
-import { styled } from "@mui/material/styles";
+import {Typography, styled,Box, Grid, Button, ToggleButtonGroup, ToggleButton, useTheme, useMediaQuery} from "@mui/material";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
 
 
 const Flags = ({ prices, handlePrices }) => {
   const [flag, setFlag] = useState(prices[0].countryCode)
-
-
+  let currentBreakPoint = useTheme();
+  let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
+  let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
   
   return (
     <Grid item sx={{ width: "100%" }} xs={12} sm={12} md={6} lg={6} py={2}>
@@ -15,11 +17,11 @@ const Flags = ({ prices, handlePrices }) => {
       </Typography>
       <ToggleButtonGroup value={flag} exclusive sx={{ display: "flex", flexDirection: "row", gap: "12px" }} >
         {prices.map((price, i) => (
+        
           <ToggleButton
             sx={{
               position: "relative",
-              overflow:'hidden',
-              background: "red",
+                  overflow:'hidden',
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
@@ -50,7 +52,6 @@ const Flags = ({ prices, handlePrices }) => {
             onClick={() => {setFlag(price.countryCode); handlePrices(price) }}
             aria-label ={price.countryCode}
             value={price.countryCode}
-            key={i}
             
           >
             <Box

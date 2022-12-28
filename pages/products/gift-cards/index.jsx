@@ -22,7 +22,7 @@ export default function index({giftCardsCat}) {
     <Grid container >
         {
           giftCardsCat.map((giftCard, i) => (
-            <Grid item xs={6} sm={6} md={3} lg={3} key={i} my={2} >
+            <Grid item xs={6} sm={6} md={4} lg={4} key={i} my={2} >
             <CategoryCard giftCard={giftCard} />
             </Grid>
           ))

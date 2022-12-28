@@ -35,7 +35,7 @@ const navItems = [
   // {name:'قوانین',path:'/privacyPolicy'},
   // {name:'وبلاگ',path:"/"},
   { name: "پشتیبانی", path: "/" },
-  { name: "پرداخت بین‌الملل", path: "/" },
+  { name: "پرداخت بین‌الملل", path: "/products/gift-cards" },
   { name: "رمز ارز", path: "/" },
   { name: "کارت‌های اعتباری", path: "/" },
   { name: "خانه", path: "/" },

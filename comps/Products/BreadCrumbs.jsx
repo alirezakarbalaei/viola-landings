@@ -10,7 +10,8 @@ function handleClick(event) {
 
   
 
-export default function BreadCrumbs({currentRoute}) {
+export default function BreadCrumbs({currentRoute,product}) {
+  console.log('from bread crumb: ', product)
   const router = useRouter();
   return (
     <div role="presentation" onClick={handleClick} style={{marginBottom:'20px'}} >
@@ -21,11 +22,13 @@ export default function BreadCrumbs({currentRoute}) {
         <Link
           underline="hover"
           color="inherit"
-          href="/"
+          href="./"
         >
           دسته بندی
         </Link>
-        <Typography sx={{cursor:'pointer'}} color="text.primary">test</Typography>
+        <Typography sx={{cursor:'pointer'}} color="text.primary">
+          {product.productDetails.title}
+        </Typography>
       </Breadcrumbs> 
     </div>
   )

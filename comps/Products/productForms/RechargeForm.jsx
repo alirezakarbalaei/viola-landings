@@ -74,24 +74,25 @@ export default function RechargeForm() {
                   />
                 </Grid>
 
-                <Grid item sx={12} sm={12} md={4} lg={4} >
+                <Grid item sx={12} sm={12} md={6} lg={4} >
                   <ViolaInput
                     label="آدرس صفحه پرداخت در سایت"
                     name="paymentPage"
                   />
                 </Grid>
-                <Grid item sx={12} sm={12} md={4} lg={4}>
+                <Grid item sx={12} sm={12} md={6} lg={4}>
                   <ViolaInput
                     label="مبلغ پرداختی در سایت"
                     name="productPrice"
                   />
                 </Grid>
 
-                <Grid item sx={12} sm={12} md={4} lg={4}>
+                <Grid item sx={12} sm={12} md={6} lg={4}>
                   <ViolaMenuItem
                   currencies={currencies}
                     label="مبلغ پرداختی در سایت"
                     name="productPrice"
+                    sx={{backDrop:'none'}}
                   />
                 </Grid>
 

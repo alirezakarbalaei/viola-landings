@@ -1,10 +1,15 @@
 import React from 'react'
-import {Box, Grid, Button, Typography} from '@mui/material';
+import {Box, Grid, Button, Typography, Stepper, Step, StepLabel} from '@mui/material';
+
+
+
 
 const UploadDocuments = () => {
   return (
-    <div>UploadDocuments</div>
+    <Box>
+      sdgsdg
+    </Box>
   )
 }
 
-export default UploadDocuments
+export default UploadDocuments;
