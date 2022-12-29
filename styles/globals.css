@@ -45,3 +45,8 @@ a {
   transform-origin: top right;
   text-align:right;
  }
+
+ .swal2-modal {
+  position: relative;
+  z-index:10000;
+ }

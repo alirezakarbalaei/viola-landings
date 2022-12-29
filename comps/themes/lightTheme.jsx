@@ -2,6 +2,13 @@
  const lightTheme = {
     direction:"rtl",
     components: {
+      MuiModal : {
+        styleOverrides : {
+          root: {
+            zIndex:111,
+          }
+        }
+      },
       MuiOutlinedInput: {
         styleOverrides: {
           root: {
