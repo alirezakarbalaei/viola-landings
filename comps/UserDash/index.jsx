@@ -1,19 +1,20 @@
 import UserDashNav from "./UserDashNav"
-import { Box, Container } from '@mui/material'
+import { Box, Container, Grid } from '@mui/material'
+import UserDashContent from "./UserDashContent"
 
 export default function index({fakeDashboard}) {
   return (
     fakeDashboard ? (
       // show the fake dashboard if fakeDashboard prop declared true
-      <Box maxWidth="xl">
+      <Grid >
       <UserDashNav/>
-    </Box>
+    </Grid>
     ) : (
       // show the main dashboard if fakeDashboard props declared false
-      <Box maxWidth="xl">
+      <Grid container >
       <UserDashNav/>
-      im fake
-    </Box>
+        <UserDashContent/>
+    </Grid>
     )
   )
 }
