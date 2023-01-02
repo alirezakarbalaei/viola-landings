@@ -11,5 +11,5 @@ export default function middleware(req) {
 
     if(verify && url === 'http://localhost:3000/' ) {
         return NextResponse.redirect('http://localhost:3000/auth');
-    }
+}
 }

@@ -1,9 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  experimental: {
-    output: true,
-  },
+  output: 'standalone',
   images: {
     remotePatterns: [
       {

@@ -15,7 +15,7 @@ import {
   CommentForm,
   OtherProducts,
 } from "../../../comps/Products";
-import FilteredGiftCards from "../../../context/filteredGiftCards";
+import FilteredGiftCards from "../../../context/FilteredGiftCards";
 import { giftCards } from "../../../comps/Products/VisualConfigs/GiftCards";
 import {useRouter} from 'next/router';
 

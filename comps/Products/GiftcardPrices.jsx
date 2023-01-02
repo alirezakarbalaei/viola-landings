@@ -1,6 +1,6 @@
 import {useState, useEffect, useContext} from 'react';
 import {Typography, Box, Grid, Button,ToggleButtonGroup, ToggleButton} from "@mui/material";
-import FilteredGiftCards from '../../context/filteredGiftCards';
+import FilteredGiftCards from '../../context/FilteredGiftCards';
 import EuroIcon from '@mui/icons-material/Euro';
 import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 import CurrencyPoundIcon from '@mui/icons-material/CurrencyPound';

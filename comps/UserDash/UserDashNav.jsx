@@ -20,11 +20,17 @@ import { useMediaQuery, useTheme } from "@mui/material";
 import { object } from "yup";
 import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
+import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
 
 const UserDashNav = () => {
   const [collapsed, setCollapsed] = useState(true);
+  const [subMenu, setSubMenu] = useState(false)
   let currentBreakPoint = useTheme();
   const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
+
+  const handleCollapsed = () => {
+
+  }
 
   const NavCollapser = ({ collapsed }) => {
     console.log("situation of collapser state: ", collapsed);
@@ -64,12 +70,13 @@ const UserDashNav = () => {
     );
   };
 
-  const ViolaAccordion = ({ value }) => (
-    <Accordion>
+  const ViolaAccordion = ({ value }) => {
+    console.log('this is sub menu state: ', subMenu)
+   return ( <Accordion sx={{width:'100%'}}>
       <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-        <Box sx={{ width: "100%", display: "flex", alignItems: "center" }}>
+        <Box sx={{ width: "100%", display: "flex", alignItems: "center", borderBottom:'none' }}>
           <DashboardIcon />
-          <Typography variant="upnavText" mx={3}>
+       <Typography variant="upnavText" mx={3}>
             test
           </Typography>
         </Box>
@@ -78,7 +85,8 @@ const UserDashNav = () => {
         submenu test
       </AccordionDetails>
     </Accordion>
-  );
+  )
+}
 
   return (
     <Grid
@@ -90,7 +98,7 @@ const UserDashNav = () => {
         height: "100vh",
         display: "flex",
         flexDirection: "column",
-        width: collapsed ? "60px" : "200px",
+        width: collapsed ? "60px" : "15%",
         borderRadius: "15px",
         boxShadow: "3px 3px 30px rgba(0, 0, 0, 0.1)",
         transition: "1s",
@@ -99,7 +107,7 @@ const UserDashNav = () => {
     >
       <NavCollapser collapsed={collapsed} />
       {/* this field is for when menu collapsed */}
-      <Box sx={{position:'relative',overflow:'hidden',width: collapsed ? "60px" : "200px" }}>
+      <Box sx={{position:'relative',overflow:'hidden',width: collapsed ? "60px" : 'auto' }}>
         <Box
           sx={{
             display: "flex",
