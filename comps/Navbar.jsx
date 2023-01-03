@@ -76,7 +76,7 @@ function ElevationScroll(props) {
 }
 
 function Navbar(props) {
-  const [cookie, setCookie] = useState(true) // set the specific places to show  to th user after login or register whit get cookie
+  const [cookie, setCookie] = useState(false) // set the specific places to show  to th user after login or register whit get cookie
   const [anchorEl, setAnchorEl] = React.useState(null); //for account popper
   const [arrowRef, setArrowRef] = useState(null); // its for popper arrow
   const router = useRouter();

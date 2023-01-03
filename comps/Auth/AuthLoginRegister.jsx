@@ -7,7 +7,7 @@ import { useFormik } from 'formik';
 import IRsvg from '../../public/assets/flags/iran.svg'
 
 const AuthLoginRegister = () => {
-    const [verification, setVerification] = useState('')
+    const [phoneNumber, setPhoneNumber] = useState('')
     const currentBreakPoint = useTheme();
     const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
     const formik = useFormik({
@@ -16,12 +16,10 @@ const AuthLoginRegister = () => {
       }
     })
   
-    const verificationHandleChange = (verification) => {
-      setVerification(verification)
-       const wordCounter = verification.split('');
-       if(wordCounter.length === 10){
-       }else {
-       }
+    const phoneVerificationHandle = () => {
+      alert('d')
+      setPhoneNumber(phoneNumber)
+        console.log('number', phoneNumber)
     };
 
   return (
@@ -58,8 +56,8 @@ const AuthLoginRegister = () => {
             <OtpInput
             numInputs={10}
             separator={<span></span>}
-              value={verification}
-            onChange={verificationHandleChange}
+              value={phoneNumber}
+            onChange={phoneVerificationHandle}
             inputStyle={{
               border:'none',
                 borderBottom:'5px solid #747474',

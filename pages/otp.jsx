@@ -3,32 +3,63 @@ import { Container, Box, Button, Typography, Paper, useMediaQuery, useTheme } fr
 import Link from 'next/link';
 import ViolaLogo from '../public/assets/logo/colorful-logo.svg'
 import OtpInput from "react-otp-input";
-import { useFormik } from 'formik';
-import UserPanel from '../comps/UserDash';
+import axios from 'axios';
+import { useLocalStorage } from '../hooks/useLocalStorage';
+
 
 
 const Otp = () => {
+  const [userTempInfo] = useLocalStorage('userTempInfo')
+  const [otpCode, setOtpCode] = useState('')
+  // console.log('retrived secret from user: ', userTempInfo)
   const [verification, setVerification] = useState('')
   const currentBreakPoint = useTheme();
   const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
-  const formik = useFormik({
-    initialValues: {
-      otp:''
-    }
-  })
+  
 
-  const verificationHandleChange = (verification) => {
-    setVerification(verification)
-     const wordCounter = verification.split('');
-     if(wordCounter.length === 6){
-     }else {
-     }
+  const otpHandler = (otpCode) => {
+    setOtpCode(otpCode)
+     const wordCounter = otpCode.split('');
+    //  console.log('user entered otp code: ',userTempInfo)
+     if (wordCounter.length === 4) {
+//     axios.post("http://127.0.0.1:8000/api/auth/token",{
+//     secretToken: userTempInfo,
+//     secret:otpCode
+// },
+// {withCredentials:true}
+// )
+//         .then(response => {
+//           console.table('this is secret: ', response)
+//         });
+
+      var data = {
+        secretToken:userTempInfo,
+        secret:otpCode
+      } 
+
+var config = {
+  method: 'post',
+  url: 'http://127.0.0.1:8000/api/auth/token',
+  headers: { 
+    'Content-Type': 'application/json'
+  },
+  data : data
+};
+
+axios(config)
+.then(function (response) {
+  console.log(JSON.stringify(response.data));
+})
+.catch(function (error) {
+  console.log(error);
+});
+
+    }
   };
 
   
   return (
     <Box sx={{position:'relative' ,width:'100%', height:'100vh'}} >
-    <UserPanel fakeDashboard={true} />
      <Box sx={{display:'flex',flexDirection:'column',justifyContent:'center',alignItems:'center', height:'100vh'}} >
      <Box sx={{width:{xs:150, sm:150, md:200, lg:300}}} >
         <ViolaLogo />
@@ -45,10 +76,10 @@ const Otp = () => {
             </Typography>
             <form style={{direction:'ltr',display:'flex', flexDirection:'column' , justifyContent:'center', alignItems:'center', margin:'15px auto'}} >
             <OtpInput
-            numInputs={6}
+            numInputs={4}
             separator={<span></span>}
-              value={verification}
-            onChange={verificationHandleChange}
+              value={otpCode}
+            onChange={otpHandler}
             inputStyle={{
               border:'none',
                 borderBottom:'5px solid #747474',
