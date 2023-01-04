@@ -28,11 +28,7 @@ const Auth = () => {
   const [countryCode, setCountryCode] = useState("+98");
   const currentBreakPoint = useTheme();
   const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
-  const formik = useFormik({
-    initialValues: {
-      otp: "",
-    },
-  });
+
 
   const phoneVerificationHandle =  (phoneNumber) => {
     setPhoneNumber(phoneNumber);
@@ -48,7 +44,7 @@ const Auth = () => {
       }); 
     }
     if (wordCounter.length === 10) {
-    axios.post("http://127.0.0.1:8000/api/auth/register",{
+   axios.post("http://sample.localhost/api/auth/register",{
     phone: phoneNumber,
     country_code:countryCode
 }).then(response => {

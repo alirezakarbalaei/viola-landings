@@ -11,6 +11,7 @@ import News from '../comps/News';
 import PopularProducts from '../comps/PopularProducts';
 import ProductsContext from '../context/ProductsContext';
 
+
 export const getStaticProps = async () => {
   const res = await fetch(`${process.env.REACT_APP_API_ROUTE}landing`) 
   const productsData = await res.json()

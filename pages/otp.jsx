@@ -22,38 +22,17 @@ const Otp = () => {
      const wordCounter = otpCode.split('');
     //  console.log('user entered otp code: ',userTempInfo)
      if (wordCounter.length === 4) {
-//     axios.post("http://127.0.0.1:8000/api/auth/token",{
-//     secretToken: userTempInfo,
-//     secret:otpCode
-// },
-// {withCredentials:true}
-// )
-//         .then(response => {
-//           console.table('this is secret: ', response)
-//         });
-
-      var data = {
-        secretToken:userTempInfo,
-        secret:otpCode
-      } 
-
-var config = {
-  method: 'post',
-  url: 'http://127.0.0.1:8000/api/auth/token',
-  headers: { 
-    'Content-Type': 'application/json'
-  },
-  data : data
-};
-
-axios(config)
-.then(function (response) {
-  console.log(JSON.stringify(response.data));
-})
-.catch(function (error) {
-  console.log(error);
-});
-
+    axios.post("http://sample.localhost/api/auth/token",{
+    secretToken: userTempInfo,
+    secret:otpCode
+},
+{
+  "Content-Type": "application/json",
+  withCredentials:true
+}
+).then(response => {
+          console.table('this is secret: ', response)
+        });
     }
   };
 

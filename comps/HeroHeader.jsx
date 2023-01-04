@@ -22,38 +22,39 @@ function HeroHeader() {
       src:"/assets/header/tether.svg"
     },
     {
-      src:"/assets/header/trendyol.svg"
-    },
-    {
-      src:"/assets/header/mastercard.svg"
-    },
-    {
-      src:"/assets/header/paypal.svg"
-    },
-    {
-      src:"/assets/header/playstation.svg"
-    },
-    {
-      src:"/assets/header/figma.svg"
-    },
-    {
-      src:"/assets/header/adobe.svg"
-    },
-    {
-      src:"/assets/header/amazon.svg"
+      src:"/assets/header/youtube.svg"
     },
     {
       src:"/assets/header/visa.svg"
     },
     {
-      src:"/assets/header/traveling.svg"
+      src:"/assets/header/adobe.svg"
+    },
+    {
+      src:"/assets/header/ps.svg"
+    },
+    {
+      src:"/assets/header/figma.svg"
+    },
+    {
+      src:"/assets/header/ahrefs.svg"
+    },
+    {
+      src:"/assets/header/google.svg"
     },
     {
       src:"/assets/header/spotify.svg"
     },
     {
-      src:"/assets/header/apple.svg"
+      src:"/assets/header/pubg.svg"
     },
+    {
+      src:"/assets/header/twitterbluetick.svg"
+    },
+    {
+      src:"/assets/header/udemy.svg"
+    },
+   
   ]
 
   const overlayCards = [
@@ -138,14 +139,14 @@ function HeroHeader() {
                 ثبت سفارش
               </Button> */}
             </Box>
-            <Grid container sx={{width:'100%'}}>
+            <Grid container sx={{width:'100%'}} spacing={10}>
               {headerCards.map((headerCard,index) => (
                 <Grid key={index} item xs={3} sm={2} md={3} lg={3}  sx={{
                   display:'flex',
                   justifyContent:'center',
                   alignItems:'center',
                 }}>
-                  <img style={{width:lessThanMid ? '74px' : '111px',height:'131px'}} src={headerCard.src}  alt="" />
+                  <img style={{width:lessThanMid ? '74px' : '111px',height:'111px'}} src={headerCard.src}  alt="" />
                 </Grid>
               ))
               }

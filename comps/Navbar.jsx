@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import MenuIcon from "@mui/icons-material/Menu";
 import {
   Button,
@@ -25,6 +25,8 @@ import HeadsetMicOutlinedIcon from "@mui/icons-material/HeadsetMicOutlined";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import shadows from "@mui/material/styles/shadows";
+import Cookies from 'universal-cookie';
+
 
 const drawerWidth = 240;
 const navItems = [
@@ -76,13 +78,17 @@ function ElevationScroll(props) {
 }
 
 function Navbar(props) {
-  const [cookie, setCookie] = useState(false) // set the specific places to show  to th user after login or register whit get cookie
+  const [test, setTest] = useState(false) // set the specific places to show  to th user after login or register whit get cookie
   const [anchorEl, setAnchorEl] = React.useState(null); //for account popper
   const [arrowRef, setArrowRef] = useState(null); // its for popper arrow
   const router = useRouter();
   const navDirection = useTheme().direction;
   const { window } = props;
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const cookies = new Cookies();
+
+  cookies.set('myCat', 'hello', { path: '/' });
+console.log(cookies.get('violapayment_session')); // Pacman
 
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
@@ -147,12 +153,12 @@ function Navbar(props) {
           borderRadius:'15px'
         }}
       >
-    {cookie && <Box sx={{display:'flex', alignItems:'center'}} my={2} >
+    {test && <Box sx={{display:'flex', alignItems:'center'}} my={2} >
    <Avatar sx={{ width: 56, height: 56 }} {...stringAvatar("علی قدیمی")} />
         <Typography variant="cardDetail" mx={2} >علی قدیمی</Typography>
    </Box>}
-      {cookie && <Divider variant="middle" sx={{mb:2}} />}
-      { !cookie && <Box sx={{display:'flex', justifyContent:'center', alignItems:'center', gap:'10px'}}  >
+      {test && <Divider variant="middle" sx={{mb:2}} />}
+      { !test && <Box sx={{display:'flex', justifyContent:'center', alignItems:'center', gap:'10px'}}  >
       <Link href='/auth' >
       <Button variant='text' >
         ثبت نام
@@ -166,7 +172,7 @@ function Navbar(props) {
       </Link>
       </Box>}
       
-      { cookie && <Link href='/' >
+      { test && <Link href='/' >
       <Button variant='text' textAlign='center' >
          داشبورد
       </Button>
@@ -181,7 +187,7 @@ function Navbar(props) {
         پشتیبانی
       </Button>
       </Link>
-      { cookie && <Link href='/' >
+      { test && <Link href='/' >
       <Button variant='text' textAlign='center' >
         خروج
       </Button>
@@ -217,7 +223,7 @@ function Navbar(props) {
 
   const container =
     window !== undefined ? () => window().document.body : undefined;
-
+  
   return (
     <Box
       position="absolute"
