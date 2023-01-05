@@ -133,7 +133,7 @@ const Auth = () => {
               }}
             />
           </Box>
-          <Button
+          {/* <Button
             variant="contained"
             sx={{
               background: "#FFC23D",
@@ -146,7 +146,7 @@ const Auth = () => {
             }}
           >
             دریافت کد ورود
-          </Button>
+          </Button> */}
         </form>
         <Box
           sx={{

@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React, {useState, useEffect} from 'react'
 import { Container, Box, Button, Typography, Paper, useMediaQuery, useTheme } from '@mui/material';
 import Link from 'next/link';
 import ViolaLogo from '../public/assets/logo/colorful-logo.svg'
@@ -8,14 +8,17 @@ import { useLocalStorage } from '../hooks/useLocalStorage';
 
 
 
-const Otp = () => {
+const Otp = (props) => {
   const [userTempInfo] = useLocalStorage('userTempInfo')
   const [otpCode, setOtpCode] = useState('')
   // console.log('retrived secret from user: ', userTempInfo)
   const [verification, setVerification] = useState('')
   const currentBreakPoint = useTheme();
   const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
-  
+
+  const {initialMinute = 0,initialSeconds = 60} = props;
+  const [ minutes, setMinutes ] = useState(initialMinute);
+  const [seconds, setSeconds ] =  useState(initialSeconds);
 
   const otpHandler = (otpCode) => {
     setOtpCode(otpCode)
@@ -36,6 +39,25 @@ const Otp = () => {
     }
   };
 
+  
+   useEffect(()=>{
+    let myInterval = setInterval(() => {
+            if (seconds > 0) {
+                setSeconds(seconds - 1);
+            }
+            if (seconds === 0) {
+                if (minutes === 0) {
+                    clearInterval(myInterval)
+                } else {
+                    setMinutes(minutes - 1);
+                    setSeconds(59);
+                }
+            } 
+        }, 1000)
+        return ()=> {
+            clearInterval(myInterval);
+          };
+    });
   
   return (
     <Box sx={{position:'relative' ,width:'100%', height:'100vh'}} >
@@ -61,25 +83,24 @@ const Otp = () => {
             onChange={otpHandler}
             inputStyle={{
               border:'none',
-                borderBottom:'5px solid #747474',
-                width:'2rem',
-                height:'2rem',
-                margin:'auto 3px',
+                borderBottom:'1px solid #747474',
+                width: "20px",
+                height: "25px",
+                margin: "auto 3px",
                 fontWeight:600,
                 fontSize:'1.2rem',
                 background:'#fff',
                 color:'rgba(173, 173, 173, 0.9)'
             }}
              />
-            <Button variant="contained" sx={{
-              background:'#FFC23D',
-              color:'#3F3F3F',
-                mt:'35px',
-              ":hover" : {
-                background:'green',
-                color:'#fff',
-              }
-            }} >ورود به داشبورد</Button>
+            
+            
+     { minutes === 0 && seconds === 0
+            ? <Button sx={{mt:4}} variant='contained' >درخواست مجدد رمز</Button>
+            :<Box sx={{mt:4}} className='otpTimer'> <p className='otpText'> {minutes}:{seconds < 10 ?  `0${seconds}` : seconds}</p></Box>
+        }
+            
+            
             </form>
             <Box sx={{display:'flex', justifyContent:'center', alignItems:'center', gap:'10px', color:'#8F8F8F',my:'15px'}} >
             <Link href='/' >
