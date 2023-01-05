@@ -139,7 +139,7 @@ function HeroHeader() {
                 ثبت سفارش
               </Button> */}
             </Box>
-            <Grid container sx={{width:'100%'}} spacing={10}>
+            <Grid container sx={{width:'100%'}} spacing={4}>
               {headerCards.map((headerCard,index) => (
                 <Grid key={index} item xs={3} sm={2} md={3} lg={3}  sx={{
                   display:'flex',

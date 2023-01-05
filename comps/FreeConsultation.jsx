@@ -95,7 +95,7 @@ function FreeConsultation() {
             </Box>
           ) )}
           </Box>
-          <Typography variant="h1" >
+          <Typography variant="cardDetails" >
           ۷ روز هفته ۲۴ ساعته پاسخ‌گوی شما هستیم
           </Typography>
         </Box>

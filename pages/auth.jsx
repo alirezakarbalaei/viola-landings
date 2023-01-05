@@ -122,9 +122,9 @@ const Auth = () => {
               onChange={phoneVerificationHandle}
               inputStyle={{
                 border: "none",
-                borderBottom: "5px solid #747474",
-                width: "2rem",
-                height: "2rem",
+                borderBottom: "1px solid #747474",
+                width: "20px",
+                height: "25px",
                 margin: "auto 3px",
                 fontWeight: 600,
                 fontSize: "1.2rem",
