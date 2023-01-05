@@ -91,8 +91,8 @@ a {
 	filter: drop-shadow(0 0 1vmin Thistle) drop-shadow(0 1vmin 1vmin Orchid)
 		drop-shadow(0vmin -1vmin 5vmin MediumSlateBlue)
 		drop-shadow(0 0 1vmin rgba(186, 85, 211, 0.479));
-	height: 6vmin;
-	width: 6vmin;
+	height: 50px;
+	width: 50px;
 }
 
 
