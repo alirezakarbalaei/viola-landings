@@ -75,7 +75,7 @@ const Auth = () => {
         elevation={1}
         sx={{
           width: "100%",
-          height: "40%",
+          height: "fit-content",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -117,20 +117,23 @@ const Auth = () => {
             </Box>
             <OtpInput
               numInputs={10}
-              separator={<span></span>}
               value={phoneNumber}
               onChange={phoneVerificationHandle}
               inputStyle={{
                 border: "none",
                 borderBottom: "1px solid #747474",
-                width: "20px",
-                height: "25px",
+                width: "15px",
+                height: "30px",
                 margin: "auto 3px",
                 fontWeight: 600,
                 fontSize: "1.2rem",
                 background: "#fff",
                 color: "rgba(173, 173, 173, 0.9)",
+                outline:'none'
               }}
+         
+              shouldAutoFocus={true}
+              isInputNum={true}
             />
           </Box>
           {/* <Button

@@ -78,17 +78,16 @@ const Otp = (props) => {
         <Typography variant='h1' my={3} >
         ویولا، پرداخت آسان ارزی
         </Typography>
-        <Paper elevation={1} sx={{width:'100%', height:'40%', display:'flex', flexDirection:'column',alignItems:'center' ,justifyContent:'center'}} >
+        <Paper elevation={1} sx={{width:'100%', height:'fit-content', display:'flex', flexDirection:'column',alignItems:'center' ,justifyContent:'center'}} >
             <Typography variant='h2' my={3} >
              پسورد یک مرحله ای
             </Typography>
             <Typography variant='cardHeader' my={3} >
             لطفا کد 4 رقمی پیامک شده را وارد کنید
             </Typography>
-            <form style={{direction:'ltr',display:'flex', flexDirection:'column' , justifyContent:'center', alignItems:'center', margin:'25px auto'}} >
+            <form style={{direction:'ltr',display:'flex', flexDirection:'column' , justifyContent:'center', alignItems:'center'}} >
             <OtpInput
             numInputs={4}
-            separator={<span></span>}
               value={otpCode}
             onChange={otpHandler}
             inputStyle={{
@@ -100,8 +99,11 @@ const Otp = (props) => {
                 fontWeight:600,
                 fontSize:'1.2rem',
                 background:'#fff',
-                color:'rgba(173, 173, 173, 0.9)'
+                color:'rgba(173, 173, 173, 0.9)',
+                outline:'none',
             }}
+            shouldAutoFocus={true}
+              isInputNum={true}
              />
             
             
@@ -112,7 +114,7 @@ const Otp = (props) => {
             
             
             </form>
-            <Box sx={{display:'flex', justifyContent:'center', alignItems:'center', gap:'10px', color:'#8F8F8F',my:'15px'}} >
+            <Box sx={{position:'relative',zIndex:100,display:'flex', justifyContent:'center', alignItems:'center', gap:'10px', color:'#8F8F8F',my:'15px'}} >
             <Link href='/' >
               <Typography variant='subtitle' >ورود به حساب</Typography>
             </Link>
