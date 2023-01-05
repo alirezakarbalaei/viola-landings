@@ -1,8 +1,15 @@
 import UserDashNav from "./UserDashNav"
-import { Box, Container, Grid } from '@mui/material'
+import { Box, Container, Grid,
+  useMediaQuery,
+  useTheme
+} from '@mui/material'
 import UserDashContent from "./UserDashContent"
 
 export default function index({fakeDashboard}) {
+  const currentBreakPoint = useTheme();
+  const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
+  const lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
+
   return (
     fakeDashboard ? (
       // show the fake dashboard if fakeDashboard prop declared true
@@ -11,10 +18,10 @@ export default function index({fakeDashboard}) {
     </Grid>
     ) : (
       // show the main dashboard if fakeDashboard props declared false
-      <Grid container >
-      <UserDashNav/>
+      <Box sx={{display:'flex',flexDirection:'row',justifyContent:'center',alignItems:'center'}} >
+      <UserDashNav style={{position: lessThanMd ? 'absolute' : 'relative'}} />
         <UserDashContent/>
-    </Grid>
+    </Box>
     )
   )
 }

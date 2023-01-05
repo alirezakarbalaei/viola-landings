@@ -8,25 +8,19 @@ import {
   Typography,
   styled,
   Button,
-  IconButton,
+  IconButton
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ColorFulLogo from "../../public/assets/logo/colorful-logo.svg";
 import Link from "next/link";
 import DashboardSvg from "../../public/assets/userpanel/dashboard.svg";
-import Image from "next/image";
 import DashboardIcon from "../../public/assets/userpanel/dashboard.svg";
-import { useMediaQuery, useTheme } from "@mui/material";
-import { object } from "yup";
-import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
-import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
 
 const UserDashNav = () => {
   const [collapsed, setCollapsed] = useState(true);
   const [subMenu, setSubMenu] = useState(false)
-  let currentBreakPoint = useTheme();
-  const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
+
 
   const handleCollapsed = () => {
 
@@ -45,7 +39,15 @@ const UserDashNav = () => {
           borderRadius: "50%",
           width: "40px",
           height: "40px",
-          background:'#fff'
+          background:'#fff',
+          boxShadow:'1px 1px 6px 1px rgba(0,0,0, .1)',
+          transition:'.8s',
+          ":hover" : {
+            background:'#6a1b9a',
+            color:'white',
+          boxShadow:'1px 1px 6px 1px #6a1b9a)',
+
+          }
         }}
       >
         <ArrowForwardIosIcon />
@@ -60,20 +62,33 @@ const UserDashNav = () => {
           top:'30px',
           borderRadius: "50%",
           background: "#fff",
+          boxShadow:'1px 1px 6px 1px rgba(0,0,0, .1)',
           width: "40px",
           height: "40px",
-          background:'#fff'
+          background:'#fff',
+          transition:'.8s',
+          transform:'rotate(180deg)',
+          ":hover" : {
+            background:'#6a1b9a',
+            color:'white',
+          boxShadow:'1px 1px 6px 1px #6a1b9a',
+
+          }
         }}
       >
-        <ArrowBackIosIcon />
+                <ArrowForwardIosIcon />
       </IconButton>
     );
   };
 
-  const ViolaAccordion = ({ value }) => {
+  const ViolaAccordion = ({ value, props }) => {
     console.log('this is sub menu state: ', subMenu)
-   return ( <Accordion sx={{width:'100%'}}>
-      <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+   return ( <Accordion sx={{width:'100%',p:1}}>
+      <AccordionSummary expandIcon={<ExpandMoreIcon />}  sx={{
+        '&.Mui-expanded': {
+          
+   }
+      }}  >
         <Box sx={{ width: "100%", display: "flex", alignItems: "center", borderBottom:'none' }}>
           <DashboardIcon />
        <Typography variant="upnavText" mx={3}>
@@ -98,7 +113,7 @@ const UserDashNav = () => {
         height: "100vh",
         display: "flex",
         flexDirection: "column",
-        width: collapsed ? "60px" : "15%",
+        width: collapsed ? "60px" : "250px",
         borderRadius: "15px",
         boxShadow: "3px 3px 30px rgba(0, 0, 0, 0.1)",
         transition: "1s",
