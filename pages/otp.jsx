@@ -60,8 +60,18 @@ const Otp = (props) => {
     });
   
   return (
-    <Box sx={{position:'relative' ,width:'100%', height:'100vh'}} >
-     <Box sx={{display:'flex',flexDirection:'column',justifyContent:'center',alignItems:'center', height:'100vh'}} >
+    <Container
+      maxWidth="lg"
+      sx={{
+        my: "70px",
+        height: "100vh",
+        display: "flex",
+        gap: "20px",
+        flexDirection: "column",
+        alignItems: "center",
+      }}
+    >
+    
      <Box sx={{width:{xs:150, sm:150, md:200, lg:300}}} >
         <ViolaLogo />
         </Box>
@@ -70,10 +80,10 @@ const Otp = (props) => {
         </Typography>
         <Paper elevation={1} sx={{width:'100%', height:'40%', display:'flex', flexDirection:'column',alignItems:'center' ,justifyContent:'center'}} >
             <Typography variant='h2' my={3} >
-            ورود و ثبت نام
+             پسورد یک مرحله ای
             </Typography>
             <Typography variant='cardHeader' my={3} >
-            لطفا کد 6 رقمی پیامک شده را وارد کنید
+            لطفا کد 4 رقمی پیامک شده را وارد کنید
             </Typography>
             <form style={{direction:'ltr',display:'flex', flexDirection:'column' , justifyContent:'center', alignItems:'center', margin:'25px auto'}} >
             <OtpInput
@@ -112,8 +122,7 @@ const Otp = (props) => {
             </Link>
             </Box>
         </Paper>
-     </Box>
-    </Box>
+    </Container>
   )
 }
 
