@@ -75,7 +75,7 @@ const Otp = (props) => {
             <Typography variant='cardHeader' my={3} >
             لطفا کد 6 رقمی پیامک شده را وارد کنید
             </Typography>
-            <form style={{direction:'ltr',display:'flex', flexDirection:'column' , justifyContent:'center', alignItems:'center', margin:'15px auto'}} >
+            <form style={{direction:'ltr',display:'flex', flexDirection:'column' , justifyContent:'center', alignItems:'center', margin:'25px auto'}} >
             <OtpInput
             numInputs={4}
             separator={<span></span>}
