@@ -86,7 +86,7 @@ a {
 	background: radial-gradient(circle at 0% 0%, rgb(134, 9, 165), slateblue);
 	border-radius: 30% 70% 53% 47% / 26% 46% 54% 74%;
 	box-shadow: 0 -1vmin 1vmin LightPink inset, 0 0 1vmin MediumPurple inset,
-		0 -2vmin 7vmin purple inset;
+		0 -1vmin 2vmin rgba(146, 9, 146, 0.582) inset;
 	content: "";
 	filter: drop-shadow(0 0 1vmin Thistle) drop-shadow(0 1vmin 1vmin Orchid)
 		drop-shadow(0vmin -1vmin 5vmin MediumSlateBlue)
@@ -100,8 +100,8 @@ a {
 	0%,
 	100% {
 		border-radius: 30% 70% 70% 30% / 30% 52% 48% 70%;
-		box-shadow: 0 -2vmin 4vmin rgba(140, 24, 194, 0.575) inset, 0 -4vmin 4vmin MediumPurple inset,
-			0 -2vmin 7vmin rgba(128, 0, 128, 0.664) inset;
+		box-shadow: 0 -1vmin 1vmin rgba(140, 24, 194, 0.575) inset, 0 -4vmin 4vmin MediumPurple inset,
+			0 -1vmin 3vmin rgba(128, 0, 128, 0.664) inset;
 	}
 
 	10% {
@@ -114,8 +114,8 @@ a {
 
 	30% {
 		border-radius: 39% 61% 47% 53% / 37% 40% 60% 63%;
-		box-shadow: 0 -4vmin 8vmin rgba(173, 62, 168, 0.774) inset, -1vmin -2vmin 6vmin rgb(134, 32, 143) inset,
-			-1vmin -2vmin 4vmin MediumPurple inset, 1vmin 4vmin 8vmin rgba(128, 0, 128, 0.637) inset;
+		box-shadow: 0 -2vmin 4vmin rgba(173, 62, 168, 0.774) inset, 0vmin -1vmin 2vmin rgb(134, 32, 143) inset,
+			0vmin -1vmin 2vmin MediumPurple inset, 1vmin 4vmin 8vmin rgba(128, 0, 128, 0.637) inset;
 	}
 
 	40% {
@@ -124,8 +124,8 @@ a {
 
 	50% {
 		border-radius: 100%;
-		box-shadow: 0 4vmin 16vmin rgba(76, 66, 221, 0.63) inset, 0 2vmin 5vmin LightPink inset, 0 4vmin 4vmin MediumPurple inset,
-			0 6vmin 8vmin purple inset;
+		box-shadow: 0 4vmin 16vmin rgba(76, 66, 221, 0.63) inset, 0 1vmin 2vmin LightPink inset, 0 2vmin 2vmin MediumPurple inset,
+			0 1vmin 2vmin purple inset;
 	}
 
 	60% {
@@ -135,7 +135,7 @@ a {
 	70% {
 		border-radius: 50% 50% 53% 47% / 26% 22% 78% 74%;
 		box-shadow: 1vmin 1vmin 8vmin rgba(156, 7, 119, 0.541) inset,
-			2vmin -1vmin 4vmin MediumPurple inset, -1vmin -1vmin 16vmin rgba(197, 9, 197, 0.562) inset;
+			1vmin -1vmin 3vmin MediumPurple inset, -1vmin -1vmin 8vmin rgba(197, 9, 197, 0.562) inset;
 	}
 
 	80% {
