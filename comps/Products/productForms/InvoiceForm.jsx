@@ -29,7 +29,7 @@ const ProductInvoice = () => {
           <Box>
             <Typography variant="h1" my={3}
             >تکمیل اطلاعات سفارش شما</Typography>
-              <Grid container spacing={2} >
+              <Grid container spacing={2} my={2} >
                 <Grid item xs={12} sm={12} md={6} lg={6}>
                   <TextField 
                   sx={{width:'100%',
@@ -63,7 +63,7 @@ const ProductInvoice = () => {
                    />
                 </Grid>
 
-                <Grid item sx={12} sm={12} md={12} lg={12} >
+                <Grid item xs={12} sm={12} md={12} lg={12} >
                 <TextField
                 value={formik.values.description}
                 onChange={formik.handleChange}

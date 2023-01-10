@@ -1,5 +1,5 @@
 import React, {useState,useContext } from "react";
-import { Grid } from "@mui/material";
+import { Grid, Typography, Box } from "@mui/material";
 import Container from "@mui/material/Container";
 import {
   BreadCrumbs,
@@ -18,6 +18,7 @@ import {
 import FilteredGiftCards from "../../../context/FilteredGiftCards";
 import { giftCards } from "../../../comps/Products/VisualConfigs/GiftCards";
 import {useRouter} from 'next/router';
+import Image from 'next/image';
 
 import AuthModal from "../../../comps/Auth/AuthModal";
 
@@ -65,6 +66,8 @@ const currentRoute = useRouter()
 
   const [relatedProducts, setRelatedProducts] = useState(product.related_products)
   const [otherProducts, setOtherProducts] = useState(product.other_services)
+  const [productDetails, setProductDetails] = useState(product.productDetails)
+  const [userComments, setUserComments] = useState(product.comments.data)
   const [prices, setPrices] = useState(product.product.body.profile_data.prices);
  
 const [countries, setCountries] = useState(prices.countryName)
@@ -87,30 +90,41 @@ const [unit, setUnit] = useState(null)
   }
 
 
-
+  console.log('this is user comments: ', userComments)
 
 
   return (
     <Container maxWidth="xl">
       <AuthModal open={open} setOpen={setOpen} handleAuthModal={handleAuthModal} handleCloseAuthModa={handleCloseAuthModa} /> {/*this modal will open when submit the product*/}
       {breadCrumbsCp && <BreadCrumbs currentRoute={currentRoute} product={product} />}
+     
+      <Box sx={{display:'flex',flexDirection:'row',alignItems:'center',gap:'7px'}} >
+      <Box sx={{width:'48px'}} >
+        <Image
+        height='100%'
+        width='100%'
+         layout='responsive'
+         src={productDetails.productLogo}
+         />
+      </Box>
+      <Typography variant="h1" sx={{color:'#8f00ff'}} >{productDetails.title}</Typography>
+      </Box>
+
       <Grid
         container
         sx={{
-          justifyContent: "center",
-          alignItems: "center",
           flexDirection: {
             xs: "column-reverse",
             sm: "column-Reverse",
             md: "row",
             lg: "row",
           },
+          height:'fit-content'
         }}
-        mb="100px"
       >
         {flagsCp && <Flags prices={prices} handlePrices={handlePrices}  />}
         {rechargeFormCp && <RechargeForm />}
-        <Illustration />
+        <Illustration illustrationSrc={productDetails.illustration}  />
         
       </Grid>
         {giftCardsCp && <GiftcardPrices unit={unit}  />}
@@ -126,10 +140,10 @@ const [unit, setUnit] = useState(null)
         <Invoice handleAuthModal={handleAuthModal}  />
       </Grid>
       <RelatedProducts relatedProducts={relatedProducts} />
-      <ProductDetail />
+      <ProductDetail productDetails={productDetails}  />
       <OtherProducts otherProducts={otherProducts} />
       <CommentForm />
-      <ProductComments />
+      <ProductComments  />
     </Container>
   );
 }

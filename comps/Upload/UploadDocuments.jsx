@@ -8,6 +8,8 @@ import {
   Step,
   StepLabel,
   TextField,
+  useTheme,
+  useMediaQuery
 } from "@mui/material";
 import PropTypes from "prop-types";
 import Swal from 'sweetalert2'
@@ -54,9 +56,9 @@ const NationalCode = (props) => {
   const { nationalCode } = props;
   return (
     <Box sx={{display:'flex',flexDirection:'column',justifyContent:'center', alignItems:'center', gap:'20px'}} my={4} >
-      <Typography variant="cardDetail">علی عزیر، احراز هویت رو فقط توی ۳ مرحله تکمیل کن.</Typography>
+      <Typography variant="body2">علی عزیر، احراز هویت رو فقط توی ۳ مرحله تکمیل کن.</Typography>
       <Typography variant='subtitle' >کد ملی خود را بدون فاصله وارد کنید</Typography>
-      <AuthField width='300px' placeholder='مثال: ۰۰۳۱۸۸۵۵۴۴۳۳' />
+      <AuthField width='80%' placeholder='مثال: ۰۰۳۱۸۸۵۵۴۴۳۳' />
     </Box>
   );
 };
@@ -70,42 +72,49 @@ NationalCode.PropTypes = {
 
 // auth with user picture and national card picture
 const PictureAuth = (props) => {
+  let currentBreakPoint = useTheme();
+  let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
+
   return (
-      <Grid container maxWidth='md' my={3} spacing={2} >
+      <Grid container maxWidth='md' my={3} spacing={2} sx={{fontSize:lessThanMd ? '12px' : 'inherit' }} >
         <Grid item xs={12} sm={12} md={4} lg={4} sx={{display:'flex', justifyContent:'center', alignItems:'center',p:1}} >
-          <Box sx={{width:'90%', height:'200px', background:'#D9D9D9',display:'flex',justifyContent:'center',alignItems:'center'}}>
-            <Typography variant='h2' >عکس تست</Typography>
+          <Box sx={{width:'100px', height:'100px', background:'#D9D9D9',display:'flex',justifyContent:'center',alignItems:'center'}}>
+            <Typography variant='body2' >عکس تست</Typography>
           </Box>
         </Grid>
         <Grid item xs={12} sm={12} md={8} lg={8} >
-        <Typography variant="cardDetail" >
+        <Typography variant="body2" >
         برای این مرحله اول باید متن زیر رو روی کاغذ بنویسی و مشابه تصویر از خودت  به همراه کارت ملی سلفی بگیری و برای آپلود کنی.
         </Typography>
         </Grid>
         <Grid item sx={{position:'relative',display:'flex',flexDirection:'column',justifyContent:'center',alignItems:'center', width:'100%'}} > 
-          <Box sx={{background:'#F1F2F2',width:'60%', height:'191px',borderRadius:'15px', p:3, display:'flex',flexDirection:'column',justifyContent:'center',alignItems:'center'}} >
-          <Typography variant='cardDetail' sx={{height:'80px'}} >
+          <Box sx={{background:'#F1F2F2',width:'60%', height:'auto',borderRadius:'15px', p:3, display:'flex',flexDirection:'column',justifyContent:'center',alignItems:'center'}} >
+          <Typography variant='body2' sx={{height:'auto', fontSize:lessThanMd ? '12px' : 'inherit'}} >
           اینجانب علی‌رضایی این رضایت نامه را جهت تست لورم ایپسوم برای مجموعه ویولا نوشته و این متن لورم ایپسوم است.
           </Typography>
-          <Box sx={{display:'flex',justifyContent:'center', alignItems:'center',gap:'60px',width:'100%'}} >
-            <Typography variant='cardDetail' >تاریخ</Typography>
-            <Typography variant='cardDetail' >امضا</Typography>
+          <Box sx={{display:'flex',justifyContent:'center', alignItems:'center',gap:'60px',width:'100%',m:2}} >
+            <Typography variant='body2'  >تاریخ</Typography>
+            <Typography variant='body2'  >امضا</Typography>
           </Box>
           </Box>
         </Grid>
-        <Grid container my={3} >
+        <Grid container my={3} spacing={2} >
+        <Grid item xs={12} >
+            <Typography variant='body2' sx={{textAlign:'center'}} >
+              بارگذاری فایل ها
+            </Typography>
+        </Grid>
         <Grid item xs={12} sm={12} md={6} lg={6} sx={{display:'flex',justifyContent:'center',alignItems:'center', gap:'20px'}} >
-          <Typography variant='cardDetail' >
+          {/* <Typography variant='body2' >
           بارگذاری عکس کارت ملی
-          </Typography>
-          <Button variant="outlined" >
-          انتخاب فایل
+          </Typography> */}
+          <Button variant="outlined" sx={{maxHeight:'40px',width:'auto'}} >
+          بارگذاری عکس کارت ملی
           </Button>
         </Grid>
         <Grid item xs={12} sm={12} md={6} lg={6} sx={{display:'flex',justifyContent:'center',alignItems:'center', gap:'20px'}} >
-          <Typography variant="cardDetail" >بارگذاری رضایت‌نامه</Typography>
-        <Button variant="outlined" >
-        انتخاب فایل
+        <Button variant="outlined" sx={{maxHeight:'40px',width:'auto'}} >
+        بارگذاری رضایت‌نامه
         </Button>
         </Grid>
         </Grid>
@@ -119,7 +128,7 @@ const CardNumber = (props) => {
   const {cardnumber} = props
   return (
     <Box sx={{display:'flex',flexDirection:'column',justifyContent:'center', alignItems:'center', gap:'20px',width:'100%'}} my={4} >
-      <Typography variant="cardDetail">
+      <Typography variant="body2">
       مرحله آخر احراز هویت
       </Typography>
       <Typography variant='subtitle' >

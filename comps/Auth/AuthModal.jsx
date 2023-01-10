@@ -81,7 +81,7 @@ export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, s
           }}>
           {/* <AtuhOtp />  */}
           {/* <AuthLoginRegister /> */}
-          <UploadDocuments />+
+          <UploadDocuments />
           </Box>
         </Fade>
       </Modal>
