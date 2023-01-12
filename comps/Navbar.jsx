@@ -88,7 +88,6 @@ function Navbar(props) {
   const cookies = new Cookies();
 
   cookies.set('myCat', 'hello', { path: '/' });
-console.log(cookies.get('violapayment_session')); // Pacman
 
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);

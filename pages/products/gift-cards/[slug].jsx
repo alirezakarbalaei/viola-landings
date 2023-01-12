@@ -90,7 +90,6 @@ const [unit, setUnit] = useState(null)
   }
 
 
-  console.log('this is user comments: ', userComments)
 
 
   return (

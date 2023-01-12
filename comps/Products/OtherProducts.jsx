@@ -13,7 +13,6 @@ function OtherProducts({otherProducts}) {
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
 
-console.log('this is single other products:', otherProducts)
 
   
   return (

@@ -19,7 +19,6 @@ export const useLocalStorage = (keyName, defaultValue) => {
         try {
             window.localStorage.setItem(keyName, JSON.stringify(newValue));
         } catch (err) {
-            console.log('the local storage hook thrown error: ', err);
         }
         setStoredValue(newValue);
     };

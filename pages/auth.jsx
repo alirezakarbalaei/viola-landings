@@ -23,7 +23,6 @@ const Auth = () => {
   const router = useRouter()
  
   const [userTempInfo, setUserTempInfo] = useLocalStorage('userTempInfo',null)
-  // console.log("this is current router obj: ", router);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [countryCode, setCountryCode] = useState("+98");
   const currentBreakPoint = useTheme();
@@ -48,7 +47,6 @@ const Auth = () => {
     phone: phoneNumber,
     country_code:countryCode
 }).then(response => {
-          console.log('this is secret: ', response)
           setUserTempInfo(response.data.secret)
     router.push('/otp')      
         });

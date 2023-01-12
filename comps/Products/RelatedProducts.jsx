@@ -8,7 +8,6 @@ import "swiper/css";
 
 
 function RelatedProducts({relatedProducts}) {
-
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));

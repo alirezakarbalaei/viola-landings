@@ -11,7 +11,6 @@ import { useLocalStorage } from '../hooks/useLocalStorage';
 const Otp = (props) => {
   const [userTempInfo] = useLocalStorage('userTempInfo')
   const [otpCode, setOtpCode] = useState('')
-  // console.log('retrived secret from user: ', userTempInfo)
   const [verification, setVerification] = useState('')
   const currentBreakPoint = useTheme();
   const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
@@ -23,7 +22,6 @@ const Otp = (props) => {
   const otpHandler = (otpCode) => {
     setOtpCode(otpCode)
      const wordCounter = otpCode.split('');
-    //  console.log('user entered otp code: ',userTempInfo)
      if (wordCounter.length === 4) {
     axios.post("http://sample.localhost/api/auth/token",{
     secretToken: userTempInfo,

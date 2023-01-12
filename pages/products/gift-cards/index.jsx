@@ -19,7 +19,6 @@ export const getStaticProps = async () => {
 }
 
 export default function Index({giftCardsCat}) {
-  console.log('from giftcards category page: ', giftCardsCat)
   const currentRoute = useRouter()
   return (
     <Container maxWidth='xl'>

@@ -27,7 +27,6 @@ const UserDashNav = () => {
   }
 
   const NavCollapser = ({ collapsed }) => {
-    console.log("situation of collapser state: ", collapsed);
     return collapsed ? (
       <IconButton
         onClick={() => setCollapsed(false)}
@@ -82,7 +81,6 @@ const UserDashNav = () => {
   };
 
   const ViolaAccordion = ({ value, props }) => {
-    console.log('this is sub menu state: ', subMenu)
    return ( <Accordion sx={{width:'100%',p:1}}>
       <AccordionSummary expandIcon={<ExpandMoreIcon />}  sx={{
         '&.Mui-expanded': {

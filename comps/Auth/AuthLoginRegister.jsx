@@ -19,7 +19,6 @@ const AuthLoginRegister = () => {
     const phoneVerificationHandle = () => {
       alert('d')
       setPhoneNumber(phoneNumber)
-        console.log('number', phoneNumber)
     };
 
   return (
