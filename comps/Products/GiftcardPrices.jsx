@@ -17,14 +17,16 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 
 export default function GiftcardPrices({ unit }) {
-const [selected, setSelected] = useState(false)
+const [selected, setSelected] = useState(0)
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
   const { filterPrice } = useContext(FilteredGiftCards);
   const [price, setPrice] = useState();
-  const handlePrice = (e) => {
-    console.log('this is target value: ', e)
+  const handlePrice = (i,price) => {
+    console.log('index of selected price:', i)
+    console.log('selected price:', price)
+    setSelected(i)
   }
 
 
@@ -36,7 +38,7 @@ const [selected, setSelected] = useState(false)
       <Swiper
         spaceBetween={100}
         style={{width:'100%'}}
-        loop={true}
+        loop={false}
         slidesPerView={lessThanMd? 2: 4}
         navigation={true}
         className="mySwiper"
@@ -47,10 +49,13 @@ const [selected, setSelected] = useState(false)
               <SwiperSlide
               value={price}
               className="giftCardSelection"
-               style={{overflow:'hidden',display:'flex',flexDirection:'row',alignItems:'center',gap:'10px',color:'black',borderRadius:'15px',background: selected ? 'red' : 'inherit'}}
-               onClick={(e) => handlePrice(price)}
-              selected
-               
+               style={{overflow:'hidden',display:'flex',flexDirection:'row',alignItems:'center',gap:'10px',color:'black',borderRadius:'15px',
+               transition:'.7s',
+               filter:selected === i ? 'grayscale(0)' : 'grayscale(1)',
+                    opacity:selected === i ? '1' : '.3',
+                    cursor:'pointer'
+               }}
+               onClick={(e) => handlePrice(i,price)}
               >
             
                 <Box
@@ -65,7 +70,7 @@ const [selected, setSelected] = useState(false)
                     bottom: "150px",
                     left: 0,
                     color: "#fff",
-                    padding: "6px",
+                    padding: "6px",   
                   }}
                 >
                   {unit === "USD" && (
@@ -84,10 +89,14 @@ const [selected, setSelected] = useState(false)
                     (unit === "GBP" && "پوندی") ||
                     (unit === "AED" && "درهمی")}
                 </Typography>
+                {selected === i &&
+                <>
                 <span className="giftCardSpan giftCardTop topAnimation" ></span>
                 <span className="giftCardSpan giftCardRight rightAnimation" ></span>
                 <span className="giftCardSpan giftCardBottom bottomAnimation" ></span>
                 <span className="giftCardSpan giftCardLeft leftAnimation" ></span>
+                </>
+                }
     
               </SwiperSlide>
           ))}

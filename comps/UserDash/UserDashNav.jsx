@@ -8,16 +8,21 @@ import {
   Typography,
   styled,
   Button,
-  IconButton
+  IconButton,
+  useMediaQuery,
+  useTheme
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ColorFulLogo from "../../public/assets/logo/colorful-logo.svg";
 import Link from "next/link";
 import DashboardSvg from "../../public/assets/userpanel/dashboard.svg";
 import DashboardIcon from "../../public/assets/userpanel/dashboard.svg";
-import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
+import ArrowBackIosIcon from "@mui/icons-material/ArrowForwardIos";
 
 const UserDashNav = () => {
+  let currentBreakPoint = useTheme();
+  let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
+
   const [collapsed, setCollapsed] = useState(true);
   const [subMenu, setSubMenu] = useState(false)
 
@@ -40,6 +45,7 @@ const UserDashNav = () => {
           height: "40px",
           background:'#fff',
           boxShadow:'1px 1px 6px 1px rgba(0,0,0, .1)',
+          transform:'rotate(180deg)',
           transition:'.8s',
           ":hover" : {
             background:'#6a1b9a',
@@ -49,7 +55,7 @@ const UserDashNav = () => {
           }
         }}
       >
-        <ArrowForwardIosIcon />
+        <ArrowBackIosIcon  />
       </IconButton>
     ) : (
       <IconButton
@@ -66,7 +72,6 @@ const UserDashNav = () => {
           height: "40px",
           background:'#fff',
           transition:'.8s',
-          transform:'rotate(180deg)',
           ":hover" : {
             background:'#6a1b9a',
             color:'white',
@@ -75,12 +80,12 @@ const UserDashNav = () => {
           }
         }}
       >
-                <ArrowForwardIosIcon />
+                <ArrowBackIosIcon  />
       </IconButton>
     );
   };
 
-  const ViolaAccordion = ({ value, props }) => {
+  const ViolaAccordion = ({ value }) => {
    return ( <Accordion sx={{width:'100%',p:1}}>
       <AccordionSummary expandIcon={<ExpandMoreIcon />}  sx={{
         '&.Mui-expanded': {
@@ -105,11 +110,13 @@ const UserDashNav = () => {
     <Grid
       item
       style={{
-        position: "relative",
-        background: "#fff",
+        position:lessThanMd ? 'absolute' : 'relative',
+        zIndex:'2',
+        right: lessThanMd ? collapsed ? '-40px' : '0' : 'inherit',
+        background: '#fff',
         boxShadow: "3px 3px 30px rgba(0, 0, 0, 0.1)",
         height: "100vh",
-        display: "flex",
+        display: 'flex',
         flexDirection: "column",
         width: collapsed ? "60px" : "250px",
         borderRadius: "15px",
@@ -120,7 +127,10 @@ const UserDashNav = () => {
     >
       <NavCollapser collapsed={collapsed} />
       {/* this field is for when menu collapsed */}
-      <Box sx={{position:'relative',overflow:'hidden',width: collapsed ? "60px" : 'auto' }}>
+      <Box sx={{position:'relative',overflow:'hidden',width: collapsed ? "60px" : 'auto',
+        opacity: lessThanMd ? collapsed ? '0' : '1' : 'inherit',
+    
+       }}>
         <Box
           sx={{
             display: "flex",

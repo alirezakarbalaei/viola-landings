@@ -153,7 +153,7 @@
       upnavText: {
         fontSize:'1.1rem',
         color:'#3F3F3F'
-      }
+      },
     },
   }
 

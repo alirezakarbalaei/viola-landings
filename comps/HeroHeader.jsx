@@ -151,6 +151,7 @@ function HeroHeader() {
               ))
               }
             </Grid>
+            <Typography variant='h1' mt={6} sx={{color:'#fff'}} >محصولات پرفروش</Typography>
             {/* end header information in mobile mode */}
 
 
@@ -158,7 +159,7 @@ function HeroHeader() {
           </Grid>
           <Grid
             item
-            sx={{ direction: heroDirection === "rtl" ? "rtl" : "ltr",position:'relative',mb:{xs:10,} }}
+            sx={{ direction: heroDirection === "rtl" ? "rtl" : "ltr",position:'relative',mb:{xs:1,} }}
             xs={12}
             md={6}
             my={8}

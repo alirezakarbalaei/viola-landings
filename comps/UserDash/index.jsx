@@ -18,8 +18,8 @@ export default function index({fakeDashboard}) {
     </Grid>
     ) : (
       // show the main dashboard if fakeDashboard props declared false
-      <Box sx={{display:'flex',flexDirection:'row',justifyContent:'center',alignItems:'center'}} >
-      <UserDashNav style={{position: lessThanMd ? 'absolute' : 'relative'}} />
+      <Box sx={{position:'relative',overflow:'hidden',display:'flex',flexDirection:'row',justifyContent:'center',alignItems:'center'}} >
+      <UserDashNav/>
         <UserDashContent/>
     </Box>
     )

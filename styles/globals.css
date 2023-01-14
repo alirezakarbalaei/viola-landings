@@ -180,7 +180,7 @@ a {
 	top: 0;
 	left: 0;
 	width: 0;
-	height: 5px;
+	height: 1px;
 	background: linear-gradient(
 	  90deg,
 	  transparent 50%,
@@ -192,7 +192,7 @@ a {
   .giftCardBottom {
 	right: 0;
 	bottom: 0;
-	height: 5px;
+	height: 1px;
 	background: linear-gradient(
 	  90deg,
 	  rgba(163, 75, 235, 0.342),
@@ -204,7 +204,7 @@ a {
   .giftCardRight {
 	top: 0;
 	right: 0;
-	width: 5px;
+	width: 1px;
 	height: 0;
 	background: linear-gradient(
 	  180deg,
@@ -217,7 +217,7 @@ a {
   .giftCardLeft {
 	left: 0;
 	bottom: 0;
-	width: 5px;
+	width: 1px;
 	height: 0;
 	background: linear-gradient(
 	  180deg,
