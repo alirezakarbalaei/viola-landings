@@ -11,31 +11,34 @@ import News from '../comps/News';
 import PopularProducts from '../comps/PopularProducts';
 import ProductsContext from '../context/ProductsContext';
 
-
 export const getStaticProps = async () => {
   const res = await fetch(`${process.env.REACT_APP_API_ROUTE}landing`) 
+  const res2 = await fetch(process.env.REACT_APP_AUTH_STATUS)
   const productsData = await res.json()
 
   return {
     props: {
       productsData,
     },
-    revalidate:5
+    revalidate: 5
   }
 }
 
 
-export default function Home({productsData}) {
 
+
+export default function Home({productsData}) {
+const [authStatus, setAuthStatus] = useState({})
   const [ products, setProducts] = useState(productsData)
 
   const scrollToRef = React.useRef(null);
   const handleMouseIcon = () => {
     scrollToRef.current?.scrollIntoView({behavior:'smooth'});
   };
+
   useEffect(() => {
     setProducts(productsData)
-  },[productsData,products])
+  },[productsData,products,authStatus])
 
   return (
     <>

@@ -24,8 +24,6 @@ const [selected, setSelected] = useState(0)
   const { filterPrice } = useContext(FilteredGiftCards);
   const [price, setPrice] = useState();
   const handlePrice = (i,price) => {
-    console.log('index of selected price:', i)
-    console.log('selected price:', price)
     setSelected(i)
   }
 

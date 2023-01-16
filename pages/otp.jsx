@@ -5,6 +5,7 @@ import ViolaLogo from '../public/assets/logo/colorful-logo.svg'
 import OtpInput from "react-otp-input";
 import axios from 'axios';
 import { useLocalStorage } from '../hooks/useLocalStorage';
+import { useRouter } from 'next/router';
 
 
 
@@ -14,6 +15,7 @@ const Otp = (props) => {
   const [verification, setVerification] = useState('')
   const currentBreakPoint = useTheme();
   const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
+  const router = useRouter()
 
   const {initialMinute = 0,initialSeconds = 60} = props;
   const [ minutes, setMinutes ] = useState(initialMinute);
@@ -24,7 +26,7 @@ const Otp = (props) => {
      const wordCounter = otpCode.split('');
      if (wordCounter.length === 4) {
     axios.post("http://sample.localhost/api/auth/token",{
-    secretToken: userTempInfo,
+    secretToken: userTempInfo.token,
     secret:otpCode
 },
 {
@@ -32,12 +34,10 @@ const Otp = (props) => {
   withCredentials:true
 }
 ).then(response => {
-          console.table('this is secret: ', response)
+          router.push('/userpanel')
         });
     }
   };
-
-  
    useEffect(()=>{
     let myInterval = setInterval(() => {
             if (seconds > 0) {

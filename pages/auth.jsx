@@ -37,7 +37,7 @@ const Auth = () => {
       Swal.fire({
         position: 'center',
         icon: 'error',
-        title: 'شماره تماس خود را بدون صفر و پیش شماره وارد نمایید.',
+        title: '<p>شماره تماس خود را بدون صفر و پیش شماره وارد نمایید.</p>',
         showConfirmButton: true,
         confirmButtonText:'تلاش مجدد'
       }); 
@@ -47,7 +47,8 @@ const Auth = () => {
     phone: phoneNumber,
     country_code:countryCode
 }).then(response => {
-          setUserTempInfo(response.data.secret)
+          setUserTempInfo({token:response.data.secret,phone:response.data.phone})
+          console.log(response)
     router.push('/otp')      
         });
     }

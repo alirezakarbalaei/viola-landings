@@ -11,7 +11,8 @@ import { prefixer } from 'stylis';
 import { CacheProvider } from '@emotion/react';
 import createCache from '@emotion/cache';
 import FilteredGiftCards from '../context/FilteredGiftCards';
-
+import { NextResponse } from "next/server";
+import { useRouter } from 'next/router'
 
 
 const cacheRtl = createCache({

@@ -26,7 +26,9 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import shadows from "@mui/material/styles/shadows";
 import Cookies from 'universal-cookie';
-
+import { ClickAwayListener } from '@mui/base'
+import Fade from '@mui/material/Fade';
+import useAuth from "../hooks/useAuth";
 
 const drawerWidth = 240;
 const navItems = [
@@ -78,7 +80,7 @@ function ElevationScroll(props) {
 }
 
 function Navbar(props) {
-  const [test, setTest] = useState(false) // set the specific places to show  to th user after login or register whit get cookie
+  const {authenticated,userInformation} = useAuth()
   const [anchorEl, setAnchorEl] = React.useState(null); //for account popper
   const [arrowRef, setArrowRef] = useState(null); // its for popper arrow
   const router = useRouter();
@@ -125,23 +127,35 @@ function Navbar(props) {
   }
   // end the avatar color and word generator function
 
+
+  const [open, setOpen] = React.useState(false);
+
+
   const handleClick = (event) => {
-    setAnchorEl(anchorEl ? null : event.currentTarget);
-  }; // for popper
+    setAnchorEl(event.currentTarget);
+    setOpen((prev) => !prev)
+  }
 
-  const open = Boolean(anchorEl);
-  const id = open ? "simple-popper" : undefined; // for popper
+  const canBeOpen = open && Boolean(anchorEl);
+  const id = canBeOpen ? 'transition-popper' : undefined;
 
-  const violaPopper = (
+  const handleClickAway = () => {
+    setOpen(false );
+  }
+
+  const ViolaPopper = () => (
+    <ClickAwayListener onClickAway={handleClickAway}>
     <Popper
-      id={id}
+     anchorEl={anchorEl} transition
+    id={id}
       open={open}
-      anchorEl={anchorEl}
+      setOpen={setOpen}
       sx={{zIndex:1100,position:'absolute',
       boxShadow:' 3px 3px 30px rgba(0, 0, 0, 0.1)'
       }}
     >
-   
+    {({ TransitionProps   }) => (
+   <Fade  {...TransitionProps } timeout={450} >
       <Box
         sx={{
           display: "flex",
@@ -152,12 +166,12 @@ function Navbar(props) {
           borderRadius:'15px'
         }}
       >
-    {test && <Box sx={{display:'flex', alignItems:'center'}} my={2} >
-   <Avatar sx={{ width: 56, height: 56 }} {...stringAvatar("علی قدیمی")} />
-        <Typography variant="cardDetail" mx={2} >علی قدیمی</Typography>
+    {authenticated && <Box sx={{display:'flex', alignItems:'center'}} my={2} >
+   <Avatar sx={{ width: 56, height: 56 }} {...stringAvatar(`${userInformation.userName !== null ? userInformation.userName : 'کاربرگرامی'}`)} />
+        <Typography variant="cardDetail" mx={2} >{userInformation.userName !== null ? userInformation.userName : 'کاربرگرامی'}</Typography>
    </Box>}
-      {test && <Divider variant="middle" sx={{mb:2}} />}
-      { !test && <Box sx={{display:'flex', justifyContent:'center', alignItems:'center', gap:'10px'}}  >
+      {authenticated && <Divider variant="middle" sx={{mb:2}} />}
+      { !authenticated && <Box sx={{display:'flex', justifyContent:'center', alignItems:'center', gap:'10px'}}  >
       <Link href='/auth' >
       <Button variant='text' >
         ثبت نام
@@ -171,7 +185,7 @@ function Navbar(props) {
       </Link>
       </Box>}
       
-      { test && <Link href='/' >
+      { authenticated && <Link href='/userpanel' >
       <Button variant='text' textAlign='center' >
          داشبورد
       </Button>
@@ -186,13 +200,16 @@ function Navbar(props) {
         پشتیبانی
       </Button>
       </Link>
-      { test && <Link href='/' >
+      { authenticated && <Link href='/' >
       <Button variant='text' textAlign='center' >
         خروج
       </Button>
       </Link> }
       </Box>
+</Fade>
+    )}
     </Popper>
+    </ClickAwayListener>
   );
 
   const drawer = (
@@ -269,7 +286,7 @@ function Navbar(props) {
               <Button aria-describedby={id} type="button" onClick={handleClick} >
                 <AccountCircleOutlinedIcon sx={{ color: "primary.light" }} />
               </Button>
-              {violaPopper} {/*fade component called via variable*/} 
+              { open && <ViolaPopper/>}
               <Link href="/userpanel">
                 <Button>
                   <HeadsetMicOutlinedIcon sx={{ color: "primary.light" }} />

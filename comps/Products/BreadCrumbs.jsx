@@ -7,7 +7,6 @@ function handleClick(event) {
 }
 
 export default function BreadCrumbs({ currentRoute, product, categoryPage }) {
-  // console.log('from bread crumb: ', product.productCategory[0].name)
   const currentRoutes = currentRoute.asPath.split("/");
 
   const router = useRouter();

@@ -11,6 +11,8 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation } from 'swiper'
+import "swiper/css/navigation";
 // import "swiper/css";
 import Image from "next/image";
 
@@ -26,15 +28,16 @@ const Flags = ({ prices, handlePrices }) => {
   };
 
   return (
-    <Grid item xs={12} sm={12} md={6} lg={6} py={2} sx={{my:'auto'}} >
+    <Grid item xs={12} sm={12} md={6} lg={6} py={2} >
       <Typography variant="h1" mb={3}>
         لوکیشن را انتخاب کنید
       </Typography>
       <Swiper
         spaceBetween={1}
-        loop={false}
+        loop={true}
         slidesPerView={lessThanMd ? 2 : 4}
-        navigation={true}
+        navigation
+        modules={[Navigation]}
       >
         <ToggleButtonGroup value={flag} exclusive>
           {prices.map((price, i) => (
@@ -42,7 +45,7 @@ const Flags = ({ prices, handlePrices }) => {
               value={flag}
               className="giftCardSelection"
               style={{
-                overflow: "hidden",
+                
                 display: "flex",
                 flexDirection: "row",
                 alignItems: "center",

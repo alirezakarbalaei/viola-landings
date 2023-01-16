@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import UserDashNav from "./UserDashNav"
 import { Box, Container, Grid,
   useMediaQuery,
@@ -5,10 +6,14 @@ import { Box, Container, Grid,
 } from '@mui/material'
 import UserDashContent from "./UserDashContent"
 
-export default function index({fakeDashboard}) {
+
+export default function index({fakeDashboard,req}) {
+  
   const currentBreakPoint = useTheme();
   const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   const lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
+
+  
 
   return (
     fakeDashboard ? (

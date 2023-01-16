@@ -26,7 +26,6 @@ const AuthField = ({label,width,...props}) => {
   const handleFieldValue = (e, value) => {
     setValue(e.target.value);
   };
-  console.log(value);
 
   return (
     <TextField
