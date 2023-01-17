@@ -104,7 +104,8 @@ const Flags = ({ prices, handlePrices }) => {
                     borderRadius: "10px",
                   }}
                 >
-                  <Image
+                  <img
+                  className="flagImg"
                     height="100%"
                     width="100%"
                     layout="intrinsic"

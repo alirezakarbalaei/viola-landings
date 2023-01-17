@@ -10,6 +10,7 @@ import { useSpring, animated } from 'react-spring';
 import AtuhOtp from './AuthOtp';
 import AuthLoginRegister from './AuthLoginRegister';
 import UploadDocuments from '../Upload/UploadDocuments';
+import useAuth from '../../hooks/useAuth'
 
 const Fade = React.forwardRef(function Fade(props, ref) {
   const { in: open, children, onEnter, onExited, ...other } = props;
@@ -55,6 +56,8 @@ const style = {
 };
 
 export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, setOpen}) {
+  const {authenticated, authLvl} = useAuth()
+  console.log('this is userLevel: ', authLvl)
   const [uploadWidth, setUploadWidth] = React.useState(true)
 
   return (
@@ -79,9 +82,9 @@ export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, s
             width: uploadWidth ? '60%' : 'auto',
             display:'flex',justifyContent:'center'
           }}>
+          {!authenticated && <AuthLoginRegister/> }
           {/* <AtuhOtp />  */}
-          {/* <AuthLoginRegister /> */}
-          <UploadDocuments />
+          { authenticated && authLvl !== 'level2' && <UploadDocuments />}
           </Box>
         </Fade>
       </Modal>

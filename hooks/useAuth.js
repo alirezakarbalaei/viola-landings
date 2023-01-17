@@ -8,6 +8,7 @@ const useAuth = () => {
     const [userBanks, setUserBanks] = useState(null)
     const [error, setError] = useState(null)
     const [loading, setLoading] = useState(null)
+    const [authLvl, setAuthLvl] = useState(null)
 
     useEffect(() => {
 
@@ -15,10 +16,12 @@ const useAuth = () => {
             async function(){
                 try{
                     const res = await axios.get('http://sample.localhost/api/panel/profile')
+                    console.log('this is auth response: ', res)
                     setAuthenticated(res.data.success)
                      setUserInformation(res.data.userInformations)
                      setUserBanks(res.data.userBanks)
                      setUserAddress(res.data.userAddress)
+                     setAuthLvl(res.data.userInformations.customers)
                 }
                 catch(err){
                     setError(err)
@@ -30,7 +33,7 @@ const useAuth = () => {
 
     },[])
 
-    return {authenticated,userInformation, userBanks, userAddress, error, loading}
+    return {authenticated,userInformation, userBanks, userAddress, authLvl, error, loading}
 }
 
 export default useAuth;

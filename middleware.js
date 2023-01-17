@@ -8,7 +8,7 @@ export default function middleware(req) {
     // }
     // authStatus()
     let verify = req.cookies.get('ViolaToken');
-    console.log('viola Token:' , verify)
+    // console.log('viola Token:' , verify)
     let url = req.url;
     // set to !verify after edit
     if(!verify && url.includes('/userpanel') ) {

@@ -19,6 +19,7 @@ import FilteredGiftCards from "../../../context/FilteredGiftCards";
 import { giftCards } from "../../../comps/Products/VisualConfigs/GiftCards";
 import {useRouter} from 'next/router';
 import Image from 'next/image';
+import useAuth from "../../../hooks/useAuth";
 
 import AuthModal from "../../../comps/Auth/AuthModal";
 
@@ -61,6 +62,8 @@ export default function Products({product}) {
   const handleAuthModal = () => setOpen(true);
   const handleCloseAuthModa = () => setOpen(false);
 // it's end of submit modal
+
+const {authenticated} = useAuth()
 
 const currentRoute = useRouter()
 
