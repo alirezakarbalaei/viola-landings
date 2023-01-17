@@ -60,6 +60,7 @@ const Flags = ({ prices, handlePrices }) => {
 
               }}
               onClick={(e) => handleFlags(i, flag)}
+              key={i}
             >
               <ToggleButton
                 sx={{

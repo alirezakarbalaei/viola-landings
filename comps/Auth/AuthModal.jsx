@@ -57,7 +57,6 @@ const style = {
 
 export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, setOpen}) {
   const {authenticated, authLvl} = useAuth()
-  console.log('this is userLevel: ', authLvl)
   const [uploadWidth, setUploadWidth] = React.useState(true)
 
   return (

@@ -54,6 +54,7 @@ const [selected, setSelected] = useState(0)
                     cursor:'pointer'
                }}
                onClick={(e) => handlePrice(i,price)}
+               key={i}
               >
             
                 <Box

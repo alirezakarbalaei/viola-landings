@@ -29,6 +29,8 @@ import Cookies from 'universal-cookie';
 import { ClickAwayListener } from '@mui/base'
 import Fade from '@mui/material/Fade';
 import useAuth from "../hooks/useAuth";
+import { useCookies } from 'react-cookie';
+
 
 const drawerWidth = 240;
 const navItems = [
@@ -87,9 +89,7 @@ function Navbar(props) {
   const navDirection = useTheme().direction;
   const { window } = props;
   const [mobileOpen, setMobileOpen] = React.useState(false);
-  const cookies = new Cookies();
-
-  cookies.set('myCat', 'hello', { path: '/' });
+  const [cookies, setCookie, removeCookies] = useCookies(["ViolaToken"])
 
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
@@ -130,7 +130,10 @@ function Navbar(props) {
 
   const [open, setOpen] = React.useState(false);
 
-
+const logout = () => {
+  removeCookies()
+  alert('rfdh')
+}
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
     setOpen((prev) => !prev)
@@ -200,11 +203,11 @@ function Navbar(props) {
         پشتیبانی
       </Button>
       </Link>
-      { authenticated && <Link href='/' >
-      <Button variant='text' textAlign='center' >
+      { authenticated && 
+      <Button variant='text' textAlign='center' onClick={logout} >
         خروج
       </Button>
-      </Link> }
+      }
       </Box>
 </Fade>
     )}

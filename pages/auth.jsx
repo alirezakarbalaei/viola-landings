@@ -48,7 +48,6 @@ const Auth = () => {
     country_code:countryCode
 }).then(response => {
           setUserTempInfo({token:response.data.secret,phone:response.data.phone})
-          console.log(response)
     router.push('/otp')      
         });
     }

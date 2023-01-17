@@ -16,7 +16,6 @@ const useAuth = () => {
             async function(){
                 try{
                     const res = await axios.get('http://sample.localhost/api/panel/profile')
-                    console.log('this is auth response: ', res)
                     setAuthenticated(res.data.success)
                      setUserInformation(res.data.userInformations)
                      setUserBanks(res.data.userBanks)
