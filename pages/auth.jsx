@@ -43,7 +43,7 @@ const Auth = () => {
       }); 
     }
     if (wordCounter.length === 10) {
-   axios.post("http://sample.localhost/api/auth/register",{
+   axios.post(process.env.REACT_APP_USER_REGISTER,{
     phone: phoneNumber,
     country_code:countryCode
 }).then(response => {
