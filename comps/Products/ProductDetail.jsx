@@ -14,24 +14,12 @@ import Image from 'next/image';
 
 
 export default function ProductDetail({ productDetails }) {
-  const [excerpt, setExcerpt] = useState(productDetails.short_description)
   const [open, setOpen] = useState(false)
+  console.log('dfgsdfghsdf: ' , productDetails)
 
   const handleExpands = () => {
     setOpen(!open)
   }
-const handleExcerpt = (value,excerptLength) => {
-  const fullDesc = value.split(" ")
-  const excerpt = [];
-  fullDesc.map((truncated, i)=> {
-      if(i < excerptLength) excerpt.push(truncated + " ")
-  })
-  const editedExcerpt = excerpt.toString()+'...';
-  return editedExcerpt.replace(/,/g,' ', -1)
-}
-
-
-
 
   return (
     <Box
@@ -87,11 +75,11 @@ const handleExcerpt = (value,excerptLength) => {
             sx={{ display:'flex',flexDirection:'column',justifyContent: "center", gap:'15px' }}
           >
             <Typography variant="h1">
-            {productDetails.title}
+            {productDetails.titleOfShortDes}
             </Typography>
             {/* this is for excerpt */}
             <Typography variant="p">
-             {handleExcerpt(productDetails.short_description, 100)}
+             {productDetails.shortDes}
             </Typography>
 
             <Box sx={{display:'flex', justifyContent:'flex-end'}} >
@@ -114,7 +102,7 @@ const handleExcerpt = (value,excerptLength) => {
       <AccordionDetails>
       {/* this is accordion details for full description */}
         <Typography variant='cardDetail' >
-        {productDetails.short_description}
+        {productDetails.description}
         </Typography>
       </AccordionDetails>
     </Accordion>

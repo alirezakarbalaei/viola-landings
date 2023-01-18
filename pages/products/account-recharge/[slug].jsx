@@ -11,18 +11,58 @@ import {
   ProductComments,
   RechargeForm,
   Invoice,
+  CommentForm,
+  OtherProducts,
+  RelatedProducts,
 } from "../../../comps/Products";
 import Us from "../../../public/assets/Products/flags/us.svg";
 import England from "../../../public/assets/Products/flags/gb-eng.svg";
 import Canada from "../../../public/assets/Products/flags/ca.svg";
 import Spain from "../../../public/assets/Products/flags/ea.svg";
-import RelatedProducts from "../../../comps/Products";
 import ProductsContext from "../../../context/ProductsContext";
 import { accountRecharge } from '../../../comps/Products/VisualConfigs/AccountRecharge';
 
-export default function Products({ productDetails }) {
+
+
+
+export const getStaticPaths = async () => {
+
+
+  const res = await fetch(process.env.REACT_APP_RECHARGE_CATEGORY);
+      const data = await res.json();
+      const products = data.data.items
+
+      const paths = await products.map( giftCard => {
+        return {
+          params: {slug: giftCard.slug.toString()}
+        }
+      });
+
+      return {
+        paths: paths,
+        fallback: false
+      }
+    }
+
+    export const getStaticProps = async (context) => {
+     const slug = context.params.slug;
+    //  const res = await fetch(`https://violapayment.com/api/site/product/${slug}`)
+     const res = await fetch(`http://sample.localhost/api/site/product/${slug}`)
+     const data = await res.json();
+
+     return {
+      props: {product: data.data}
+     }
+
+    }
+
+export default function Products({ product }) {
 // started states for dyamic components
 // Cp keys define component and Cf key defines Config
+
+const [relatedProducts, setRelatedProducts] = useState(product.related_products)
+const [otherProducts, setOtherProducts] = useState(product.other_services)
+const [productDetails, setProductDetails] = useState(product.productDetails)
 const [breadCrumbsCp, setBreadCrumbsCp] = useState(accountRecharge.breadCrumbsCf);
 const [commentCp, setCommentCp] = useState('')
 const [ relatedCp, setRelatedCp] = useState('')
@@ -91,9 +131,11 @@ const [otherProductsCp, setOtherProductsCp] = useState('')
         <ProductInvoice />
         <Invoice />
       </Grid>
-      <ProductDetail />
-      {/* <RelatedProducts /> */}
-      <ProductComments />
+      <RelatedProducts relatedProducts={relatedProducts} />
+      <ProductDetail productDetails={productDetails}  />
+      <OtherProducts otherProducts={otherProducts} />
+      <CommentForm />
+      <ProductComments  />
     </Container>
   );
 }

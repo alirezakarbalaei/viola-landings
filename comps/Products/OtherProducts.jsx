@@ -26,9 +26,8 @@ function OtherProducts({otherProducts}) {
       </Typography>
       <Swiper
       spaceBetween={lessThanMd? lessThanSm ? 300 : 200 : 410}
-        style={{width:'100%'}}
-        loop={true}
-        slidesPerView={lessThanMd? lessThanSm ? 1 : 2 : 3}
+      loop={true}
+        slidesPerView={lessThanMd? lessThanSm ? 1 : 2 : 4}
         navigation={lessThanMd ? true : false}
         className="mySwiper"
       >

@@ -24,11 +24,9 @@ function PopularProducts({productsData}) {
       </Typography>
       <Swiper
       spaceBetween={lessThanMd? lessThanSm ? 300 : 200 : 410}
-        style={{width:'100%'}}
         loop={true}
-        slidesPerView={lessThanMd? lessThanSm ? 1 : 2 : 3}
+        slidesPerView={lessThanMd? lessThanSm ? 1 : 2 : 4}
         navigation={lessThanMd ? true : false}
-        className="mySwiper"
       >
         {populars.map((popular,i) => (
           <SwiperSlide key={i} style={{padding:'20px auto',display:'flex', justifyContent: lessThanSm? 'center' : null }} >
