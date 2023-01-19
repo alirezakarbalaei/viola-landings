@@ -43,10 +43,11 @@ const Auth = () => {
       }); 
     }
     if (wordCounter.length === 10) {
-   axios.post(process.env.REACT_APP_USER_REGISTER,{
+   axios.post('http://sample.localhost/api/auth/register',{
     phone: phoneNumber,
     country_code:countryCode
 }).then(response => {
+  console.log("auth page: ",response)
           setUserTempInfo({token:response.data.secret,phone:response.data.phone})
     router.push('/otp')      
         });

@@ -15,7 +15,6 @@ import Image from 'next/image';
 
 export default function ProductDetail({ productDetails }) {
   const [open, setOpen] = useState(false)
-  console.log('dfgsdfghsdf: ' , productDetails)
 
   const handleExpands = () => {
     setOpen(!open)
