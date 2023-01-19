@@ -5,11 +5,11 @@ export default function middleware(req) {
     let url = req.url;
     // set to !verify after edit
     if(!verify && url.includes('/userpanel') ) {
-        return NextResponse.redirect(process.env.REACT_APP_AUTH);
+        return NextResponse.redirect('http://sample.localhost/auth');
     }
     
 
-    if(verify && url === process.env.REACT_APP_ROOT ) {
-        return NextResponse.redirect(process.env.REACT_APP_AUTH);
+    if(verify && url === 'http://sample.localhost/' ) {
+        return NextResponse.redirect('http://sample.localhost/auth');
 }
 }

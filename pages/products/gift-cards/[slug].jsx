@@ -26,7 +26,7 @@ import AuthModal from "../../../comps/Auth/AuthModal";
 export const getStaticPaths = async () => {
 
 
-  const res = await fetch(process.env.REACT_APP_GIFTCARDS_CATEGORY);
+  const res = await fetch('http://sample.localhost/api/site/gift-cards/products');
       const data = await res.json();
       const products = data.data.items
 
@@ -45,7 +45,7 @@ export const getStaticPaths = async () => {
     export const getStaticProps = async (context) => {
      const slug = context.params.slug;
     //  const res = await fetch(`https://violapayment.com/api/site/product/${slug}`)
-     const res = await fetch(`${process.env.REACT_APP_SINGLE_PRODUCT}/${slug}`)
+     const res = await fetch(`http://sample.localhost/api/site/product/${slug}`)
      const data = await res.json();
 
      return {

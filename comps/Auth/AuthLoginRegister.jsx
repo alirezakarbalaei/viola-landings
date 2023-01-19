@@ -30,7 +30,7 @@ const AuthLoginRegister = (props) => {
       setOtpCode(otpCode)
        const wordCounter = otpCode.split('');
        if (wordCounter.length === 4) {
-      axios.post('http://sample.localhost/api/auth/register',{
+      axios.post('http://sample.localhost/api/auth/token',{
       secretToken: userTempInfo.token,
       secret:otpCode
   }

@@ -58,7 +58,7 @@ const style = {
 export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, setOpen}) {
   const {authenticated, authLvl} = useAuth()
   const [uploadWidth, setUploadWidth] = React.useState(true)
-
+console.log('auth status: ',authenticated)
   return (
     <div >
       <Modal
@@ -83,7 +83,7 @@ export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, s
           }}>
           {!authenticated && <AuthLoginRegister/> }
           {/* <AtuhOtp />  */}
-          { authenticated && authLvl !== 'level2' && <UploadDocuments />}
+          { authenticated == true && <UploadDocuments />}
           </Box>
         </Fade>
       </Modal>

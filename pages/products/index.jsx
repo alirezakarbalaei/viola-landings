@@ -6,7 +6,7 @@ import {Breadcrumbs, Container, Grid, Box, Typography} from '@mui/material';
 import Link from 'next/link'
 
 export async function getStaticProps() {
-  const res = await fetch(`${process.env.REACT_APP_ALL_PRODUCTS}`)
+  const res = await fetch('http://sample.localhost/api/site/products')
   const data = await res.json()
 const productsData = data.data
   return {

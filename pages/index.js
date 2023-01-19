@@ -12,8 +12,8 @@ import PopularProducts from '../comps/PopularProducts';
 import ProductsContext from '../context/ProductsContext';
 
 export const getStaticProps = async () => {
-  const res = await fetch(`${process.env.REACT_APP_API_ROUTE}landing`) 
-  const res2 = await fetch(process.env.REACT_APP_AUTH_STATUS)
+  const res = await fetch(`http://sample.localhost/api/landing`) 
+  const res2 = await fetch('http://sample.localhost/api/panel/profile')
   const productsData = await res.json()
 
   return {

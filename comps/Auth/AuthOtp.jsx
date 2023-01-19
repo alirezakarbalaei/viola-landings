@@ -31,7 +31,7 @@ const AuthOtp = (props) => {
     setOtpCode(otpCode)
      const wordCounter = otpCode.split('');
      if (wordCounter.length === 4) {
-    axios.post(process.env.REACT_APP_OTP,{
+    axios.post('http://sample.localhost/api/auth/token',{
     secretToken: userTempInfo.token,
     secret:otpCode
 },

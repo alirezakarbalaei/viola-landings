@@ -7,7 +7,7 @@ import BreadCrumbs from '../../../comps/Products/BreadCrumbs';
 import {useRouter} from 'next/router'
 
 export const getStaticProps = async () => {
-  const res = await fetch(process.env.REACT_APP_GIFTCARDS_CATEGORY)
+  const res = await fetch('http://sample.localhost/api/site/gift-cards/products')
   const data = await res.json()
   const giftCardsCat = data.data.items
 
