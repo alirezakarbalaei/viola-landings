@@ -11,6 +11,7 @@ import { prefixer } from 'stylis';
 import { CacheProvider } from '@emotion/react';
 import createCache from '@emotion/cache';
 import FilteredGiftCards from '../context/FilteredGiftCards';
+import GiftCardsOrder from '../context/GiftCardsOrder';
 import { NextResponse } from "next/server";
 import { useRouter } from 'next/router'
 
@@ -23,6 +24,16 @@ const cacheRtl = createCache({
 function MyApp({ Component, pageProps }) {
 
   const [filterPrice, setFilterPrice] = useState(['?','?']);
+  const [giftCardsOrder, setGiftCardsOrder] = useState({
+    productName:null,
+    countryName:null,
+    unit:null,
+    amount:null,
+    description:'',
+    note:'',
+    body:{}
+
+  })
 
   const [darkMode, setDarkMode] = useState(false);
 
@@ -33,12 +44,13 @@ function MyApp({ Component, pageProps }) {
     <CacheProvider value={cacheRtl}>
     <ThemeProvider  theme={darkMode ? createTheme(darkTheme) : createTheme(lightTheme)}>
       <CssBaseline />
+      <GiftCardsOrder.Provider value={{giftCardsOrder, setGiftCardsOrder}}  >
       <FilteredGiftCards.Provider value={{filterPrice, setFilterPrice}}>
-
         <Layout>
           <Component {...pageProps} />
         </Layout>
 </FilteredGiftCards.Provider>
+</GiftCardsOrder.Provider>
     </ThemeProvider>
     </CacheProvider>
   );

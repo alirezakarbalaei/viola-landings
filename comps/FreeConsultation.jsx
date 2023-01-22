@@ -90,8 +90,8 @@ function FreeConsultation() {
 
           <Box sx={{ display: "flex", flexDirection: "row",alignItems:'center', my:'60px' }}>
           {socialMedias.map( (socialMedia,index) => (
-            <Box sx={{width:lessThanMd ? '37px' : '30px',mx:lessThanMd ? '28px' : '21px'}} key={index} >
-              <img width='100%'  src={socialMedia.iconSrc} alt="" />
+            <Box sx={{width:lessThanMd ? '37px' : '30px',mx:lessThanMd ? '8px' : '21px'}} key={index} >
+              <Image width='100%' height='100%' layout='responsive' src={socialMedia.iconSrc} alt="" />
             </Box>
           ) )}
           </Box>

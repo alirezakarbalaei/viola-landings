@@ -170,8 +170,8 @@ function PostCard({
           {excerpt}
         </Typography>}
         <Box sx={{ display: "flex",padding:'17px', justifyContent: "space-between", mb: -8}}>
-        { publishedDate != null && <Typography variant="p">{publishedDate}</Typography>}
-        {views != null &&  <Typography sx={{ display: "flex" }} variant="p">
+        { publishedDate != null && <Typography variant="p" p={1}>{publishedDate}</Typography>}
+        {views != null &&  <Typography sx={{ display: "flex",p:1 }} variant="p">
             <VisibilityOutlinedIcon sx={{ mx: "8px", color: "#969696" }} />
             {views}
           </Typography>}

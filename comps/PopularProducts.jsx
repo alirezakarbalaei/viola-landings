@@ -11,7 +11,7 @@ function PopularProducts({productsData}) {
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
-
+console.log(products)
   
   return (
     <Box sx={{ mt: 9, mb: 5, width: "100%" }}>
@@ -30,7 +30,7 @@ function PopularProducts({productsData}) {
       >
         {populars.map((popular,i) => (
           <SwiperSlide key={i} style={{padding:'20px auto',display:'flex', justifyContent: lessThanSm? 'center' : null }} >
-            <PopularProductsCard  title={popular.title} id={popular.id} category={popular.ProductType} slug={popular.slug} price={popular.price} >
+            <PopularProductsCard  title={popular.title} id={popular.id} category={popular.ProductType} slug={popular.slug} uaed={popular.UAED}  price={popular.price} >
               <Image width={lessThanMd ? '75px' : '114px'} height='100%' src={popular.logo} alt={popular.alt_title} />
             </PopularProductsCard>
           </SwiperSlide>

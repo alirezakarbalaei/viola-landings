@@ -30,7 +30,7 @@ const useAuth = () => {
             }
         )()
 
-    },[])
+    },[authenticated])
 
     return {authenticated,userInformation, userBanks, userAddress, authLvl, error, loading}
 }

@@ -1,4 +1,4 @@
-import React, {useState,useContext } from "react";
+import React, {useState,useContext,useEffect } from "react";
 import { Grid, Typography, Box } from "@mui/material";
 import Container from "@mui/material/Container";
 import {
@@ -20,7 +20,7 @@ import { giftCards } from "../../../comps/Products/VisualConfigs/GiftCards";
 import {useRouter} from 'next/router';
 import Image from 'next/image';
 import useAuth from "../../../hooks/useAuth";
-
+import GiftCardsOrder from "../../../context/GiftCardsOrder";
 import AuthModal from "../../../comps/Auth/AuthModal";
 
 export const getStaticPaths = async () => {
@@ -54,6 +54,7 @@ export const getStaticPaths = async () => {
 
     }
 
+ 
 
 
 export default function Products({product}) {
@@ -64,7 +65,7 @@ export default function Products({product}) {
 // it's end of submit modal
 
 const {authenticated} = useAuth()
-
+const {giftCardsOrder,setGiftCardsOrder} = useContext(GiftCardsOrder)
 const currentRoute = useRouter()
 
   const [relatedProducts, setRelatedProducts] = useState(product.related_products)
@@ -90,10 +91,13 @@ const [unit, setUnit] = useState(null)
   const handlePrices = ( clickedFlag) => {
    setFilterPrice([...clickedFlag.amount])
    setUnit(clickedFlag.unit)
+   setGiftCardsOrder({...giftCardsOrder,productName:productDetails.slug})
   }
 
-
-
+console.log('gift cards order context value: ', giftCardsOrder)
+useEffect(() => {
+  setGiftCardsOrder({...giftCardsOrder,productName:productDetails.slug,body:{}})
+},[unit])
 
   return (
     <Container maxWidth="xl">

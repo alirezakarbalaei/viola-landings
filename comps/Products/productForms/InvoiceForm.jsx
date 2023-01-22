@@ -1,4 +1,4 @@
-import React, { useState, use } from "react";
+import React, { useState, useEffect,useContext } from "react";
 import axios from "axios";
 import { object, string } from "yup";
 import { Box, Typography, TextField, Button, Grid } from "@mui/material";
@@ -7,11 +7,18 @@ import Us from '../../../public/assets/Products/flags/us.svg';
 import England from '../../../public/assets/Products/flags/gb-eng.svg'
 import { useFormik } from 'formik';
 import ReactPhoneInput from 'react-phone-input-material-ui';
+import * as yup from 'yup'
+import GiftCardsOrder from "../../../context/GiftCardsOrder";
+
+
 
 
 
 
 const ProductInvoice = () => {
+  const {giftCardsOrder, setGiftCardsOrder} = useContext(GiftCardsOrder)
+
+  console.log('gfo from invoice form:', giftCardsOrder)
 
   const formik = useFormik({
     initialValues: {
@@ -22,10 +29,12 @@ const ProductInvoice = () => {
     },
   })
 
-   
+  const retriveFormValues = () => {
+    setGiftCardsOrder({...giftCardsOrder,...formik.values})
+  }
 
   return (
-      <form>
+      <form onChange={retriveFormValues} >
           <Box>
             <Typography variant="h1" my={3}
             >تکمیل اطلاعات سفارش شما</Typography>

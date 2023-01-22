@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react'
+import React, {useState, useEffect, useContext} from 'react'
 import { Container, Box, Button, Typography, Paper, useMediaQuery, useTheme } from '@mui/material';
 import Link from 'next/link';
 import ViolaLogo from '../../public/assets/logo/colorful-logo.svg'
@@ -8,9 +8,11 @@ import IRsvg from '../../public/assets/flags/iran.svg'
 import axios from 'axios'
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import { useRouter } from 'next/router';
+import GiftCardsOrder from '../../context/GiftCardsOrder';
 
 
 const AuthLoginRegister = (props) => {
+  const {giftCardsorder, setGiftCardsOrder} = useContext(GiftCardsOrder)
     const [phoneNumber, setPhoneNumber] = useState('')
     const [countryCode, setCountryCode] = useState("+98");
     const currentBreakPoint = useTheme();
@@ -35,6 +37,9 @@ const AuthLoginRegister = (props) => {
       secret:otpCode
   }
   ).then(response => {
+    if(response.data.success === true && response.data.phoneVerify === true){
+     console.log('gift cards order collected data: ',giftCardsorder)
+    }
     console.log('otp response from server: ', response)
             router.push('/userpanel')
           });

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState,useEffect,useContext } from "react";
 import {
   Typography,
   styled,
@@ -15,17 +15,26 @@ import { Navigation } from 'swiper'
 import "swiper/css/navigation";
 // import "swiper/css";
 import Image from "next/image";
+import GiftCardsOrder from '../../context/GiftCardsOrder'
+
 
 const Flags = ({ prices, handlePrices }) => {
+  const { giftCardsOrder, setGiftCardsOrder} = useContext(GiftCardsOrder)
   const [selected, setSelected] = useState(0);
-  const [flag, setFlag] = useState(prices[0].countryCode);
+  const [flag, setFlag] = useState(prices[0].countryCode); // this is country code
+  const [countryName, setCountryName] = useState('') //this is country name
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
 
-  const handleFlags = (i, flag) => {
+  const handleFlags = (i) => {
     setSelected(i);
   };
+  useEffect(() => {
+console.log('selected flag: ',flag)
+console.log('this is country name: ',countryName)
+setGiftCardsOrder({...giftCardsOrder,countryName:countryName})
+  },[flag,countryName])
 
   return (
     <Grid item xs={12} sm={12} md={6} lg={6} py={2} >
@@ -45,7 +54,6 @@ const Flags = ({ prices, handlePrices }) => {
               value={flag}
               className="giftCardSelection"
               style={{
-                
                 display: "flex",
                 flexDirection: "row",
                 alignItems: "center",
@@ -59,7 +67,7 @@ const Flags = ({ prices, handlePrices }) => {
                 padding: "10px",
 
               }}
-              onClick={(e) => handleFlags(i, flag)}
+              onClick={(e) => handleFlags(i)}
               key={i}
             >
               <ToggleButton
@@ -89,6 +97,7 @@ const Flags = ({ prices, handlePrices }) => {
                 onClick={() => {
                   setFlag(price.countryCode);
                   handlePrices(price);
+                  setCountryName(price.countryName)
                 }}
                 aria-label={price.countryCode}
                 value={price.countryCode}

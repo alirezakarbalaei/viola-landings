@@ -137,7 +137,7 @@ function Footer() {
               >
                 <img width="32px" src="/assets/footer/location.svg" alt="" />
                 <Typography variant="footer" mx={2}>
-                  تهران، خیابان ۳۰ تیر، پلاک ۱ واحد ۷
+میدان امام خمینی، خیابان سی تیر، نبش کوچه مدبر، پلاک 2 طبقه 2
                 </Typography>
               </Box>
               {/* end location box */}
@@ -159,10 +159,14 @@ function Footer() {
                   }}
                 >
                   <Typography variant="footer" mx={2}>
-                    021-88882223
+                  <a href="tel:02162805">
+                    021-62805
+                  </a>
                   </Typography>
                   <Typography variant="footer" mx={2}>
-                    12457546452486
+                    <a href="mailto:info@violapay.com">
+                  info@violapay.com
+                    </a>
                   </Typography>
                 </Box>
               </Box>

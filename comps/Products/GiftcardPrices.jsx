@@ -15,17 +15,22 @@ import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import CurrencyPoundIcon from "@mui/icons-material/CurrencyPound";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
+import GiftCardOrder from "../../context/GiftCardsOrder";
 
 export default function GiftcardPrices({ unit }) {
+  const { giftCardsOrder, setGiftCardsOrder } = useContext(GiftCardOrder)
 const [selected, setSelected] = useState(0)
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
   const { filterPrice } = useContext(FilteredGiftCards);
   const [price, setPrice] = useState();
-  const handlePrice = (i,price) => {
+  const handlePrice = (i,price,unit) => {
     setSelected(i)
+    setGiftCardsOrder({...giftCardsOrder,amount:price,unit:unit})
+    console.log(giftCardsOrder)
   }
+
 
 
   return (
@@ -53,7 +58,7 @@ const [selected, setSelected] = useState(0)
                     opacity:selected === i ? '1' : '.3',
                     cursor:'pointer'
                }}
-               onClick={(e) => handlePrice(i,price)}
+               onClick={(e) => handlePrice(i,price,unit)}
                key={i}
               >
             
@@ -80,6 +85,7 @@ const [selected, setSelected] = useState(0)
                     <CurrencyPoundIcon sx={{ fontSize: "40px" }} />
                   )}
                   {unit === "AED" && <i style={{ fontSize: "25px" }}>دإ</i>}
+                  {unit === '' && '?'}
                 </Box>
                 <Typography variant="cardDetail" sx={{ width: "100%" }}>
                   {`گیفت کارت ${price} `}
