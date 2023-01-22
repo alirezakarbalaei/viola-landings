@@ -94,10 +94,6 @@ const [unit, setUnit] = useState(null)
    setGiftCardsOrder({...giftCardsOrder,productName:productDetails.slug})
   }
 
-console.log('gift cards order context value: ', giftCardsOrder)
-useEffect(() => {
-  setGiftCardsOrder({...giftCardsOrder,productName:productDetails.slug,body:{}})
-},[unit])
 
   return (
     <Container maxWidth="xl">

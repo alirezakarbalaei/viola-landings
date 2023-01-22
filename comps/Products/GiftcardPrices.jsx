@@ -28,7 +28,6 @@ const [selected, setSelected] = useState(0)
   const handlePrice = (i,price,unit) => {
     setSelected(i)
     setGiftCardsOrder({...giftCardsOrder,amount:price,unit:unit})
-    console.log(giftCardsOrder)
   }
 
 

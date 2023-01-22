@@ -31,8 +31,6 @@ const Flags = ({ prices, handlePrices }) => {
     setSelected(i);
   };
   useEffect(() => {
-console.log('selected flag: ',flag)
-console.log('this is country name: ',countryName)
 setGiftCardsOrder({...giftCardsOrder,countryName:countryName})
   },[flag,countryName])
 
