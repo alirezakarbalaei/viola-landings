@@ -22,6 +22,7 @@ import Image from 'next/image';
 import useAuth from "../../../hooks/useAuth";
 import GiftCardsOrder from "../../../context/GiftCardsOrder";
 import AuthModal from "../../../comps/Auth/AuthModal";
+import axios from 'axios'
 
 export const getStaticPaths = async () => {
 
@@ -60,14 +61,30 @@ export const getStaticPaths = async () => {
 export default function Products({product}) {
   // it's start of submit modal
   const [open, setOpen] = React.useState(false);
-  const handleAuthModal = () => setOpen(true);
+  const handleAuthModal = () => {
+    setOpen(true)
+    console.log('giftcards order: ', giftCardsOrder)
+    const requestBody = {
+        "productName": giftCardsOrder.productName,
+      "countryName": giftCardsOrder.countryName,
+      "unit": giftCardsOrder.unit,
+      "amount": giftCardsOrder.amount,
+      "description": giftCardsOrder.description,
+      "note": giftCardsOrder.note,
+      "body": giftCardsOrder.body
+      }
+    if(authenticated){
+      axios.post('http://sample.localhost/api/product/addOrderRequest',requestBody).then(response => console.log('purchased product response: ', response))
+    }else {
+      alert('you should authenticate first')
+    }
+  }
   const handleCloseAuthModa = () => setOpen(false);
 // it's end of submit modal
 
 const {authenticated} = useAuth()
 const {giftCardsOrder,setGiftCardsOrder} = useContext(GiftCardsOrder)
 const currentRoute = useRouter()
-
   const [relatedProducts, setRelatedProducts] = useState(product.related_products)
   const [otherProducts, setOtherProducts] = useState(product.other_services)
   const [productDetails, setProductDetails] = useState(product.productDetails)
@@ -93,6 +110,9 @@ const [unit, setUnit] = useState(null)
    setUnit(clickedFlag.unit)
    setGiftCardsOrder({...giftCardsOrder,productName:productDetails.slug})
   }
+  useEffect(()=>{
+    console.log('this is gift cards orders: ', giftCardsOrder)
+  },[giftCardsOrder])
 
 
   return (

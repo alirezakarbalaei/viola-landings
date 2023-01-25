@@ -30,6 +30,8 @@ import { ClickAwayListener } from '@mui/base'
 import Fade from '@mui/material/Fade';
 import useAuth from "../hooks/useAuth";
 import { useCookies } from 'react-cookie';
+import axios from "axios";
+import CircularProgress from '@mui/material/CircularProgress';
 
 
 const drawerWidth = 240;
@@ -82,14 +84,21 @@ function ElevationScroll(props) {
 }
 
 function Navbar(props) {
-  const {authenticated,userInformation} = useAuth()
+  const {
+    authenticated,
+    userInformation,
+    openPopper,
+    setOpenPopper,
+    logOut,
+    loading,
+    fetchAccountPopper
+  } = useAuth()
   const [anchorEl, setAnchorEl] = React.useState(null); //for account popper
   const [arrowRef, setArrowRef] = useState(null); // its for popper arrow
   const router = useRouter();
   const navDirection = useTheme().direction;
   const { window } = props;
   const [mobileOpen, setMobileOpen] = React.useState(false);
-  const [cookies, setCookie, removeCookies] = useCookies(["ViolaToken"])
 
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
@@ -128,37 +137,50 @@ function Navbar(props) {
   // end the avatar color and word generator function
 
 
-  const [open, setOpen] = React.useState(false);
 
-const logout = () => {
-  removeCookies()
-  alert('rfdh')
-}
+
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
-    setOpen((prev) => !prev)
+    setOpenPopper((prev) => !prev)
   }
 
-  const canBeOpen = open && Boolean(anchorEl);
+  const canBeOpen = openPopper && Boolean(anchorEl);
   const id = canBeOpen ? 'transition-popper' : undefined;
 
   const handleClickAway = () => {
-    setOpen(false );
+    setOpenPopper(false );
   }
 
-  const ViolaPopper = () => (
+  const ViolaPopper = ({}) => (
+ 
     <ClickAwayListener onClickAway={handleClickAway}>
     <Popper
      anchorEl={anchorEl} transition
     id={id}
-      open={open}
-      setOpen={setOpen}
+      open={openPopper}
+      setOpenPopper={setOpenPopper}
       sx={{zIndex:1100,position:'absolute',
       boxShadow:' 3px 3px 30px rgba(0, 0, 0, 0.1)'
       }}
     >
+
     {({ TransitionProps   }) => (
    <Fade  {...TransitionProps } timeout={450} >
+   {loading ?
+    <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems:'center',
+          width: "300px",
+          p:3,
+          background:'#fff',
+          borderRadius:'15px'
+        }}
+      >
+   <CircularProgress />
+   </Box>
+   :
       <Box
         sx={{
           display: "flex",
@@ -204,15 +226,17 @@ const logout = () => {
       </Button>
       </Link>
       { authenticated && 
-      <Button variant='text' textAlign='center' onClick={logout} >
+      <Button variant='text' textAlign='center' onClick={logOut} >
         خروج
       </Button>
       }
       </Box>
+   }
 </Fade>
     )}
     </Popper>
     </ClickAwayListener>
+    
   );
 
   const drawer = (
@@ -243,6 +267,9 @@ const logout = () => {
   const container =
     window !== undefined ? () => window().document.body : undefined;
   
+    useEffect(() => {
+      fetchAccountPopper()
+    },[openPopper])
 
   return (
     <Box
@@ -290,7 +317,7 @@ const logout = () => {
               <Button aria-describedby={id} type="button" onClick={handleClick} >
                 <AccountCircleOutlinedIcon sx={{ color: "primary.light" }} />
               </Button>
-              { open && <ViolaPopper/>}
+              { openPopper && <ViolaPopper/>}
               <Link href="/userpanel">
                 <Button>
                   <HeadsetMicOutlinedIcon sx={{ color: "primary.light" }} />

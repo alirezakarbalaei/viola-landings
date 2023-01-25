@@ -13,7 +13,8 @@ const plyrProps = {
     sources: [
       {
         src:
-          "/assets/dummyMedia/1.mp4"
+          "/assets/dummyMedia/1.mp4",
+          thumbnail:'http://i3.ytimg.com/vi/5qap5aO4i9A/maxresdefault.jpg'
       }
     ]
   }, // https://github.com/sampotts/plyr#the-source-setter
@@ -39,7 +40,7 @@ function VideoSection() {
   return (
     <Grid container my={10} >
       <Grid item sx={{width: "100%",gap:'10px',display:'flex',flexDirection:'column',borderRadius:'15px',position:'relative', overflow:'hidden',justifyContent:'center' }} xs={12} sm={12} md={6} lg={6}>
-      <Plyr {...plyrProps} />
+      <Plyr previewThumbnails={'http://i3.ytimg.com/vi/5qap5aO4i9A/maxresdefault.jpg'} {...plyrProps} />
       </Grid>
       <Grid item sx={{ width: "100%",gap:'10px',display:'flex',flexDirection:'column',px:3 }} xs={12} sm={12} md={6} lg={6}>
           <Typography variant="h1" sx={{my:3}} >

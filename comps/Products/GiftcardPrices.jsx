@@ -39,11 +39,11 @@ const [selected, setSelected] = useState(0)
       </Typography>
       <Swiper
         spaceBetween={100}
-        style={{width:'100%'}}
+        style={{width:'100%',padding:'10px'}}
         loop={false}
         slidesPerView={lessThanMd? 2: 4}
         navigation={true}
-        className="mySwiper"
+        className="giftCardPriceSwiperContainer"
       >
    
           {filterPrice.map((price, i) => (

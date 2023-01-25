@@ -14,25 +14,38 @@ import {
 import PropTypes from "prop-types";
 import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
+import axios from 'axios'
 
 
 
 
 
-// this filed used multiple times in thois component
-const AuthField = ({label,width,...props}) => {
+// this filed used multiple times in this component
+const AuthField = ({label,width,activeStep,...props}) => {
   const [value, setValue] = useState("");
+  const wordCounter = value.split('')
 
-  const handleFieldValue = (e, value) => {
-    setValue(e.target.value);
-  };
+  const handleFieldValue = async (e) => {
+    console.log('value field: ', value)
+    console.log('active step: ', activeStep)
+    setValue(e.target.value)
+    if(activeStep === 0 && wordCounter.length === 10){
+      alert('adasf')
+      console.log('counted numbers:', wordCounter.length)
+      console.log('value is: ',value)
+      console.log(typeof value)
+      await axios.post('http://sample.localhost/api/panel/get-nationalCode',{
+        national_code:value
+      }).then(res => console.log('this response is for submited national code: ',res))
+    }
+}
 
   return (
     <TextField
     {...props}
     textAlign='center'
       value={value}
-      onChange={(e) => handleFieldValue(e)}
+      onChange={(e,value,activeStep) => handleFieldValue(e,value, activeStep)}
       sx={{background:'#F1F2F2',direction:'rtl',width:{width},
       "& .MuiInputBase-input,& .MuiOutlinedInput-input": {
           textAlign:'center'
@@ -52,21 +65,38 @@ const AuthField = ({label,width,...props}) => {
 
 
 const NationalCode = (props) => {
-  const { nationalCode } = props;
+  const { nationalCode, activeStep } = props;
+  console.log('in national code value: ',props.value)
   return (
     <Box sx={{display:'flex',flexDirection:'column',justifyContent:'center', alignItems:'center', gap:'20px'}} my={4} >
       <Typography variant="body2">علی عزیر، احراز هویت رو فقط توی ۳ مرحله تکمیل کن.</Typography>
       <Typography variant='subtitle' >کد ملی خود را بدون فاصله وارد کنید</Typography>
-      <AuthField width='80%' placeholder='مثال: ۰۰۳۱۸۸۵۵۴۴۳۳' />
+      <AuthField activeStep={activeStep} width='80%' placeholder='مثال: ۰۰۳۱۸۸۵۵۴۴۳۳' />
     </Box>
   );
 };
 
 NationalCode.PropTypes = {
   nationalCode: PropTypes.string,
+  activeStep: PropTypes.string
 };
 
+// const DiscountCode = (props) => {
+// const { discountCode } = props;
+//   return(
+//     <Box
+//     sx={{display:'flex',flexDirection:'column',justifyContent:'center', alignItems:'center', gap:'20px'}} my={4}
+//     >
+//       <Typography variant='subtitle'>کد تخفیف</Typography>
 
+//        <AuthField width='80%' placeholder='Hg65#1_' />
+//     </Box>
+//   )
+// }
+
+// DiscountCode.PropTypes = {
+//   discountCode: PropTypes.string,
+// }
 
 
 // auth with user picture and national card picture
@@ -144,6 +174,7 @@ CardNumber.PropTypes = {
 
 const UploadDocuments = () => {
   const [activeStep, setActiveStep] = useState(0);
+  const [getNationalCode, setNationalCode] = useState('')
   const nextStep = (currentStep) => {
     if (activeStep < 3) setActiveStep((currentStep) => currentStep + 1);
     if(activeStep == 2) handleSweetAlert()
@@ -162,6 +193,7 @@ const handleSweetAlert = () => {
   confirmButtonText:'پنل کاربری'
 });  
   }  
+
   return (
     <Box sx={{width:'100%'}} >
       <Stepper activeStep={activeStep} >
@@ -176,19 +208,19 @@ const handleSweetAlert = () => {
         </Step>
       </Stepper>
       <Box sx={{display:'flex',justifyContent:'center', alignItems:'center'}} >
-      {activeStep == 0 && <NationalCode />}
+      {activeStep == 0 && <NationalCode activeStep={activeStep} />}
       {activeStep == 1 && <PictureAuth/>}
-      {activeStep == 2 && <CardNumber/>}
+      {activeStep == 2 && <CardNumber value={value} />}
       {activeStep == 3 && <p>write your conditions</p>}
 
       </Box>
       <Box sx={{display:'flex',width:'100%',justifyContent:'center'}}>
-      {/* <Button onClick={() => previousStep()} variant="outlined">
+      <Button onClick={() => previousStep()} variant="outlined">
       مرحله قبلی
-      </Button> */}
-      <Button sx={{background:'#FFC23D', color:'#231F20', borderRadius:'15px', ':hover':{
+      </Button>
+      <Button  sx={{background:'#FFC23D', color:'#231F20', borderRadius:'15px', ':hover':{
         background:'purple',color:'#fff'
-      }}} onClick={() => nextStep()} variant="outlined">
+      }}} onClick={() => {nextStep(); onSubmit();}} variant="outlined">
       مرحله بعد
       </Button>
       </Box>
@@ -196,4 +228,4 @@ const handleSweetAlert = () => {
   );
 };
 
-export default UploadDocuments;
+export default UploadDocuments

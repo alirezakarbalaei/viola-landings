@@ -18,13 +18,13 @@ import GiftCardsOrder from "../../../context/GiftCardsOrder";
 const ProductInvoice = () => {
   const {giftCardsOrder, setGiftCardsOrder} = useContext(GiftCardsOrder)
 
-  console.log('gfo from invoice form:', giftCardsOrder)
 
   const formik = useFormik({
     initialValues: {
       username: '',
       email: '',
       phone: '',
+      discountCode:'',
       description: ''
     },
   })
@@ -69,6 +69,18 @@ const ProductInvoice = () => {
                   onChange={formik.handleChange}
                   id="phone"
                   label='شماره تماس'
+                   />
+                </Grid>
+
+
+                <Grid item xs={12} sm={12} md={6} lg={6}>
+                <TextField 
+                sx={{width:'100%'}}
+                  value={formik.values.discountCode}
+                  onChange={formik.handleChange}
+                  id="discountCode"
+                  label='کد تخفیف'
+                  placeholder='cWsz0rW3Kt'
                    />
                 </Grid>
 

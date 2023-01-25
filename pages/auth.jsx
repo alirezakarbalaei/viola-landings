@@ -47,10 +47,12 @@ const Auth = () => {
     phone: phoneNumber,
     country_code:countryCode
 }).then(response => {
+
   console.log("auth page: ",response)
           setUserTempInfo({token:response.data.secret,phone:response.data.phone})
-    router.push('/otp')      
-        });
+    router.push('/otp')  
+ 
+        }).catch(error => alert(error))
     }
   };
 

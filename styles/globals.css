@@ -309,3 +309,28 @@ a {
 	}
 }
 
+.giftCardPriceSwiperContainer {
+	display:flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.swiper-button-prev,.swiper-button-next {
+	background:#fff;
+	height:50px !important;
+	width:50px !important;
+	border-radius: 50%;
+	font-size: 10px;
+	box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.1);
+}
+.swiper-button-prev:hover,.swiper-button-next:hover {
+	background:'red' !important;
+}
+.swiper-button-prev::after {
+	font-size: 15px !important;
+	color:#8f00ff;
+}
+.swiper-button-next::after {
+	font-size:15px !important;
+	color:#8f00ff;
+}

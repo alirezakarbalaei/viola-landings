@@ -1,14 +1,35 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import { useRouter } from 'next/router';
 
 const useAuth = () => {
+    const router = useRouter()
+    const [openPopper, setOpenPopper] = useState(false)
     const [authenticated, setAuthenticated] = useState(null)
     const [userInformation, setUserInformation] = useState(null)
     const [userAddress, setUserAddress] = useState(null)
     const [userBanks, setUserBanks] = useState(null)
     const [error, setError] = useState(null)
-    const [loading, setLoading] = useState(null)
+    const [loading, setLoading] = useState(false)
     const [authLvl, setAuthLvl] = useState(null)
+
+   const logOut = async() => {
+    axios.post('http://sample.localhost/api/auth/logout')
+    setAuthenticated(null)
+    setOpenPopper(false)
+    router.push('/')
+   }
+   const fetchAccountPopper = async () => {
+    try{
+                    const res = await axios.get('http://sample.localhost/api/panel/profile')
+                    setAuthenticated(res.data.success)
+                }
+                catch(err){
+                    setError(err)
+                }finally{
+                    setLoading(false)
+                }
+   }
 
     useEffect(() => {
 
@@ -23,16 +44,16 @@ const useAuth = () => {
                      setAuthLvl(res.data.userInformations.customers)
                 }
                 catch(err){
-                    setError(err)
+               
                 }finally{
                     setLoading(false)
                 }
             }
         )()
 
-    },[authenticated])
+    },[openPopper,loading])
 
-    return {authenticated,userInformation, userBanks, userAddress, authLvl, error, loading}
+    return {openPopper, setOpenPopper,logOut,authenticated,userInformation, userBanks, userAddress, authLvl, error, loading,fetchAccountPopper}
 }
 
 export default useAuth;
