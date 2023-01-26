@@ -23,10 +23,9 @@ import useAuth from "../../../hooks/useAuth";
 import GiftCardsOrder from "../../../context/GiftCardsOrder";
 import AuthModal from "../../../comps/Auth/AuthModal";
 import axios from 'axios'
+import { useAxios } from "../../../hooks/useAxios";
 
 export const getStaticPaths = async () => {
-
-
   const res = await fetch('http://sample.localhost/api/site/gift-cards/products');
       const data = await res.json();
       const products = data.data.items

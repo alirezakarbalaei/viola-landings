@@ -1,7 +1,28 @@
-import React from "react";
+import React,{useState, useContext, useEffect} from "react";
 import { Box, Grid, Typography, Divider, Button } from "@mui/material";
+import {CircularProgress} from "@mui/material";
+import GiftCardsOrder from "../../context/GiftCardsOrder";
+import {useAxios} from "../../hooks/useAxios";
 
 const Invoice = ({handleAuthModal}) => {
+  const { giftCardsOrder, setGiftCardsOrder } = useContext(GiftCardsOrder)
+const { response, loading, error } = useAxios({
+  method:'post',
+  url:`http://sample.localhost/api/getPrice`,
+  headers: { // no need to stringify
+    accept: '*/*'
+  },
+  data: {
+    "unit": giftCardsOrder.unit,
+    "amount": giftCardsOrder.amount
+  }
+});
+console.log('type num or amount: ',{
+    unit: giftCardsOrder.unit,
+    amount: giftCardsOrder.amount
+  })
+  
+  console.log('skfjdkjsgs: ', response)
   return (
     <Grid
       item
@@ -24,7 +45,7 @@ const Invoice = ({handleAuthModal}) => {
 <Typography variant="h1" my={2}>
         مجموع فاکتور شما
       </Typography>
-      <Box
+      {/* <Box
         sx={{
           position: "absolute",
           background: "#8F00FF",
@@ -42,13 +63,16 @@ const Invoice = ({handleAuthModal}) => {
         }}
       >
         با این خرید ۳۲ توکن UAED دریافت کنید
-      </Box>
+      </Box> */}
       <Box sx={{ display: "flex", justifyContent: "space-between", fontWeight:'500' }} my={1} >
-        <Typography variant="p">مبلغ پرداختی</Typography>
-        <Typography variant="p">10 $</Typography>
+        <Typography variant="p">قیمت واحد ارزی</Typography>
+        {loading ?
+          (<CircularProgress color="secondary" />) :
+          {/* (<Typography variant="p">{response.data.eachUnit}</Typography>) */}
+         }
       </Box>
       <Box sx={{ display: "flex", justifyContent: "space-between", fontWeight:'500' }} my={1}>
-        <Typography variant="p">مبلغ پرداختی</Typography>
+        <Typography variant="p">معادل ریالی</Typography>
         <Typography variant="p">10 $</Typography>
       </Box>
       <Box sx={{ display: "flex", justifyContent: "space-between", fontWeight:'500' }} my={1} mb={3}>
