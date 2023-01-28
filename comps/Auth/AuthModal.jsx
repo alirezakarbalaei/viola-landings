@@ -7,7 +7,6 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 // web.cjs is required for IE11 support
 import { useSpring, animated } from 'react-spring';
-import AtuhOtp from './AuthOtp';
 import AuthLoginRegister from './AuthLoginRegister';
 import UploadDocuments from '../Upload/UploadDocuments';
 import useAuth from '../../hooks/useAuth'
@@ -58,7 +57,7 @@ const style = {
 export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, setOpen}) {
   const {authenticated, authLvl} = useAuth()
   const [uploadWidth, setUploadWidth] = React.useState(true)
-console.log('auth status: ',authenticated)
+
   return (
     <div >
       <Modal
@@ -82,7 +81,7 @@ console.log('auth status: ',authenticated)
             display:'flex',justifyContent:'center'
           }}>
           {!authenticated && <AuthLoginRegister/> }
-          {/* <AtuhOtp />  */}
+   
           { authenticated == true && <UploadDocuments />}
           </Box>
         </Fade>

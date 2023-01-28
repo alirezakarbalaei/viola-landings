@@ -58,11 +58,11 @@ export const getStaticPaths = async () => {
 
 
 export default function Products({product}) {
+  const { authLvl } = useAuth()
   // it's start of submit modal
   const [open, setOpen] = React.useState(false);
   const handleAuthModal = () => {
     setOpen(true)
-    console.log('giftcards order: ', giftCardsOrder)
     const requestBody = {
         "productName": giftCardsOrder.productName,
       "countryName": giftCardsOrder.countryName,
@@ -72,10 +72,12 @@ export default function Products({product}) {
       "note": giftCardsOrder.note,
       "body": giftCardsOrder.body
       }
-    if(authenticated){
-      axios.post('http://sample.localhost/api/product/addOrderRequest',requestBody).then(response => console.log('purchased product response: ', response))
+    if(authenticated && authLvl === 'level2'){
+      // axios.post('http://sample.localhost/api/product/addOrderRequest',requestBody).then(response => console.log('purchased product response: ', response))
+   console.log('user lvl 2 and authenticated')
+   
     }else {
-      alert('you should authenticate first')
+     console.log('you should complete the documents')
     }
   }
   const handleCloseAuthModa = () => setOpen(false);

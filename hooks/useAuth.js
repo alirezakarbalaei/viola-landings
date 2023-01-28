@@ -5,7 +5,7 @@ import { useRouter } from 'next/router';
 const useAuth = () => {
     const router = useRouter()
     const [openPopper, setOpenPopper] = useState(false)
-    const [authenticated, setAuthenticated] = useState(null)
+    const [authenticated, setAuthenticated] = useState(false)
     const [userInformation, setUserInformation] = useState(null)
     const [userAddress, setUserAddress] = useState(null)
     const [userBanks, setUserBanks] = useState(null)

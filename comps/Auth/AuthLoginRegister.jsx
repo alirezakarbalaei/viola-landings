@@ -18,11 +18,10 @@ const AuthLoginRegister = (props) => {
     const currentBreakPoint = useTheme();
     const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
     const [otpPage, setOtpPage] = useState(false)
-    const [userTempInfo, setUserTempInfo] = useLocalStorage('userTempInfo')
+    const [ userTempInfo, setUserTempInfo ] = useLocalStorage('userTempInfo',null)
     const [otpCode, setOtpCode] = useState('')
     const [verification, setVerification] = useState('')
     const router = useRouter()
-  
     const {initialMinute = 0,initialSeconds = 60} = props;
     const [ minutes, setMinutes ] = useState(initialMinute);
     const [seconds, setSeconds ] =  useState(initialSeconds);
@@ -40,13 +39,11 @@ const AuthLoginRegister = (props) => {
     if(response.data.success === true && response.data.phoneVerify === true){
      console.log('gift cards order collected data: ',giftCardsorder)
     }
-    console.log('otp response from server: ', response)
-            router.push('/userpanel')
           });
       }
     };
   
-    const phoneVerificationHandle =  (phoneNumber) => {
+    const phoneVerificationHandle = async (phoneNumber) => {
       setPhoneNumber(phoneNumber);
       const wordCounter = phoneNumber.split("");
       if(wordCounter[0] == 0){
@@ -60,16 +57,26 @@ const AuthLoginRegister = (props) => {
         }); 
       }
       if (wordCounter.length === 10) {
-     axios.post(`http://sample.localhost/api/auth/register`,{
-      phone: phoneNumber,
-      country_code:countryCode
-  }).then(response => {
-    console.log("this is response: ",response)
-            setUserTempInfo({token:response.data.secret,phone:response.data.phone})
-      setOtpPage(true) 
-          });
+        const res = await axios.post(`http://sample.localhost/api/auth/register`,{
+          phone: phoneNumber,
+          country_code:countryCode
+        })
+        console.log('this res is from login register auth: ',res.data)
+        setUserTempInfo({token:res.data.secret,phone:res.data.phone})
+            setOtpPage(true) 
+          
       }
     };
+
+
+    const sendOtpAgain = async () => {
+      console.log('this result is from send code again in otp: ',userTempInfo)
+      const res = await axios.post('http://sample.localhost/api/auth/send-code-again',{
+        secretToken : userTempInfo.token
+      })
+      console.log('send code again response :',res)
+      setSeconds(60)
+    }
 
     useEffect(()=>{
       let myInterval = setInterval(() => {
@@ -148,7 +155,7 @@ const AuthLoginRegister = (props) => {
             
             
      { minutes === 0 && seconds === 0
-            ? <Button sx={{mt:4}} variant='contained' >درخواست مجدد رمز</Button>
+            ? <Button sx={{mt:4}} variant='contained' onClick={sendOtpAgain} >درخواست مجدد رمز</Button>
             :<Box sx={{mt:4}} className='otpTimer'> <p className='otpText'> {minutes}:{seconds < 10 ?  `0${seconds}` : seconds}</p></Box>
         }
             
@@ -226,7 +233,7 @@ const AuthLoginRegister = (props) => {
               isInputNum={true}
             />
             </Box>
-            <Button variant="contained" sx={{
+            {/* <Button variant="contained" sx={{
               background:'#FFC23D',
               color:'#3F3F3F',
                 mt:'35px',
@@ -234,7 +241,7 @@ const AuthLoginRegister = (props) => {
                 background:'green',
                 color:'#fff',
               }
-            }} >دریافت کد ورود</Button>
+            }} >دریافت کد ورود</Button> */}
             </form>
             <Box sx={{display:'flex', justifyContent:'center', alignItems:'center', gap:'10px', color:'#8F8F8F',my:'15px'}} >
             <Link href='/' >

@@ -2,27 +2,33 @@ import React,{useState, useContext, useEffect} from "react";
 import { Box, Grid, Typography, Divider, Button } from "@mui/material";
 import {CircularProgress} from "@mui/material";
 import GiftCardsOrder from "../../context/GiftCardsOrder";
-import {useAxios} from "../../hooks/useAxios";
+import axios from "axios";
 
 const Invoice = ({handleAuthModal}) => {
   const { giftCardsOrder, setGiftCardsOrder } = useContext(GiftCardsOrder)
-const { response, loading, error } = useAxios({
-  method:'post',
-  url:`http://sample.localhost/api/getPrice`,
-  headers: { // no need to stringify
-    accept: '*/*'
-  },
-  data: {
-    "unit": giftCardsOrder.unit,
-    "amount": giftCardsOrder.amount
-  }
-});
-console.log('type num or amount: ',{
-    unit: giftCardsOrder.unit,
-    amount: giftCardsOrder.amount
-  })
+const [loading, setLoading] = useState(true)
+const [calculatedInvoice, setCalculatedInvoice] = useState({})
   
-  console.log('skfjdkjsgs: ', response)
+ useEffect(() => {
+   try{
+     if(giftCardsOrder.unit !== null && giftCardsOrder.amount !== null) {
+      setLoading(true)
+      setCalculatedInvoice({})
+      axios.post('http://sample.localhost/api/getPrice',{
+        "unit": giftCardsOrder.unit,
+        "amount": giftCardsOrder.amount
+      }).then(response => {console.log('calulated response: ',response.data.data)
+      console.log('this is calculated price: ', response)
+    setCalculatedInvoice(response.data.data)
+    })
+    }
+  }catch(err){
+    console.log('invoice error',err)
+  }finally {
+    setLoading(false)
+  }
+
+ },[giftCardsOrder,loading])
   return (
     <Grid
       item
@@ -66,25 +72,30 @@ console.log('type num or amount: ',{
       </Box> */}
       <Box sx={{ display: "flex", justifyContent: "space-between", fontWeight:'500' }} my={1} >
         <Typography variant="p">قیمت واحد ارزی</Typography>
-        {loading ?
-          (<CircularProgress color="secondary" />) :
-          {/* (<Typography variant="p">{response.data.eachUnit}</Typography>) */}
+        {loading ? <CircularProgress color="primary"  />:
+        <Typography variant="p">{calculatedInvoice.eachUnit}</Typography> 
          }
       </Box>
       <Box sx={{ display: "flex", justifyContent: "space-between", fontWeight:'500' }} my={1}>
         <Typography variant="p">معادل ریالی</Typography>
-        <Typography variant="p">10 $</Typography>
+        {loading ? <CircularProgress color="primary"  />:
+        <Typography variant="p">{calculatedInvoice.amount}</Typography> 
+         }
       </Box>
       <Box sx={{ display: "flex", justifyContent: "space-between", fontWeight:'500' }} my={1} mb={3}>
-        <Typography variant="p">مبلغ پرداختی</Typography>
-        <Typography variant="p">10 $</Typography>
+        <Typography variant="p">زمان تحویل</Typography>
+        {loading ? <CircularProgress color="primary"  />:
+        <Typography variant="p">لحظه‌ای / فوری</Typography> 
+         }
       </Box>
 
       <Divider variant="middle" />
 
       <Box sx={{ display: "flex", justifyContent: "space-between", fontWeight:'500' }} my={1} mt={3}>
         <Typography variant="p">مبلغ نهایی</Typography>
-        <Typography variant="p">۴۰۰.۰۰۰ تومان</Typography>
+        {loading ? <CircularProgress color="primary"  />:
+        <Typography variant="p">{calculatedInvoice.total}</Typography> 
+         }
       </Box>
 
       <Box sx={{ width: "100%", display: "flex", justifyContent: "flex-end" }} my={2}>

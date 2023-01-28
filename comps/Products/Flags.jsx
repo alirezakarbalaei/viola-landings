@@ -31,7 +31,7 @@ const Flags = ({ prices, handlePrices }) => {
     setSelected(i);
   };
   useEffect(() => {
-setGiftCardsOrder({...giftCardsOrder,countryName:countryName})
+setGiftCardsOrder({...giftCardsOrder,countryName:countryName,amount:null})
   },[flag,countryName])
 
   return (
