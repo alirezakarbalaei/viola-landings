@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 // web.cjs is required for IE11 support
 import { useSpring, animated } from 'react-spring';
 import AuthLoginRegister from './AuthLoginRegister';
-import UploadDocuments from '../Upload/UploadDocuments';
+import UploadDocuments from './UploadDocuments';
 import useAuth from '../../hooks/useAuth'
 
 const Fade = React.forwardRef(function Fade(props, ref) {
@@ -57,6 +57,11 @@ const style = {
 export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, setOpen}) {
   const {authenticated, authLvl} = useAuth()
   const [uploadWidth, setUploadWidth] = React.useState(true)
+  React.useEffect(() => {
+    if (authenticated === true){
+     
+    }
+  },[authenticated])
 
   return (
     <div >
@@ -82,7 +87,7 @@ export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, s
           }}>
           {!authenticated && <AuthLoginRegister/> }
    
-          { authenticated == true && <UploadDocuments />}
+          { authenticated && authLvl === 'level1' && <UploadDocuments />}
           </Box>
         </Fade>
       </Modal>

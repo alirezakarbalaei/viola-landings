@@ -72,13 +72,6 @@ export default function Products({product}) {
       "note": giftCardsOrder.note,
       "body": giftCardsOrder.body
       }
-    if(authenticated && authLvl === 'level2'){
-      // axios.post('http://sample.localhost/api/product/addOrderRequest',requestBody).then(response => console.log('purchased product response: ', response))
-   console.log('user lvl 2 and authenticated')
-   
-    }else {
-     console.log('you should complete the documents')
-    }
   }
   const handleCloseAuthModa = () => setOpen(false);
 // it's end of submit modal
@@ -112,7 +105,6 @@ const [unit, setUnit] = useState(null)
    setGiftCardsOrder({...giftCardsOrder,productName:productDetails.slug})
   }
   useEffect(()=>{
-    console.log('this is gift cards orders: ', giftCardsOrder)
   },[giftCardsOrder])
 
 

@@ -11,7 +11,6 @@ function PopularProducts({productsData}) {
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
-console.log(products)
   
   return (
     <Box sx={{ mt: 9, mb: 5, width: "100%" }}>

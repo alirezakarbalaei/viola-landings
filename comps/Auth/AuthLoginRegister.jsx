@@ -27,7 +27,6 @@ const AuthLoginRegister = (props) => {
     const [seconds, setSeconds ] =  useState(initialSeconds);
   
     const otpHandler = (otpCode) => {
-      console.log('this is userTempInfo in modal: ', userTempInfo)
       setOtpCode(otpCode)
        const wordCounter = otpCode.split('');
        if (wordCounter.length === 4) {
@@ -37,7 +36,6 @@ const AuthLoginRegister = (props) => {
   }
   ).then(response => {
     if(response.data.success === true && response.data.phoneVerify === true){
-     console.log('gift cards order collected data: ',giftCardsorder)
     }
           });
       }
@@ -61,7 +59,6 @@ const AuthLoginRegister = (props) => {
           phone: phoneNumber,
           country_code:countryCode
         })
-        console.log('this res is from login register auth: ',res.data)
         setUserTempInfo({token:res.data.secret,phone:res.data.phone})
             setOtpPage(true) 
           
@@ -70,11 +67,9 @@ const AuthLoginRegister = (props) => {
 
 
     const sendOtpAgain = async () => {
-      console.log('this result is from send code again in otp: ',userTempInfo)
       const res = await axios.post('http://sample.localhost/api/auth/send-code-again',{
         secretToken : userTempInfo.token
       })
-      console.log('send code again response :',res)
       setSeconds(60)
     }
 
