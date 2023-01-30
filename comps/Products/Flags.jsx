@@ -41,7 +41,8 @@ setGiftCardsOrder({...giftCardsOrder,countryName:countryName,amount:null})
       </Typography>
       <Swiper
         spaceBetween={1}
-        loop={true}
+        // i should write this condition because swiper loop true had bug on single index arrays and rendered multiple items
+        loop={prices.length > 3 ? true : false}
         slidesPerView={lessThanMd ? 2 : 4}
         navigation
         modules={[Navigation]}

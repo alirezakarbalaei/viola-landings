@@ -13,6 +13,7 @@ import FilteredGiftCards from "../../context/FilteredGiftCards";
 import EuroIcon from "@mui/icons-material/Euro";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import CurrencyPoundIcon from "@mui/icons-material/CurrencyPound";
+import CurrencyLiraIcon from '@mui/icons-material/CurrencyLira';
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import GiftCardOrder from "../../context/GiftCardsOrder";
@@ -40,7 +41,7 @@ const [selected, setSelected] = useState(0)
       <Swiper
         spaceBetween={100}
         style={{width:'100%',padding:'10px'}}
-        loop={false}
+        loop={true}
         slidesPerView={lessThanMd? 2: 4}
         navigation={true}
         className="giftCardPriceSwiperContainer"
@@ -53,6 +54,7 @@ const [selected, setSelected] = useState(0)
               className="giftCardSelection"
                style={{overflow:'hidden',display:'flex',flexDirection:'row',alignItems:'center',gap:'10px',color:'black',borderRadius:'15px',
                transition:'.7s',
+               boxShadow: "3px 3px 30px rgba(0, 0, 0, 0.1)",
                filter:selected === i ? 'grayscale(0)' : 'grayscale(1)',
                     opacity:selected === i ? '1' : '.3',
                     cursor:'pointer'
@@ -76,22 +78,40 @@ const [selected, setSelected] = useState(0)
                     padding: "6px",   
                   }}
                 >
-                  {unit === "USD" && (
+                  {unit === "usd" && (
                     <AttachMoneyIcon sx={{ fontSize: "40px" }} />
                   )}
-                  {unit === "EUR" && <EuroIcon sx={{ fontSize: "40px" }} />}
-                  {unit === "GBP" && (
+                  {unit === "eur" && (
+                    <EuroIcon sx={{ fontSize: "40px" }} />
+          )}
+                  {unit === "gbp" && (
                     <CurrencyPoundIcon sx={{ fontSize: "40px" }} />
                   )}
-                  {unit === "AED" && <i style={{ fontSize: "25px" }}>دإ</i>}
+                  {unit === "try" && (
+                    <CurrencyLiraIcon sx={{ fontSize: "40px" }} />
+                  )}
+                  {unit === "aed" && <i style={{ fontSize: "25px" }}>دإ</i>}
+                  {unit === "aud" && (
+                    <AttachMoneyIcon sx={{ fontSize: "40px" }} />
+                  )}
+                  {unit === "cad" && (
+                    <AttachMoneyIcon sx={{ fontSize: "40px" }} />
+                  )}
+                  {unit === "nzd" && (
+                    <AttachMoneyIcon sx={{ fontSize: "40px" }} />
+                  )}
                   {unit === '' && '?'}
                 </Box>
                 <Typography variant="cardDetail" sx={{ width: "100%" }}>
                   {`گیفت کارت ${price} `}
-                  {(unit === "USD" && "دلاری") ||
-                    (unit === "EUR" && "یورویی") ||
-                    (unit === "GBP" && "پوندی") ||
-                    (unit === "AED" && "درهمی")}
+                  {(unit === "usd" && "دلاری") ||
+                    (unit === "eur" && "یورویی") ||
+                    (unit === "gbp" && "پوندی") ||
+                    (unit === "aed" && "درهمی") ||
+                    (unit === "aud" && "دلاری") ||
+                    (unit === "cad" && "دلاری") ||
+                    (unit === "nzd" && "دلاری") ||
+                    (unit === "try" && "لیر")}
                 </Typography>
                 {selected === i &&
                 <>

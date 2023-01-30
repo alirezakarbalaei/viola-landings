@@ -18,7 +18,6 @@ import withReactContent from 'sweetalert2-react-content'
 import axios from 'axios'
 import useAuth from "../../hooks/useAuth";
 import GiftCardsOrder from "../../context/GiftCardsOrder";
-import { useAxios } from "../../hooks/useAxios";
 import CircularProgress from '@mui/material/CircularProgress';
 
 
@@ -30,20 +29,15 @@ import CircularProgress from '@mui/material/CircularProgress';
 
 
 const NationalCode = ({activeStep, nextStep}) => {
+  // i get nextStep and activeStep from parent to implement my logic in this component that im using in parent
+  // loading can be revise and implement with custom fetch hooks in future
   const [loading, setLoading] = useState(false)
   const [getNationalCode, setNationalCode] = useState('')
   const [wordLength, setWordLength] = useState()
 
 
-
   const nationalCodeHandler = async (e) => {
- 
-    setNationalCode(e.target.value)
-    const wordCounter = getNationalCode.split('')
-    // we should get 10 numbers
-    console.log('length: ', wordCounter)
-    // we use +1 because length counts from 1 instead of 0 index
-    if(getNationalCode.length + 1 == 10 ){
+   
       setLoading(true)
       const res = await axios.post('http://sample.localhost/api/panel/get-nationalCode',{
         'national_code':getNationalCode
@@ -67,9 +61,6 @@ const NationalCode = ({activeStep, nextStep}) => {
           showConfirmButton: true,
         });  
       }
-     console.log('this is response code: ',res.data.code) 
-     console.log('this is response data: ',res.data) 
-    }
   }
 
   useEffect(() => {
@@ -90,7 +81,7 @@ const NationalCode = ({activeStep, nextStep}) => {
       activeStep={activeStep}
     textAlign='center'
     getNationalCode={getNationalCode}
-    onChange={(e) => nationalCodeHandler(e)}
+    onChange={(e) =>  setNationalCode(e.target.value)}
       sx={{background:'#F1F2F2',direction:'rtl',width:'80%',
       "& .MuiInputBase-input,& .MuiOutlinedInput-input": {
           textAlign:'center'
@@ -103,42 +94,51 @@ const NationalCode = ({activeStep, nextStep}) => {
       }
       }}
     />
+    <Button onClick={nationalCodeHandler} variant='contained' color="success" sx={{color:'#fff'}} >ثبت</Button>
     </Box>)
 };
 
 // auth with user picture and national card picture
-const PictureAuth = ({}) => {
+const PictureAuth = () => {
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
+  const [nationalCardPic, setNationalCardPic] = useState(null)
+  const [consentPic, setConsentPic] = useState(null)
+  const [loading1, setLoading1] = useState(false)
+  const [loading2, setLoading2] = useState(false)
+  // this state controll the priority of documents to upload
+  const [sendPriority, setSendPriority] = useState(true)
 
 
 
 
-
-  const handleNationalCardPic = (e) => {
-    console.log('image object for nationalCard: ', e.target.files)
-    setNationalCardPic(e.target.files[0])
-    handleApi(nationalCardPic, consentPic)
-  }
 
   const handleConsentPic = (e) => {
-    console.log('image object for consentPic: ', e.target.files)
-    setConsentPic(e.target.files[0])
-    handleApi(nationalCardPic, consentPic)
+    setLoading1(true)
+    const data = new FormData();
+    data.append('avatar',e.target.files[0])
+      setLoading1(true)
+     axios.post('http://sample.localhost/api/panel/upload-document/avatar',data).then(response => {
+      setLoading1(false)
+      setSendPriority(false)
+    })
+  }
+
+  const handleNationalCardPic =  e => {
+    setLoading2(true)
+    const data = new FormData();
+    data.append('nationalCodeImage',e.target.files[0])
+    // console.log('data var: ', Object.fromEntries(data))
+      setLoading2(true)
+     axios.post('http://sample.localhost/api/panel/upload-document/nationalCode',data).then(response => {
+      setLoading2(false)
+      console.log('dfsgsdf: ',response)
+    })
   }
 
 
 
-  const handleApi = (nationalCardPic, consentPic) => {
-      const formData = new FormData()
-        formData.append('nationalCodeImage',nationalCardPic)
-        formData.append('avatar',consentPic)
-        axios.post('http://sample.localhost/api/panel/upload-document',
-         { "Content-Type": "application/json" }
-        ,formData).then((res) => {
-          console.log('res in api',res)
-        })
-  }
+
 
   return (
       <Grid container maxWidth='md' my={3} spacing={2} sx={{fontSize:lessThanMd ? '12px' : 'inherit' }} >
@@ -170,30 +170,38 @@ const PictureAuth = ({}) => {
             </Typography>
         </Grid>
         <Grid item xs={12} sm={12} md={6} lg={6} sx={{display:'flex',justifyContent:'center',alignItems:'center', gap:'20px'}} >
-          {/* <Typography variant='body2' >
-          بارگذاری عکس کارت ملی
-          </Typography> */}
-          <Button variant="outlined" component="label" sx={{maxHeight:'40px',width:'auto'}} >
-          بارگذاری عکس کارت ملی
-          <input
-          onChange={e => handleNationalCardPic(e)}
-          type="file"
-          name="nationalCodeImage"
-          hidden
-          />
-          </Button>
-        </Grid>
-        <Grid item xs={12} sm={12} md={6} lg={6} sx={{display:'flex',justifyContent:'center',alignItems:'center', gap:'20px'}} >
+        {loading1 ?
+        <CircularProgress color="secondary" />
+        :
         <Button variant="outlined" component="label" sx={{maxHeight:'40px',width:'auto'}} >
         بارگذاری رضایت‌نامه
         <input
-        onChange={e => handleConsentPic(e)}
+        onChange={(e) => handleConsentPic(e)}
     type="file"
     name="avatar"
     hidden
   />
         </Button>
+
+        }
         </Grid>
+        <Grid item xs={12} sm={12} md={6} lg={6} sx={{display:'flex',justifyContent:'center',alignItems:'center', gap:'20px'}} >
+          {loading2 ?
+            <CircularProgress color="secondary" />
+          :
+          <Button disabled={sendPriority ? true : false} variant="outlined" component="label" sx={{maxHeight:'40px',width:'auto'}} >
+          بارگذاری عکس کارت ملی
+          <input
+          onChange={e => handleNationalCardPic(e)}
+          type="file"
+          name="file"
+          hidden
+          />
+          </Button>
+          }
+       
+        </Grid>
+       
         </Grid>
       </Grid>
   )
@@ -201,7 +209,14 @@ const PictureAuth = ({}) => {
 
 // get the user payment card number
 
-const CardNumber = ({activeStep, nextStep,setCardNumber, getCardNumber}) => {
+const CardNumber = ({activeStep, nextStep}) => {
+  const [getCardNumber, setCardNumber] = useState('')
+  const [value, setValue] = useState('')
+
+  const handleCardNumber = (e) => {
+    setValue(e.target.value)
+  }
+
   return (
     <Box sx={{display:'flex',flexDirection:'column',justifyContent:'center', alignItems:'center', gap:'20px',width:'100%'}} my={4} >
       <Typography variant="body2">
@@ -215,7 +230,7 @@ const CardNumber = ({activeStep, nextStep,setCardNumber, getCardNumber}) => {
       activeStep={activeStep}
     textAlign='center'
       getCardNumber={getCardNumber}
-      onChange={(e,value,activeStep) => handleFieldValue(e,value, activeStep)}
+      onChange={(e) => handleCardNumber(e)}
       sx={{background:'#F1F2F2',direction:'rtl',width:'80%',
       "& .MuiInputBase-input,& .MuiOutlinedInput-input": {
           textAlign:'center'
@@ -234,11 +249,9 @@ const CardNumber = ({activeStep, nextStep,setCardNumber, getCardNumber}) => {
 
 const UploadDocuments = () => {
   const [activeStep, setActiveStep] = useState(0);
-  const [getCardNumber, setCardNumber] = useState('')
   const {authenticated, authLvl} = useAuth()
   const { giftCardsOrder, setGiftCardsOrder } = useContext(GiftCardsOrder)
-  const [nationalCardPic, setNationalCardPic] = useState(null)
-  const [consentPic, setConsentPic] = useState(null)
+
 
   const nextStep = (currentStep) => {
     if (activeStep < 3) setActiveStep((currentStep) => currentStep + 1);
@@ -252,33 +265,7 @@ const UploadDocuments = () => {
     if (activeStep != 0) setActiveStep((currentStep) => currentStep - 1);
   };
 
-  const handleNationalCode = async (e) => {
-    try {
-      setLoading(true)
-      setValue(e.target.value)
-         const res = await axios.post('http://sample.localhost/api/panel/get-nationalCode',{
-          national_code:value
-        })
-          switch(res.data.code){
-            case 0:
-            props.nextStep()
-            break
-            case 2009:
-             return console.log('national code is exists')
-              case 1052:
-                return console.log('national code is not match')
-              case 1094:
-                return console.log('finotech api error')
-              default:
-               return console.log('somthing went wrong out of our errors list')
-          }
-    }catch(err){
-      console.log('')
-    }finally{
-      setLoading(false)
-    }
-  }
-
+ 
 const handleSweetAlert = () => {  
     Swal.fire({
   position: 'center',
@@ -290,8 +277,7 @@ const handleSweetAlert = () => {
   }  
 
   const handleSubmit = () => {
-    console.log('giftCardsOrder Context values: ', giftCardsOrder)
-    console.log('active step is: ', activeStep)
+    
   }
 
   return (
@@ -309,13 +295,8 @@ const handleSweetAlert = () => {
       </Stepper>
       <Box sx={{display:'flex',justifyContent:'center', alignItems:'center'}} >
       {activeStep == 0 && <NationalCode activeStep={activeStep} nextStep={nextStep}  />}
-      {activeStep == 1 && <PictureAuth 
-nationalCardPic={nationalCardPic}
-setNationalCardPic={setNationalCardPic}
-consentPic={consentPic}
-setConsentPic={setConsentPic}
-      />}
-      {activeStep == 2 && <CardNumber activeStep={activeStep} nextStep={nextStep} getCardNumber={getCardNumber} setCardNumber={setCardNumber} />}
+      {activeStep == 1 && <PictureAuth />}
+      {activeStep == 2 && <CardNumber activeStep={activeStep} nextStep={nextStep}  />}
       {activeStep == 3 && <p>write your conditions</p>}
 
       </Box>

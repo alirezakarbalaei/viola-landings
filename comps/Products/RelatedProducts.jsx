@@ -11,7 +11,7 @@ function RelatedProducts({relatedProducts}) {
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
-console.log('related product')
+
   
   return (
     <Box sx={{ mt: 9, mb: 5, width: "100%" }}>
@@ -24,7 +24,7 @@ console.log('related product')
       </Typography>
       <Swiper
       spaceBetween={lessThanMd? lessThanSm ? 300 : 200 : 410}
-        loop={false}
+        loop={true}
         slidesPerView={lessThanMd? lessThanSm ? 1 : 2 : 4}
         navigation={lessThanMd ? true : false}
       >
