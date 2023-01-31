@@ -23,14 +23,12 @@ const useAxios = (configObj) => {
                 const res = await axiosInstance[method.toLowerCase()](url, {
                     ...requestConfig,
                     signal: controller.signal
-                });
-                console.log(res);
-                setResponse(res.data);
+                })
+                setResponse(res.data)
             } catch(err) {
-                console.log(err.message);
-                setError(err.message);
+                setError(err.message)
             } finally {
-                setLoading(false);
+                setLoading(false)
             }
         }
 

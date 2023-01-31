@@ -58,26 +58,40 @@ export const getStaticPaths = async () => {
 
 
 export default function Products({product}) {
-  const { authLvl } = useAuth()
-  // it's start of submit modal
+  const { authLvl, nationalCodeVerify } = useAuth()
+const {giftCardsOrder,setGiftCardsOrder} = useContext(GiftCardsOrder)
+  // it's start of submit modal just for upload documents
   const [open, setOpen] = React.useState(false);
   const handleAuthModal = () => {
-    setOpen(true)
-    const requestBody = {
-        "productName": giftCardsOrder.productName,
-      "countryName": giftCardsOrder.countryName,
-      "unit": giftCardsOrder.unit,
-      "amount": giftCardsOrder.amount,
-      "description": giftCardsOrder.description,
-      "note": giftCardsOrder.note,
-      "body": giftCardsOrder.body
-      }
+    // here we understand that user submitted the national code and condition can send request for straight payment
+    // and code in else section run when the national code is not registered and open the uploaddocuments component in modal with open state
+    // here open state is for open and close uploadDocument modal dont attention to its public name because of isolations and props drilling
+    if(nationalCodeVerify === 1){
+       axios.post('http://sample.localhost/api/product/addOrderRequest',{
+        productName: giftCardsOrder.productName,
+      countryName: giftCardsOrder.countryName,
+      unit: giftCardsOrder.unit,
+      amount: giftCardsOrder.amount,
+      description: giftCardsOrder.description,
+      note: giftCardsOrder.note,
+      body: giftCardsOrder.body
+      }).then(response => {
+        console.log('ORDER ID: ')
+        axios.post('http://sample.localhost/api/product/complete/order',{
+          orderResultId: response.data.data.body.request.ID,
+          gateway:'vandar'
+        }).then((response) => {
+          console.log('vandar response: ', response)
+        })
+      }).then(error => console.log('error logged when calling add order api: ', error))
+    }else {
+      setOpen(true)
+    }
   }
   const handleCloseAuthModa = () => setOpen(false);
 // it's end of submit modal
 
 const {authenticated} = useAuth()
-const {giftCardsOrder,setGiftCardsOrder} = useContext(GiftCardsOrder)
 const currentRoute = useRouter()
   const [relatedProducts, setRelatedProducts] = useState(product.related_products)
   const [otherProducts, setOtherProducts] = useState(product.other_services)
@@ -105,6 +119,8 @@ const [unit, setUnit] = useState(null)
    setGiftCardsOrder({...giftCardsOrder,productName:productDetails.slug})
   }
   useEffect(()=>{
+    console.log('giftcards order: ', giftCardsOrder)
+    console.log('nationalCodeVerify: ', nationalCodeVerify)
   },[giftCardsOrder])
 
 

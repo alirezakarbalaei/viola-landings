@@ -17,7 +17,7 @@ const [calculatedInvoice, setCalculatedInvoice] = useState({})
       axios.post('http://sample.localhost/api/getPrice',{
         "unit": giftCardsOrder.unit,
         "amount": giftCardsOrder.amount
-      }).then(response => {console.log('calulated response: ') 
+      }).then(response => { 
     setCalculatedInvoice(response.data.data)
     })
     }

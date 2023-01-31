@@ -12,6 +12,7 @@ const useAuth = () => {
     const [error, setError] = useState(null)
     const [loading, setLoading] = useState(false)
     const [authLvl, setAuthLvl] = useState(null)
+    const [nationalCodeVerify, setNationalCodeVerify] = useState(null)
 
    const logOut = async() => {
     axios.post('http://sample.localhost/api/auth/logout')
@@ -42,6 +43,7 @@ const useAuth = () => {
                      setUserBanks(res.data.userBanks)
                      setUserAddress(res.data.userAddress)
                      setAuthLvl(res.data.userInformations.customers)
+                     setNationalCodeVerify(res.data.userInformations.nationalcode_verify)
                 }
                 catch(err){
                
@@ -53,7 +55,19 @@ const useAuth = () => {
 
     },[openPopper,loading])
 
-    return {openPopper, setOpenPopper,logOut,authenticated,userInformation, userBanks, userAddress, authLvl, error, loading,fetchAccountPopper}
+    return {openPopper,
+         setOpenPopper,
+         logOut,
+         authenticated,
+         userInformation,
+          userBanks,
+           userAddress,
+            authLvl,
+             error,
+              loading,
+              fetchAccountPopper,
+              nationalCodeVerify
+            }
 }
 
 export default useAuth;

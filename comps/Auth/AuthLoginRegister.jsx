@@ -9,6 +9,7 @@ import axios from 'axios'
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import { useRouter } from 'next/router';
 import GiftCardsOrder from '../../context/GiftCardsOrder';
+import Swal from 'sweetalert2'
 
 
 const AuthLoginRegister = (props) => {
@@ -36,6 +37,7 @@ const AuthLoginRegister = (props) => {
   }
   ).then(response => {
     if(response.data.success === true && response.data.phoneVerify === true){
+      props.setOpen(false)
     }
           });
       }
@@ -121,11 +123,8 @@ const AuthLoginRegister = (props) => {
           justifyContent: "center",
         }}
       >
-        <Typography variant="h2" my={3}>
-          ورود و ثبت نام
-        </Typography>
         <Typography variant="cardHeader" my={3}>
-          لطفا کد 6 رقمی پیامک شده را وارد کنید
+           کد 4 رقمی پیامک شده را وارد کنید
         </Typography>
         <form style={{direction:'ltr',display:'flex', flexDirection:'column' , justifyContent:'center', alignItems:'center'}} >
             <OtpInput
@@ -156,24 +155,6 @@ const AuthLoginRegister = (props) => {
             
             
             </form>
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            gap: "10px",
-            color: "#8F8F8F",
-            my: "15px",
-          }}
-        >
-          <Link href="/">
-            <Typography variant="subtitle">ورود به حساب</Typography>
-          </Link>
-          /
-          <Link href="/">
-            <Typography variant="subtitle">پشتیبانی</Typography>
-          </Link>
-        </Box>
       </Box>
     </Box>
     :
@@ -193,16 +174,16 @@ const AuthLoginRegister = (props) => {
         ویولا، پرداخت آسان ارزی
         </Typography>
         <Box sx={{width:'100%', height:'40%', display:'flex', flexDirection:'column',alignItems:'center' ,justifyContent:'center'}} >
-            <Typography variant='h2' my={3} >
-            ورود و ثبت نام
-            </Typography>
-            <Typography variant='cardHeader' my={3} >
-            لطفا کد 6 رقمی پیامک شده را وارد کنید
+            {/* <Typography variant='cardHeader' mt={5} mb={1} >
+            ورود یا ثبت نام
+            </Typography> */}
+            <Typography variant='cardHeader' mt={4} mb={1} >
+            جهت ورود و یا ثبت نام شماره تماس خود را وارد کنید.
             </Typography>
             <form style={{direction:'ltr',display:'flex', flexDirection:'column' , justifyContent:'center', alignItems:'center', margin:'15px auto'}} >
             <Box sx={{position:'relative',display:'flex',alignItems:'center'}} >
             <Box sx={{position:'absolute',right:'-35px',top:1/2,display:'flex',flexDirection:'column'}} >
-            <Typography variant='h2' >+98</Typography>
+            <Typography variant='p' >+98</Typography>
             <Box sx={{position:'relative', overflow:'hidden'}} >
             <IRsvg />
             </Box>
@@ -220,7 +201,7 @@ const AuthLoginRegister = (props) => {
                 fontWeight: 600,
                 fontSize: "1.2rem",
                 background: "#fff",
-                color: "rgba(173, 173, 173, 0.9)",
+                color: "#333",
                 outline:'none'
               }}
          
@@ -228,25 +209,7 @@ const AuthLoginRegister = (props) => {
               isInputNum={true}
             />
             </Box>
-            {/* <Button variant="contained" sx={{
-              background:'#FFC23D',
-              color:'#3F3F3F',
-                mt:'35px',
-              ":hover" : {
-                background:'green',
-                color:'#fff',
-              }
-            }} >دریافت کد ورود</Button> */}
             </form>
-            <Box sx={{display:'flex', justifyContent:'center', alignItems:'center', gap:'10px', color:'#8F8F8F',my:'15px'}} >
-            <Link href='/' >
-              <Typography variant='subtitle' >ثبت نام</Typography>
-            </Link>
-            /
-            <Link href='/' >
-              <Typography variant='subtitle' >پشتیبانی</Typography>
-            </Link>
-            </Box>
         </Box>
     </Box>}
     </>

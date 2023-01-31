@@ -67,10 +67,6 @@ const NationalCode = ({activeStep, nextStep}) => {
       }
   }
 
-  useEffect(() => {
-    console.log('national field: ', getNationalCode)
-    console.log('national code type: ', typeof getNationalCode)
-  },[getNationalCode])
 
   return (loading? 
   <Box sx={{display:'flex',flexDirection:'column',justifyContent:'center', alignItems:'center', gap:'20px'}} my={4} >
@@ -137,12 +133,10 @@ const PictureAuth = () => {
     setLoading2(true)
     const data = new FormData();
     data.append('nationalCodeImage',e.target.files[0])
-    // console.log('data var: ', Object.fromEntries(data))
       setLoading2(true)
      axios.post('http://sample.localhost/api/panel/upload-document/nationalCode',data).then(response => {
       setLoading2(false)
       setUploadCheck2(true)
-      console.log('dfsgsdf: ',response)
     })
   }
 
@@ -249,10 +243,26 @@ const PictureAuth = () => {
 
 const CardNumber = ({activeStep, nextStep}) => {
   const [getCardNumber, setCardNumber] = useState('')
-  const [value, setValue] = useState('')
+  const [cardNumValue, setCardNumValue] = useState('')
+  const [sheba, setSheba] = useState('')
+  const [showSheba, setShowSheba] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [completePurchase, setCompletePurchase] = useState(false)
 
-  const handleCardNumber = (e) => {
-    setValue(e.target.value)
+  const cardNumberHandler = async (e) => {
+    setLoading(true)
+   axios.post('http://sample.localhost/api/panel/banks/store',{
+      pan:cardNumValue
+    }).then(response => {
+      setSheba(response.data.data.shebaNumber)
+      setShowSheba(true)
+      setCompletePurchase(true)
+      setLoading(false)
+    }).then(error => console.log('this is cardNumber error: ',error))
+  }
+
+  const paymentHandler = async () => {
+    console.log('im payment handler')
   }
 
   return (
@@ -263,12 +273,19 @@ const CardNumber = ({activeStep, nextStep}) => {
       <Typography variant='subtitle' >
       شماره کارت خود را وارد کنید.
       </Typography>
+      {
+        loading?
+        <Box sx={{display:'flex',flexDirection:'column',justifyContent:'center', alignItems:'center', gap:'20px'}} my={4} >
+  <CircularProgress color="secondary" />
+</Box>
+:
       <TextField
       placeholder='۵۰۲۲  ۲۹۱۰  ۳۰۳۱  ۴۰۴۱'
       activeStep={activeStep}
     textAlign='center'
+    value={cardNumValue}
       getCardNumber={getCardNumber}
-      onChange={(e) => handleCardNumber(e)}
+      onChange={(e) => setCardNumValue(e.target.value)}
       sx={{background:'#F1F2F2',direction:'rtl',width:'80%',
       "& .MuiInputBase-input,& .MuiOutlinedInput-input": {
           textAlign:'center'
@@ -281,6 +298,25 @@ const CardNumber = ({activeStep, nextStep}) => {
       }
       }}
     />
+      }
+      {
+        showSheba &&
+        <Box sx={{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center'}} >
+<Typography variant="subtitle" >
+  شماره شبا:
+</Typography>
+    <Typography variant='subtitle'>
+      {sheba} 
+    </Typography>
+        </Box>
+}
+
+{completePurchase?
+    <Button className="pulse-button" onClick={paymentHandler} variant='contained' color="success" sx={{color:'#fff'}} >تکمیل خرید</Button>
+:
+    <Button onClick={cardNumberHandler} variant='contained' color="success" sx={{color:'#fff'}} >ثبت</Button>
+
+}
     </Box>
   )
 }

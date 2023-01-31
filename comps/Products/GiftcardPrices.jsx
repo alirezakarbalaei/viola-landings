@@ -16,10 +16,10 @@ import CurrencyPoundIcon from "@mui/icons-material/CurrencyPound";
 import CurrencyLiraIcon from '@mui/icons-material/CurrencyLira';
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
-import GiftCardOrder from "../../context/GiftCardsOrder";
+import GiftCardsOrder from "../../context/GiftCardsOrder";
 
 export default function GiftcardPrices({ unit }) {
-  const { giftCardsOrder, setGiftCardsOrder } = useContext(GiftCardOrder)
+  const { giftCardsOrder, setGiftCardsOrder } = useContext(GiftCardsOrder)
 const [selected, setSelected] = useState(0)
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
@@ -41,7 +41,7 @@ const [selected, setSelected] = useState(0)
       <Swiper
         spaceBetween={100}
         style={{width:'100%',padding:'10px'}}
-        loop={true}
+        loop={false}
         slidesPerView={lessThanMd? 2: 4}
         navigation={true}
         className="giftCardPriceSwiperContainer"

@@ -85,7 +85,7 @@ export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, s
             width: uploadWidth ? '60%' : 'auto',
             display:'flex',justifyContent:'center'
           }}>
-          {!authenticated && <AuthLoginRegister/> }
+          {!authenticated && <AuthLoginRegister open={open} setOpen={setOpen} /> }
    
           { authenticated && authLvl === 'level1' && <UploadDocuments />}
           </Box>
