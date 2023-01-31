@@ -69,7 +69,7 @@ const Auth = () => {
         <ViolaLogo />
       </Box>
       <Typography variant="h1">ویولا، پرداخت آسان ارزی</Typography>
-      <Paper
+      <Box
         elevation={1}
         sx={{
           width: "100%",
@@ -80,12 +80,12 @@ const Auth = () => {
           justifyContent: "center",
         }}
       >
-        <Typography variant="h2" my={3}>
+        {/* <Typography variant="h2" my={3}>
           ورود و ثبت نام
-        </Typography>
-        <Typography variant="cardHeader" my={3}>
-          لطفا کد 6 رقمی پیامک شده را وارد کنید
-        </Typography>
+        </Typography> */}
+        <Typography variant='cardHeader' mt={4} mb={1} >
+            جهت ورود و یا ثبت نام شماره تماس خود را وارد کنید.
+            </Typography>
         <form
           style={{
             direction: "ltr",
@@ -108,7 +108,7 @@ const Auth = () => {
                 flexDirection: "column",
               }}
             >
-              <Typography variant="h2">+98</Typography>
+              <Typography variant="p" sx={{fontWeight:500}}>+98</Typography>
               <Box sx={{ position: "relative", overflow: "hidden" }}>
                 <IRsvg />
               </Box>
@@ -126,7 +126,7 @@ const Auth = () => {
                 fontWeight: 600,
                 fontSize: "1.2rem",
                 background: "#fff",
-                color: "rgba(173, 173, 173, 0.9)",
+                color: "#333",
                 outline:'none'
               }}
          
@@ -149,25 +149,8 @@ const Auth = () => {
             دریافت کد ورود
           </Button> */}
         </form>
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            gap: "10px",
-            color: "#8F8F8F",
-            my: "15px",
-          }}
-        >
-          <Link href="/">
-            <Typography variant="subtitle">ثبت نام</Typography>
-          </Link>
-          /
-          <Link href="/">
-            <Typography variant="subtitle">پشتیبانی</Typography>
-          </Link>
-        </Box>
-      </Paper>
+        
+      </Box>
     </Container>
   );
 };

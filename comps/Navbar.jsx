@@ -199,13 +199,7 @@ function Navbar(props) {
       { !authenticated && <Box sx={{display:'flex', justifyContent:'center', alignItems:'center', gap:'10px'}}  >
       <Link href='/auth' >
       <Button variant='text' >
-        ثبت نام
-      </Button>
-      </Link>
-      |
-      <Link href='/auth' >
-      <Button variant='text' >
-        ورود
+      ورود یا ثبت نام
       </Button>
       </Link>
       </Box>}

@@ -183,7 +183,7 @@ const AuthLoginRegister = (props) => {
             <form style={{direction:'ltr',display:'flex', flexDirection:'column' , justifyContent:'center', alignItems:'center', margin:'15px auto'}} >
             <Box sx={{position:'relative',display:'flex',alignItems:'center'}} >
             <Box sx={{position:'absolute',right:'-35px',top:1/2,display:'flex',flexDirection:'column'}} >
-            <Typography variant='p' >+98</Typography>
+            <Typography variant='p' sx={{fontWeight:500}} >+98</Typography>
             <Box sx={{position:'relative', overflow:'hidden'}} >
             <IRsvg />
             </Box>
