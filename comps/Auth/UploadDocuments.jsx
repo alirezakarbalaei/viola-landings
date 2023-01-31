@@ -3,6 +3,7 @@ import {
   Box,
   Grid,
   Button,
+  IconButton,
   Typography,
   Stepper,
   Step,
@@ -19,7 +20,10 @@ import axios from 'axios'
 import useAuth from "../../hooks/useAuth";
 import GiftCardsOrder from "../../context/GiftCardsOrder";
 import CircularProgress from '@mui/material/CircularProgress';
-
+import ContactMailOutlinedIcon from '@mui/icons-material/ContactMailOutlined';
+import InsertEmoticonOutlinedIcon from '@mui/icons-material/InsertEmoticonOutlined';
+import CheckIcon from '@mui/icons-material/Check';
+import AddIcon from '@mui/icons-material/Add';
 
 
 
@@ -104,8 +108,12 @@ const PictureAuth = () => {
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   const [nationalCardPic, setNationalCardPic] = useState(null)
   const [consentPic, setConsentPic] = useState(null)
+  // used with async await for create uplaod loading based successful operation
   const [loading1, setLoading1] = useState(false)
   const [loading2, setLoading2] = useState(false)
+  // uploadCheks used for change styles when file uplaoded successfullt
+  const [uploadCheck1, setUploadCheck1] = useState(false)
+  const [uploadCheck2, setUploadCheck2] = useState(false)
   // this state controll the priority of documents to upload
   const [sendPriority, setSendPriority] = useState(true)
 
@@ -120,6 +128,7 @@ const PictureAuth = () => {
       setLoading1(true)
      axios.post('http://sample.localhost/api/panel/upload-document/avatar',data).then(response => {
       setLoading1(false)
+      setUploadCheck1(true)
       setSendPriority(false)
     })
   }
@@ -132,6 +141,7 @@ const PictureAuth = () => {
       setLoading2(true)
      axios.post('http://sample.localhost/api/panel/upload-document/nationalCode',data).then(response => {
       setLoading2(false)
+      setUploadCheck2(true)
       console.log('dfsgsdf: ',response)
     })
   }
@@ -143,8 +153,22 @@ const PictureAuth = () => {
   return (
       <Grid container maxWidth='md' my={3} spacing={2} sx={{fontSize:lessThanMd ? '12px' : 'inherit' }} >
         <Grid item xs={12} sm={12} md={4} lg={4} sx={{display:'flex', justifyContent:'center', alignItems:'center',p:1}} >
-          <Box sx={{width:'100px', height:'100px', background:'#D9D9D9',display:'flex',justifyContent:'center',alignItems:'center'}}>
+          <Box sx={{width:'100px', height:'100px', background:'#D9D9D9',display:'flex',justifyContent:'center',alignItems:'center',
+          border:uploadCheck1 ? '1px solid #99d98c' : 'inherit',
+          color:uploadCheck1 ? '#fff' : '#333'
+          }}>
+          {
+            uploadCheck1 ?   
+            <>
+             <CheckIcon /> 
+             <Typography variant='body2' >
+             عکس تست
+             </Typography>
+            </>        
+
+            :
             <Typography variant='body2' >عکس تست</Typography>
+          }
           </Box>
         </Grid>
         <Grid item xs={12} sm={12} md={8} lg={8} >
@@ -153,7 +177,7 @@ const PictureAuth = () => {
         </Typography>
         </Grid>
         <Grid item sx={{position:'relative',display:'flex',flexDirection:'column',justifyContent:'center',alignItems:'center', width:'100%'}} > 
-          <Box sx={{background:'#F1F2F2',width:'60%', height:'auto',borderRadius:'15px', p:3, display:'flex',flexDirection:'column',justifyContent:'center',alignItems:'center'}} >
+          <Box sx={{background:'#F1F2F2',width:'95%', height:'auto',borderRadius:'15px', p:3, display:'flex',flexDirection:'column',justifyContent:'center',alignItems:'center'}} >
           <Typography variant='body2' sx={{height:'auto', fontSize:lessThanMd ? '12px' : 'inherit'}} >
           اینجانب علی‌رضایی این رضایت نامه را جهت تست لورم ایپسوم برای مجموعه ویولا نوشته و این متن لورم ایپسوم است.
           </Typography>
@@ -173,7 +197,14 @@ const PictureAuth = () => {
         {loading1 ?
         <CircularProgress color="secondary" />
         :
-        <Button variant="outlined" component="label" sx={{maxHeight:'40px',width:'auto'}} >
+        <Button 
+        disabled={uploadCheck1 ? true : false}
+        variant="outlined" 
+        component="label" 
+        startIcon={<InsertEmoticonOutlinedIcon/>}
+        endIcon={uploadCheck1 ? <CheckIcon/> : <AddIcon />}
+        sx={{position:'relative',transition:'.8s',maxHeight:'40px',width:'auto',border:uploadCheck1 ? '1px solid #99d98c' : '1px solid gray',background:uploadCheck1 ? '#99d98c' : 'inherit', color:uploadCheck1 ? '#fff' : '#333'
+        }} >
         بارگذاری رضایت‌نامه
         <input
         onChange={(e) => handleConsentPic(e)}
@@ -189,7 +220,14 @@ const PictureAuth = () => {
           {loading2 ?
             <CircularProgress color="secondary" />
           :
-          <Button disabled={sendPriority ? true : false} variant="outlined" component="label" sx={{maxHeight:'40px',width:'auto'}} >
+          <Button 
+          disabled={sendPriority && true || uploadCheck2 && true} 
+          variant="outlined" 
+          component="label"
+          startIcon={<ContactMailOutlinedIcon/>}
+        endIcon={uploadCheck2 ? <CheckIcon/> : <AddIcon />} 
+        sx={{maxHeight:'40px',width:'auto',border:uploadCheck2 ? '1px solid #99d98c' : '1px solid gray',background:uploadCheck2 ? '#99d98c' : 'inherit', color:uploadCheck2 ? '#fff' : '#333'
+        }} >
           بارگذاری عکس کارت ملی
           <input
           onChange={e => handleNationalCardPic(e)}
