@@ -149,7 +149,7 @@ const AuthLoginRegister = (props) => {
             
             
      { minutes === 0 && seconds === 0
-            ? <Button sx={{mt:4}} variant='contained' onClick={sendOtpAgain} >درخواست مجدد رمز</Button>
+            ? <Button sx={{mt:4, background:'#99d98c'}} variant='contained' onClick={sendOtpAgain} >درخواست مجدد رمز</Button>
             :<Box sx={{mt:4}} className='otpTimer'> <p className='otpText'> {minutes}:{seconds < 10 ?  `0${seconds}` : seconds}</p></Box>
         }
             

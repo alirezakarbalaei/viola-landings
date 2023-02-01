@@ -24,13 +24,9 @@ import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined
 import HeadsetMicOutlinedIcon from "@mui/icons-material/HeadsetMicOutlined";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import shadows from "@mui/material/styles/shadows";
-import Cookies from 'universal-cookie';
 import { ClickAwayListener } from '@mui/base'
 import Fade from '@mui/material/Fade';
 import useAuth from "../hooks/useAuth";
-import { useCookies } from 'react-cookie';
-import axios from "axios";
 import CircularProgress from '@mui/material/CircularProgress';
 
 
@@ -38,8 +34,8 @@ const drawerWidth = 240;
 const navItems = [
   // {name:'سوالات متداول',path:'/faq'},
   // {name:'راهنمای استفاده',path:'/guide'},
-  // { name: "تماس با ما", path: "contactUs" },
-  // { name: "درباره ما", path: "/aboutUs" },
+  { name: "تماس با ما", path: "contactUs" },
+  { name: "درباره ما", path: "/aboutUs" },
   // {name:'قوانین',path:'/privacyPolicy'},
   // {name:'وبلاگ',path:"/"},
   { name: "پشتیبانی", path: "/" },

@@ -38,6 +38,16 @@ const Otp = (props) => {
         });
     }
   };
+
+
+  const sendOtpAgain = async () => {
+    const res = await axios.post('http://sample.localhost/api/auth/send-code-again',{
+      secretToken : userTempInfo.token
+    })
+    setSeconds(60)
+  }
+
+
    useEffect(()=>{
     let myInterval = setInterval(() => {
             if (seconds > 0) {
@@ -106,7 +116,7 @@ const Otp = (props) => {
             
             
      { minutes === 0 && seconds === 0
-            ? <Button sx={{mt:4}} variant='contained' >درخواست مجدد رمز</Button>
+            ? <Button sx={{mt:4, background:'#99d98c'}} variant='contained' onClick={sendOtpAgain} >درخواست مجدد رمز</Button>
             :<Box sx={{mt:4}} className='otpTimer'> <p className='otpText'> {minutes}:{seconds < 10 ?  `0${seconds}` : seconds}</p></Box>
         }
             

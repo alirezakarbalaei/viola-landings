@@ -1,10 +1,6 @@
 import * as React from 'react';
 import PropTypes from 'prop-types';
-import Backdrop from '@mui/material/Backdrop';
-import Box from '@mui/material/Box';
-import Modal from '@mui/material/Modal';
-import Button from '@mui/material/Button';
-import Typography from '@mui/material/Typography';
+import {Backdrop, Box, Modal, Button, Typography, useTheme, useMediaQuery} from '@mui/material';
 // web.cjs is required for IE11 support
 import { useSpring, animated } from 'react-spring';
 import AuthLoginRegister from './AuthLoginRegister';
@@ -55,8 +51,11 @@ const style = {
 };
 
 export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, setOpen}) {
+  const currentBreakPoint = useTheme();
+    const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
   const {authenticated, authLvl} = useAuth()
   const [uploadWidth, setUploadWidth] = React.useState(true)
+
   React.useEffect(() => {
     if (authenticated === true){
      
@@ -78,11 +77,15 @@ export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, s
       >
         <Fade in={open} sx={{filter: open ? "blur(3px)" : "none"}} >
           <Box sx={style} style={{
+            display:'flex',
+            alignItems:'center',
+            justifyContent:'center',
         border:'none',
         borderRadius:'15px',
         boxShadow:'rgb(0 0 0 / 3%) 1px 1px 3px',
             opacity:'1',
-            width: uploadWidth ? '60%' : 'auto',
+            width: lessThanMd ? '95%' : '60%',
+            height:lessThanMd ? '70%' : '50%',
             display:'flex',justifyContent:'center'
           }}>
           {!authenticated && <AuthLoginRegister open={open} setOpen={setOpen} /> }

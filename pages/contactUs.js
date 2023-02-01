@@ -122,7 +122,7 @@ export default function ContactUs() {
                         display:'flex',
                         gap:'2px'
                       }}>
-                        <Image src="/assets/contactus/support.svg" width="24px" height='auto' alt="" />
+                        <Image layout="responsive" src="/assets/contactus/support.svg" width="24px" height='100%' alt="" />
                         <p>پشتیبانی</p>
                       </Box>
                       <Typography variant="p" color="text.primary" >۰۲۱ - ۶۶۵۳۵۵۴۱</Typography>
@@ -133,7 +133,7 @@ export default function ContactUs() {
                         display:'flex',
                         gap:'2px'
                       }}>
-                        <Image src="/assets/contactus/sms.svg" width="24px" height='auto' alt="" />
+                        <Image layout="responsive" src="/assets/contactus/sms.svg" width="100%" height='100%' alt="" />
                         <Typography variant='caption' >ایمیل</Typography>
                       </Box>
                       <Typography variant="p" color="text.primary" >info@viola.com</Typography>
@@ -144,7 +144,7 @@ export default function ContactUs() {
                         display:'flex',
                         gap:'2px'
                       }}>
-                        <Image src="/assets/contactus/location.svg" width="24px" height='auto' alt="" />
+                        <Image layout="responsive" src="/assets/contactus/location.svg" width="100%" height='100%' alt="" />
                         <Typography variant="caption" >آدرس</Typography>
                       </Box>
                       <Typography variant="p" color="text.primary" >خیابان سی تیر کوچه مدبر ساختمان ویولا</Typography>

@@ -15,21 +15,84 @@ import {
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ColorFulLogo from "../../public/assets/logo/colorful-logo.svg";
 import Link from "next/link";
-import DashboardSvg from "../../public/assets/userpanel/dashboard.svg";
-import DashboardIcon from "../../public/assets/userpanel/dashboard.svg";
-import ArrowBackIosIcon from "@mui/icons-material/ArrowForwardIos";
+import DashboardIcon from '@mui/icons-material/DashboardOutlined';
+import User from "../../public/assets/userpanel/user.svg";
+import Giftcard from "../../public/assets/userpanel/giftcard.svg";
+import Ticket from "../../public/assets/userpanel/ticket.svg";
+import Internationalpayment from "../../public/assets/userpanel/internationalpayment.svg";
+import Cryptoservices from "../../public/assets/userpanel/cryptoservices.svg";
+import Charge from "../../public/assets/userpanel/charge.svg";
+import Account from '@mui/icons-material/PersonOutlineOutlined';
+import Orders from '@mui/icons-material/AssignmentOutlined';
+import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
+import About from '@mui/icons-material/HelpCenterOutlined';
+import CustomPayment from '@mui/icons-material/DashboardCustomizeOutlined';
 
 const UserDashNav = () => {
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
 
   const [collapsed, setCollapsed] = useState(true);
-  const [subMenu, setSubMenu] = useState(false)
+
+  const menuList = [
+    {
+      menuname:'داشبورد',
+    submenu:false,
+    icon:<DashboardIcon />,
+    menuName:'',
+    subMenu:[
+      {
+        subMenuName:'مثال'
+      }
+    ]
+  },
+    {
+      menuname:'حساب کاربری',
+    submenu:false,
+    icon:<Account />,
+    menuName:'',
+    subMenu:[
+      {
+        subMenuName:'مثال'
+      }
+    ]
+  },
+    {
+    menuname:'سفارشات',
+    submenu:false,
+    icon:<Orders />,
+    menuName:'',
+    subMenu:[
+      {
+        subMenuName:'مثال'
+      }
+    ]
+  },
+    {
+    menuname:'پرداخت کاستوم',
+    submenu:false,
+    icon:<CustomPayment />,
+    menuName:'',
+    subMenu:[
+      {
+        subMenuName:'مثال'
+      }
+    ]
+  },
+    {
+      menuname:'درباره ویولا',
+    submenu:false,
+    icon:<About />,
+    menuName:'',
+    subMenu:[
+      {
+        subMenuName:'مثال'
+      }
+    ]
+  },
 
 
-  const handleCollapsed = () => {
-
-  }
+]
 
   const NavCollapser = ({ collapsed }) => {
     return collapsed ? (
@@ -85,23 +148,43 @@ const UserDashNav = () => {
     );
   };
 
-  const ViolaAccordion = ({ value }) => {
-   return ( <Accordion sx={{width:'100%',p:1}}>
-      <AccordionSummary expandIcon={<ExpandMoreIcon />}  sx={{
+  const ViolaAccordion = (props) => {
+
+    // const disableSubMenu = e => {
+    //   e.stopPropagation();
+    //   console.log(e.target.dataset.id)
+    // }
+
+   return ( <Accordion 
+        disableGutters={props.subMenu}
+    sx={{width:'100%',p:1}}>
+      <AccordionSummary   
+      //expandIcon={<ExpandMoreIcon />}
+      expanded={false}
+        sx={{
         '&.Mui-expanded': {
-          
-   }
-      }}  >
-        <Box sx={{ width: "100%", display: "flex", alignItems: "center", borderBottom:'none' }}>
-          <DashboardIcon />
-       <Typography variant="upnavText" mx={3}>
-            test
+   },
+   '&.Mui-selected': {
+        color:'red'
+      }
+      }} 
+      
+       >
+           <Box 
+        sx={{ width: "100%", display: "flex", alignItems: "center", borderBottom:'none' }}>
+          {props.icon}
+          {!props.collapsed
+            &&
+       <Typography variant="p" sx={{fontSize:'14px'}} mx={1}>
+            {props.menuname}
           </Typography>
+          }
         </Box>
       </AccordionSummary>
-      <AccordionDetails sx={{ background: "#F7F7F7", borderRadius: "10px" }}>
-        submenu test
-      </AccordionDetails>
+      {props.submenu
+            &&<AccordionDetails sx={{ background: "#F7F7F7", borderRadius: "10px" }}>
+        {/* {props.subMenuName} */}
+      </AccordionDetails>}
     </Accordion>
   )
 }
@@ -178,10 +261,11 @@ const UserDashNav = () => {
             minWidth:'160px',
           }}
         >
-          <ViolaAccordion />
-          <ViolaAccordion />
-          <ViolaAccordion />
-          <ViolaAccordion />
+        {
+          menuList.map((menuItem , i)=>(
+          <ViolaAccordion collapsed={collapsed} key={i} data-id={i} {...menuItem} />
+          ))
+        }      
         </Box>
       </Box>
     </Grid>

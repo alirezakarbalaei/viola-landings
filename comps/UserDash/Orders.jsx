@@ -20,10 +20,6 @@ function Orders() {
         height: "100%",
       }}
     >
-   
-
-   
-   
         {/* this is overlaped Box */}
         <Box
           sx={{

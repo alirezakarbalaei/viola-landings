@@ -1,4 +1,4 @@
-import {Grid, Typography, Container, useTheme, useMediaQuery} from "@mui/material";
+import {Grid, Typography, Container, useTheme, useMediaQuery, Box} from "@mui/material";
 import VideoSection from "../comps/VideoSection";
 import BasicCard from "../comps/violaObjects/BasicCard";
 import Cctus from '../public/assets/permissions/cctus.svg'
@@ -39,14 +39,18 @@ function AboutUs() {
         lg={6}
         py={2}
       >
-        <Image width={lessThanMid ? '300px' : '80%'} src="/assets/aboutus/illustration.svg" alt="" />
+      <Box sx={{position:'relative', width:'80%'}} >
+        <Image width='100%' height='100%' layout="responsive" src="/assets/aboutus/illustration.svg" alt="" />
+      </Box>
       </Grid>
-      <Grid item sx={{width: "100%",gap:'10px',display:'flex',flexDirection:'column',px:3 }} xs={12} sm={12} md={6} lg={6}>
+
+
+      <Grid item sx={{width: "100%",gap:'10px',display:'flex',flexDirection:'column',px:3 }} xs={12} sm={12} md={12} lg={12}>
       
       <VideoSection />
       
       </Grid>
-      <Grid item sx={{ width: "100%",gap:'10px',display:'flex',flexDirection:'column',px:3 }} xs={12} sm={12} md={6} lg={6}>
+      <Grid item sx={{ width: "100%",gap:'10px',display:'flex',flexDirection:'column',px:3 }} xs={12} sm={12} md={6} lg={12}>
           <Typography variant="h5" color="text.primary" sx={{my:3}} >معرفی ویولا </Typography>
           <Typography variant="p" color="text.primary" >
             اعتماد شما سرمایه ی ماست. شما می توانید در این ویدئو با تیم ویولا و نحوه ارائه خدمات ویولا بیشتر آشنا شوید. همه تلاش تیم ویولا ارائه خدماتی منصفانه در کمترین زمان کاری است. ما در این ویدئو قصد داریم شما را با مجموعه ویولا و نحوه ارائه خدمات ویولا بیشتر آشنا کنیم تا برای شما آرامش خاطر را مهیا کنیم و با شما هم مسیر باشیم.

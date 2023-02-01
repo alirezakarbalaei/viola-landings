@@ -52,7 +52,7 @@ export default function BasicCard({ children, title }) {
         <Box sx={{my:1}}>{children}</Box>
       </CardContent>
       </CardContent>
-      <Typography variant='cardHeader' sx={{ textAlign: "center", my: 5 }}>{title}</Typography>
+      <Typography variant='cardHeader' sx={{ textAlign: "center", my: 5 ,px:1}}>{title}</Typography>
     </Card>
     </Button>
   );
