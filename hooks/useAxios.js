@@ -38,7 +38,7 @@ const useAxios = (configObj) => {
         return () => controller.abort();
 
         // eslint-disable-next-line
-    },[reload])
+    },[response])
 
     return [response, error, loading, refetch];
 }

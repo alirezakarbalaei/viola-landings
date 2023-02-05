@@ -17,7 +17,8 @@ import {
   Popper,
   Avatar,
   useTheme,
-  useScrollTrigger
+  useScrollTrigger,
+  CircularProgress
 } from "@mui/material";
 import SearchOutlined from "@mui/icons-material/SearchOutlined";
 import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
@@ -27,7 +28,6 @@ import { useRouter } from "next/router";
 import { ClickAwayListener } from '@mui/base'
 import Fade from '@mui/material/Fade';
 import useAuth from "../hooks/useAuth";
-import CircularProgress from '@mui/material/CircularProgress';
 
 
 const drawerWidth = 240;

@@ -3,10 +3,12 @@ import { Box, Grid, Typography, Divider, Button } from "@mui/material";
 import {CircularProgress} from "@mui/material";
 import GiftCardsOrder from "../../context/GiftCardsOrder";
 import axios from "axios";
+import LoadingButton from '@mui/lab/LoadingButton';
+import ShoppingBasketOutlinedIcon from '@mui/icons-material/ShoppingBasketOutlined';
 
-const Invoice = ({handleAuthModal}) => {
+const Invoice = ({handleAuthModal,addToCartLoader}) => {
   const { giftCardsOrder, setGiftCardsOrder } = useContext(GiftCardsOrder)
-const [loading, setLoading] = useState(true)
+const [loading, setLoading] = useState(false)
 const [calculatedInvoice, setCalculatedInvoice] = useState({})
   
  useEffect(() => {
@@ -18,16 +20,15 @@ const [calculatedInvoice, setCalculatedInvoice] = useState({})
         "unit": giftCardsOrder.unit,
         "amount": giftCardsOrder.amount
       }).then(response => { 
+        setLoading(false)
     setCalculatedInvoice(response.data.data)
     })
     }
   }catch(err){
   
-  }finally {
-    setLoading(false)
   }
 
- },[giftCardsOrder,loading])
+ },[giftCardsOrder])
   return (
     <Grid
       item
@@ -71,19 +72,21 @@ const [calculatedInvoice, setCalculatedInvoice] = useState({})
       </Box> */}
       <Box sx={{ display: "flex", justifyContent: "space-between", fontWeight:'500' }} my={1} >
         <Typography variant="p">قیمت واحد ارزی</Typography>
-        {loading ? <CircularProgress color="primary"  />:
+        {loading ? <CircularProgress color="secondary"  />:
         <Typography variant="p">{calculatedInvoice.eachUnit}</Typography> 
          }
       </Box>
       <Box sx={{ display: "flex", justifyContent: "space-between", fontWeight:'500' }} my={1}>
         <Typography variant="p">معادل ریالی</Typography>
-        {loading ? <CircularProgress color="primary"  />:
+        {loading ? 
+        <CircularProgress color="secondary"  />
+        :
         <Typography variant="p">{calculatedInvoice.amount}</Typography> 
          }
       </Box>
       <Box sx={{ display: "flex", justifyContent: "space-between", fontWeight:'500' }} my={1} mb={3}>
         <Typography variant="p">زمان تحویل</Typography>
-        {loading ? <CircularProgress color="primary"  />:
+        {loading ? (<CircularProgress color="secondary"  />):
         <Typography variant="p">لحظه‌ای / فوری</Typography> 
          }
       </Box>
@@ -92,18 +95,22 @@ const [calculatedInvoice, setCalculatedInvoice] = useState({})
 
       <Box sx={{ display: "flex", justifyContent: "space-between", fontWeight:'500' }} my={1} mt={3}>
         <Typography variant="p">مبلغ نهایی</Typography>
-        {loading ? <CircularProgress color="primary"  />:
+        {loading ? <CircularProgress color="secondary"  />:
         <Typography variant="p">{calculatedInvoice.total}</Typography> 
          }
       </Box>
 
       <Box sx={{ width: "100%", display: "flex", justifyContent: "flex-end" }} my={2}>
-        <Button variant="contained" sx={{ background: "#FFC23D", color:'#3F3F3F', ':hover' : {
+        <LoadingButton variant="contained" 
+             loading={addToCartLoader}
+        loadingPosition="start"
+        startIcon={<ShoppingBasketOutlinedIcon />}
+        sx={{ background: "#FFC23D", color:'#3F3F3F', ':hover' : {
           background:'green',
           color:'#fff'
         } }} onClick={handleAuthModal} >
           ثبت و پرداخت
-        </Button>
+        </LoadingButton>
       </Box>
 </Box>
     </Grid>

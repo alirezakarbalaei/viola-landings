@@ -85,7 +85,7 @@ export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, s
         boxShadow:'rgb(0 0 0 / 3%) 1px 1px 3px',
             opacity:'1',
             width: lessThanMd ? '95%' : '60%',
-            height:lessThanMd ? '70%' : '50%',
+            
             display:'flex',justifyContent:'center'
           }}>
           {!authenticated && <AuthLoginRegister open={open} setOpen={setOpen} /> }

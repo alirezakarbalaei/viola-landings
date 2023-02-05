@@ -58,15 +58,17 @@ export const getStaticPaths = async () => {
 
 
 export default function Products({product}) {
-  const { authLvl, nationalCodeVerify } = useAuth()
+const {authenticated, authLvl, nationalCodeVerify} = useAuth()
 const {giftCardsOrder,setGiftCardsOrder} = useContext(GiftCardsOrder)
   // it's start of submit modal just for upload documents
   const [open, setOpen] = React.useState(false);
+  const [addToCartLoader, setAddToCartLoader] = useState(false)
   const handleAuthModal = () => {
     // here we understand that user submitted the national code and condition can send request for straight payment
     // and code in else section run when the national code is not registered and open the uploaddocuments component in modal with open state
     // here open state is for open and close uploadDocument modal dont attention to its public name because of isolations and props drilling
     if(nationalCodeVerify === 1){
+      setAddToCartLoader(true)
        axios.post('http://sample.localhost/api/product/addOrderRequest',{
         productName: giftCardsOrder.productName,
       countryName: giftCardsOrder.countryName,
@@ -76,12 +78,14 @@ const {giftCardsOrder,setGiftCardsOrder} = useContext(GiftCardsOrder)
       note: giftCardsOrder.note,
       body: giftCardsOrder.body
       }).then(response => {
-        console.log('ORDER ID: ')
+        console.log('ORDER ID: ',response.data.data.body.request.ID)
         axios.post('http://sample.localhost/api/product/complete/order',{
           orderResultId: response.data.data.body.request.ID,
-          gateway:'vandar'
+          gateway:'zibal'
         }).then((response) => {
-          console.log('vandar response: ', response)
+          setAddToCartLoader(false)
+          console.log('vandar response: ', response.data.action)
+          window.location.replace(response.data.action);
         })
       }).then(error => console.log('error logged when calling add order api: ', error))
     }else {
@@ -91,7 +95,6 @@ const {giftCardsOrder,setGiftCardsOrder} = useContext(GiftCardsOrder)
   const handleCloseAuthModa = () => setOpen(false);
 // it's end of submit modal
 
-const {authenticated} = useAuth()
 const currentRoute = useRouter()
   const [relatedProducts, setRelatedProducts] = useState(product.related_products)
   const [otherProducts, setOtherProducts] = useState(product.other_services)
@@ -121,27 +124,14 @@ const [unit, setUnit] = useState(null)
   useEffect(()=>{
     console.log('giftcards order: ', giftCardsOrder)
     console.log('nationalCodeVerify: ', nationalCodeVerify)
-  },[giftCardsOrder])
+  },[giftCardsOrder,authenticated,authLvl])
 
 
   return (
     <Container maxWidth="xl">
       <AuthModal open={open} setOpen={setOpen} handleAuthModal={handleAuthModal} handleCloseAuthModa={handleCloseAuthModa} /> {/*this modal will open when submit the product*/}
       {breadCrumbsCp && <BreadCrumbs currentRoute={currentRoute} product={product} />}
-     
-      <Box sx={{display:'flex',flexDirection:'row',alignItems:'center',gap:'7px'}} >
-      <Box sx={{width:'48px'}} >
-        <Image
-        height='100%'
-        width='100%'
-         layout='responsive'
-         src={productDetails.productLogo}
-         />
-      </Box>
-      <Typography variant="h1" sx={{color:'#8f00ff'}} >{productDetails.title}</Typography>
-      </Box>
-
-      <Grid
+     <Grid
         container
         sx={{
           flexDirection: {
@@ -150,10 +140,10 @@ const [unit, setUnit] = useState(null)
             md: "row",
             lg: "row",
           },
-          height:'fit-content'
+          height:'fit-content',
         }}
       >
-        {flagsCp && <Flags prices={prices} handlePrices={handlePrices}  />}
+        {flagsCp && <Flags prices={prices} handlePrices={handlePrices} productDetails={productDetails}  />}
         {rechargeFormCp && <RechargeForm />}
         <Illustration illustrationSrc={productDetails.illustration}  />
         
@@ -167,8 +157,8 @@ const [unit, setUnit] = useState(null)
         spacing={3}
         mb="100px"
       >
-        <ProductInvoice  />
-        <Invoice handleAuthModal={handleAuthModal}  />
+        <ProductInvoice />
+        <Invoice handleAuthModal={handleAuthModal} addToCartLoader={addToCartLoader} setAddToCartLoader={setAddToCartLoader} />
       </Grid>
       <RelatedProducts relatedProducts={relatedProducts} />
       <ProductDetail productDetails={productDetails}  />

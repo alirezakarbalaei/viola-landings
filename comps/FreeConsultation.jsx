@@ -11,23 +11,23 @@ function FreeConsultation() {
   const socialMedias = [
     {
       iconSrc: "/assets/socialMedias/telegram.svg",
-      href: "",
+      href: "https://telegram.org",
     },
     {
       iconSrc: "/assets/socialMedias/whatsapp.svg",
-      href: "",
+      href: "https://whatsapp.com",
     },
     {
       iconSrc: "/assets/socialMedias/instagram.svg",
-      href: "",
+      href: "https://instagram.com",
     },
     {
       iconSrc: "/assets/socialMedias/twitter.svg",
-      href: "",
+      href: "https://twitter.com",
     },
     {
       iconSrc: "/assets/socialMedias/linkdin.svg",
-      href: "",
+      href: "https://linkedin.com",
     },
   ];
 
@@ -71,6 +71,9 @@ function FreeConsultation() {
             justifyContent: "center",
           }}
         >
+         <a href="tel:02162805">
+            
+                  
           <Button
             variant="contained"
             sx={{
@@ -87,12 +90,16 @@ function FreeConsultation() {
           >
             مشاوره رایگان
           </Button>
-
+</a>
           <Box sx={{ display: "flex", flexDirection: "row",alignItems:'center', my:'60px' }}>
           {socialMedias.map( (socialMedia,index) => (
+            <a href={socialMedia.href} target='_blank' rel="external">
+            <Button>
             <Box sx={{width:lessThanMd ? '37px' : '30px',mx:lessThanMd ? '8px' : '21px'}} key={index} >
               <Image width='100%' height='100%' layout='responsive' src={socialMedia.iconSrc} alt="" />
             </Box>
+            </Button>
+            </a>
           ) )}
           </Box>
           <Typography variant="cardDetails" >

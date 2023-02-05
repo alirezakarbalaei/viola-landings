@@ -1,5 +1,5 @@
 import React, {useState, useEffect} from 'react'
-import { Container, Box, Button, Typography, Paper, useMediaQuery, useTheme } from '@mui/material';
+import { Container, Box, Button, Typography, Paper, useMediaQuery, useTheme, CircularProgress } from '@mui/material';
 import Link from 'next/link';
 import ViolaLogo from '../public/assets/logo/colorful-logo.svg'
 import OtpInput from "react-otp-input";
@@ -13,6 +13,9 @@ const Otp = (props) => {
   const [userTempInfo] = useLocalStorage('userTempInfo')
   const [otpCode, setOtpCode] = useState('')
   const [verification, setVerification] = useState('')
+ const [loading, setLoading] = useState(false)
+  
+
   const currentBreakPoint = useTheme();
   const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
   const router = useRouter()
@@ -25,6 +28,7 @@ const Otp = (props) => {
     setOtpCode(otpCode)
      const wordCounter = otpCode.split('');
      if (wordCounter.length === 4) {
+      setLoading(true)
     axios.post('http://sample.localhost/api/auth/token',{
     secretToken: userTempInfo.token,
     secret:otpCode
@@ -34,6 +38,7 @@ const Otp = (props) => {
   withCredentials:true
 }
 ).then(response => {
+  setLoading(false)
           router.push('/userpanel')
         });
     }
@@ -80,19 +85,23 @@ const Otp = (props) => {
       }}
     >
     
+        <Paper elevation={1} sx={{p:5,width:'100%', height:'fit-content', display:'flex', flexDirection:'column',alignItems:'center' ,justifyContent:'center'}} >
      <Box sx={{width:{xs:150, sm:150, md:200, lg:300}}} >
         <ViolaLogo />
         </Box>
         <Typography variant='h1' my={3} >
         ویولا، پرداخت آسان ارزی
         </Typography>
-        <Paper elevation={1} sx={{width:'100%', height:'fit-content', display:'flex', flexDirection:'column',alignItems:'center' ,justifyContent:'center'}} >
             <Typography variant='h2' my={3} >
              پسورد یک مرحله ای
             </Typography>
             <Typography variant='cardHeader' my={3} >
             لطفا کد 4 رقمی پیامک شده را وارد کنید
             </Typography>
+            {
+              loading ? 
+              <CircularProgress color='secondary' />
+                :
             <form style={{direction:'ltr',display:'flex', flexDirection:'column' , justifyContent:'center', alignItems:'center'}} >
             <OtpInput
             numInputs={4}
@@ -122,7 +131,8 @@ const Otp = (props) => {
             
             
             </form>
-            <Box sx={{position:'relative',zIndex:100,display:'flex', justifyContent:'center', alignItems:'center', gap:'10px', color:'#8F8F8F',my:'15px'}} >
+            }
+            {/* <Box sx={{position:'relative',zIndex:100,display:'flex', justifyContent:'center', alignItems:'center', gap:'10px', color:'#8F8F8F',my:'15px'}} >
             <Link href='/' >
               <Typography variant='subtitle' >ورود به حساب</Typography>
             </Link>
@@ -130,7 +140,7 @@ const Otp = (props) => {
             <Link href='/' >
               <Typography variant='subtitle' >پشتیبانی</Typography>
             </Link>
-            </Box>
+            </Box> */}
         </Paper>
     </Container>
   )

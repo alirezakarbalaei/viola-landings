@@ -69,23 +69,23 @@ function Footer() {
   const socialMedias = [
     {
       iconSrc: "/assets/socialMedias/telegram.svg",
-      href: "",
+      href: "https://telegram.org",
     },
     {
       iconSrc: "/assets/socialMedias/whatsapp.svg",
-      href: "",
+      href: "https://whatsapp.com",
     },
     {
       iconSrc: "/assets/socialMedias/instagram.svg",
-      href: "",
+      href: "https://instagram.com",
     },
     {
       iconSrc: "/assets/socialMedias/twitter.svg",
-      href: "",
+      href: "https://twitter.com",
     },
     {
       iconSrc: "/assets/socialMedias/linkdin.svg",
-      href: "",
+      href: "https://linkedin.com",
     },
   ];
 
@@ -198,6 +198,7 @@ function Footer() {
                 }}
               >
                 {socialMedias.map((socialMedia, index) => (
+                  <a href={socialMedia.href} target='_blank' rel="external" >
                   <Button key={index} sx={{ borderRadius: "10px" }}>
                     <Box
                       sx={{
@@ -209,6 +210,7 @@ function Footer() {
                       <img width="100%" src={socialMedia.iconSrc} alt="" />
                     </Box>
                   </Button>
+                  </a>
                 ))}
               </Stack>
               {/* end of social medias Stack */}
@@ -287,7 +289,7 @@ function Footer() {
                   },
                 }}
               >
-                <Typography variant="h1">{footerList.headerName}</Typography>
+                <Typography variant="h1" sx={{color:'#9e9e9e'}}>{footerList.headerName}</Typography>
                 {footerList.headerLinks.map((footerList, j) => (
                   <Link href={footerList.route} key={j}>
                     <ListItem

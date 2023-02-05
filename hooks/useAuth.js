@@ -22,6 +22,7 @@ const useAuth = () => {
    }
    const fetchAccountPopper = async () => {
     try{
+        setLoading(true)
                     const res = await axios.get('http://sample.localhost/api/panel/profile')
                     setAuthenticated(res.data.success)
                 }

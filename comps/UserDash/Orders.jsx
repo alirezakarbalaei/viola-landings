@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useContext} from "react";
 import {
   Grid,
   Box,
@@ -21,6 +21,7 @@ function Orders() {
       }}
     >
         {/* this is overlaped Box */}
+       
         <Box
           sx={{
             position:'absolute',
@@ -58,75 +59,10 @@ function Orders() {
           >
             <Typography variant="cardDetail">#1</Typography>
           </Box>
-          <Box
-            sx={{
-              width: "80px",
-              height: "80px",
-              background: "#555555",
-              border: "7px solid #FFC23D",
-              borderRadius:'100px',
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              ":nth-child(1)": {
-                borderRadius: "100px",
-              },
-            }}
-          >
-            <Typography variant="cardDetail">#2</Typography>
-          </Box>
-          <Box
-            sx={{
-              width: "80px",
-              height: "80px",
-              background: "#555555",
-              border: "7px solid #FFC23D",
-              borderRadius:'100px',
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              ":nth-child(1)": {
-                borderRadius: "100px",
-              },
-            }}
-          >
-            <Typography variant="cardDetail">#3</Typography>
-          </Box>
-          <Box
-            sx={{
-              width: "80px",
-              height: "80px",
-              background: "#555555",
-              border: "7px solid #FFC23D",
-              borderRadius:'100px',
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              ":nth-child(1)": {
-                borderRadius: "100px",
-              },
-            }}
-          >
-            <Typography variant="cardDetail">#4</Typography>
-          </Box>
-          <Box
-            sx={{
-              width: "80px",
-              height: "80px",
-              background: "#555555",
-              border: "7px solid #FFC23D",
-              borderRadius:'100px',
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              ":nth-child(1)": {
-                borderRadius: "100px",
-              },
-            }}
-          >
-            <Typography variant="cardDetail">#5</Typography>
-          </Box>
+
+
         </Box>
+    
         <Box sx={{ position:'relative',zIndex:1 , height:'100%',background:'#fefefe',border:'6px solid #FFC23D',borderRadius:'15px',p:2,
         boxShadow: '3px 3px 30px rgba(0, 0, 0, 0.2)'
         }} >

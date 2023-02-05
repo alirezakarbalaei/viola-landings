@@ -1,5 +1,5 @@
 import React, {useState, useEffect, useContext} from 'react'
-import { Container, Box, Button, Typography, Paper, useMediaQuery, useTheme } from '@mui/material';
+import { Container, Box, Button, Typography, Paper, useMediaQuery, useTheme, CircularProgress } from '@mui/material';
 import Link from 'next/link';
 import ViolaLogo from '../../public/assets/logo/colorful-logo.svg'
 import OtpInput from "react-otp-input";
@@ -26,16 +26,20 @@ const AuthLoginRegister = (props) => {
     const {initialMinute = 0,initialSeconds = 60} = props;
     const [ minutes, setMinutes ] = useState(initialMinute);
     const [seconds, setSeconds ] =  useState(initialSeconds);
+    const [otpLoader, setOtpLoader] = useState(false)
+    const [registerLoader, setRegisterLoader] = useState(false)
   
     const otpHandler = (otpCode) => {
       setOtpCode(otpCode)
        const wordCounter = otpCode.split('');
        if (wordCounter.length === 4) {
+    setOtpLoader(true)
       axios.post('http://sample.localhost/api/auth/token',{
       secretToken: userTempInfo.token,
       secret:otpCode
   }
   ).then(response => {
+    setOtpLoader(false)
     if(response.data.success === true && response.data.phoneVerify === true){
       props.setOpen(false)
     }
@@ -43,7 +47,7 @@ const AuthLoginRegister = (props) => {
       }
     };
   
-    const phoneVerificationHandle = async (phoneNumber) => {
+    const phoneVerificationHandle = (phoneNumber) => {
       setPhoneNumber(phoneNumber);
       const wordCounter = phoneNumber.split("");
       if(wordCounter[0] == 0){
@@ -57,12 +61,15 @@ const AuthLoginRegister = (props) => {
         }); 
       }
       if (wordCounter.length === 10) {
-        const res = await axios.post(`http://sample.localhost/api/auth/register`,{
+        setRegisterLoader(true)
+          axios.post(`http://sample.localhost/api/auth/register`,{
           phone: phoneNumber,
           country_code:countryCode
+        }).then(res => {
+          setRegisterLoader(false)
+          setUserTempInfo({token:res.data.secret,phone:res.data.phone})
+              setOtpPage(true) 
         })
-        setUserTempInfo({token:res.data.secret,phone:res.data.phone})
-            setOtpPage(true) 
           
       }
     };
@@ -127,6 +134,9 @@ const AuthLoginRegister = (props) => {
            کد 4 رقمی پیامک شده را وارد کنید
         </Typography>
         <form style={{direction:'ltr',display:'flex', flexDirection:'column' , justifyContent:'center', alignItems:'center'}} >
+           {otpLoader ?
+          <CircularProgress color='secondary'  />
+           :
             <OtpInput
             numInputs={4}
               value={otpCode}
@@ -146,6 +156,7 @@ const AuthLoginRegister = (props) => {
             shouldAutoFocus={true}
               isInputNum={true}
              />
+           }
             
             
      { minutes === 0 && seconds === 0
@@ -181,6 +192,10 @@ const AuthLoginRegister = (props) => {
             جهت ورود و یا ثبت نام شماره تماس خود را وارد کنید.
             </Typography>
             <form style={{direction:'ltr',display:'flex', flexDirection:'column' , justifyContent:'center', alignItems:'center', margin:'15px auto'}} >
+          
+            {registerLoader ?
+            <CircularProgress color='secondary' />
+              :
             <Box sx={{position:'relative',display:'flex',alignItems:'center'}} >
             <Box sx={{position:'absolute',right:'-35px',top:1/2,display:'flex',flexDirection:'column'}} >
             <Typography variant='p' sx={{fontWeight:500}} >+98</Typography>
@@ -209,6 +224,7 @@ const AuthLoginRegister = (props) => {
               isInputNum={true}
             />
             </Box>
+            }
             </form>
         </Box>
     </Box>}

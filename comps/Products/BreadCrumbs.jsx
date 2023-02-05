@@ -14,9 +14,8 @@ export default function BreadCrumbs({ currentRoute, product, categoryPage }) {
     <div
       role="presentation"
       onClick={handleClick}
-      style={{ marginBottom: "20px" }}
     >
-      <Breadcrumbs aria-label="breadcrumb">
+      <Breadcrumbs aria-label="breadcrumb" sx={{fontSize:'12px'}}>
         {/* <Link href='/'>خانه</Link> */}
         {currentRoutes.map((route, i) => (
           <Link key={i} href={`${route == 'products' ? '' : '/products'}/${route}`}>

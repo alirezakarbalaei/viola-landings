@@ -150,12 +150,11 @@ const UserDashNav = () => {
 
   const ViolaAccordion = (props) => {
 
-    // const disableSubMenu = e => {
-    //   e.stopPropagation();
-    //   console.log(e.target.dataset.id)
-    // }
+   
 
    return ( <Accordion 
+  //  data-id= {props.menuId}
+  //  onClick={getMenuId}
         disableGutters={props.subMenu}
     sx={{width:'100%',p:1}}>
       <AccordionSummary   
@@ -187,6 +186,11 @@ const UserDashNav = () => {
       </AccordionDetails>}
     </Accordion>
   )
+}
+
+const getMenuId = e => {
+
+  console.log(';: ',e.target)
 }
 
   return (
@@ -263,7 +267,7 @@ const UserDashNav = () => {
         >
         {
           menuList.map((menuItem , i)=>(
-          <ViolaAccordion collapsed={collapsed} key={i} data-id={i} {...menuItem} />
+          <ViolaAccordion data-test={menuItem} onClick={(e) => getMenuId(e)} collapsed={collapsed} key={i} menuId={i} {...menuItem} />
           ))
         }      
         </Box>

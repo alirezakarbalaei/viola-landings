@@ -11,14 +11,15 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation } from 'swiper'
+import { Navigation,Pagination } from 'swiper'
 import "swiper/css/navigation";
-// import "swiper/css";
+import 'swiper/css/pagination';
+import "swiper/css";
 import Image from "next/image";
 import GiftCardsOrder from '../../context/GiftCardsOrder'
 
 
-const Flags = ({ prices, handlePrices }) => {
+const Flags = ({ prices, handlePrices, productDetails }) => {
   const { giftCardsOrder, setGiftCardsOrder} = useContext(GiftCardsOrder)
   const [selected, setSelected] = useState(0);
   const [flag, setFlag] = useState(prices[0].countryCode); // this is country code
@@ -35,7 +36,18 @@ setGiftCardsOrder({...giftCardsOrder,countryName:countryName,amount:null})
   },[flag,countryName])
 
   return (
-    <Grid item xs={12} sm={12} md={6} lg={6} py={2} >
+    <Grid item xs={12} sm={12} md={6} lg={6} py={2} sx={{display:'flex',flexDirection:'column',gap:'15px',justifyContent:"center"}} >
+    <Box sx={{display:'flex',flexDirection:'row',alignItems:'center',gap:'7px'}} >
+      <Box sx={{width:'48px'}} >
+        <Image
+        height='100%'
+        width='100%'
+         layout='responsive'
+         src={productDetails.productLogo}
+         />
+      </Box>
+      <Typography variant="h1" sx={{color:'#8f00ff'}} >{productDetails.title}</Typography>
+      </Box>
       <Typography variant="h1" mb={3}>
         لوکیشن را انتخاب کنید
       </Typography>
@@ -44,9 +56,10 @@ setGiftCardsOrder({...giftCardsOrder,countryName:countryName,amount:null})
         // i should write this condition because swiper loop true had bug on single index arrays and rendered multiple items
         loop={prices.length > 3 ? true : false}
         slidesPerView={lessThanMd ? 2 : 4}
-        navigation
-        modules={[Navigation]}
-      >
+        pagination={{ clickable: true }}
+        modules={[Pagination]}
+        style={{paddingBottom:'45px'}}
+       >
         <ToggleButtonGroup value={flag} exclusive>
           {prices.map((price, i) => (
             <SwiperSlide

@@ -15,7 +15,9 @@ import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import CurrencyPoundIcon from "@mui/icons-material/CurrencyPound";
 import CurrencyLiraIcon from '@mui/icons-material/CurrencyLira';
 import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation,Pagination } from 'swiper'
 import "swiper/css";
+import 'swiper/css/pagination'
 import GiftCardsOrder from "../../context/GiftCardsOrder";
 
 export default function GiftcardPrices({ unit }) {
@@ -31,8 +33,6 @@ const [selected, setSelected] = useState(0)
     setGiftCardsOrder({...giftCardsOrder,amount:price,unit:unit})
   }
 
-
-
   return (
     <Grid item xs={12} sm={12} md={12} lg={12} mb={8}>
       <Typography variant="h1" mb={3}>
@@ -40,10 +40,11 @@ const [selected, setSelected] = useState(0)
       </Typography>
       <Swiper
         spaceBetween={100}
-        style={{width:'100%',padding:'10px'}}
+        style={{width:'100%',paddingBottom:'55px'}}
         loop={false}
         slidesPerView={lessThanMd? 2: 4}
-        navigation={true}
+        pagination={{ clickable: true }}
+        modules={[Pagination]}
         className="giftCardPriceSwiperContainer"
       >
    

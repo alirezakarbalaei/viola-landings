@@ -258,11 +258,19 @@ const CardNumber = ({activeStep, nextStep}) => {
       setShowSheba(true)
       setCompletePurchase(true)
       setLoading(false)
+      console.log('card details: ',response)
     }).then(error => console.log('this is cardNumber error: ',error))
   }
 
   const paymentHandler = async () => {
-    console.log('im payment handler')
+    setLoading(true)
+    axios.post('http://sample.localhost/api/product/complete/order',{
+      orderResultId:'12',
+      gateway:'candar'
+    }).then((response) => {
+      setLoading(false)
+      console.log('complete order response: ', response)
+    })
   }
 
   return (

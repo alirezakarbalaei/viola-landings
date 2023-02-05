@@ -66,9 +66,9 @@ const ProductComments = () => {
 
 
   return (
-    <Grid container >
+    <Grid container mb={5} >
       {dummyComments.map((comment, i ) => (
-      <Grid item xs={12} sm={12} md={12} lg={12} mt={5}  key={i} >
+      <Grid item xs={12} sm={12} md={12} lg={12} mt={5}  key={i} sx={{    boxShadow: "3px 3px 10px rgba(0, 0, 0, 0.1)",p:2,borderRadius:'10px'}} >
         <Box sx={{display:'flex',flexDirection:'row',alignItems:'center',gap:'20px',width:'100%'}}>
         <Avatar sx={{width:56, height:56}} {...stringAvatar('علی قدیمی')} />
             <Typography variant='h1'>{comment.userName}</Typography>
@@ -90,7 +90,7 @@ export default ProductComments
 
 export const SubComment = ({subKey, userName, date, body}) => {
   return (
-    <Grid item xs={12} sm={12} md={12} lg={12} key={subKey} sx={{width:'80%',ml:7, mt:2}} >
+    <Grid item xs={12} sm={12} md={12} lg={12} key={subKey} sx={{width:'80%',ml:7, mt:2, background:'#eee',borderRadius:'10px',p:2, boxShadow: "3px 3px 10px rgba(0, 0, 0, 0.1)",}} >
          <Box sx={{display:'flex',flexDirection:'row',alignItems:'center',gap:'20px',width:'100%'}}>
         <Avatar sx={{width:56, height:56}} {...stringAvatar('علی قدیمی')} />
             <Typography variant='h1'>{userName}</Typography>

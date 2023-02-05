@@ -8,6 +8,7 @@ import {
   Paper,
   useMediaQuery,
   useTheme,
+  CircularProgress,
 } from "@mui/material";
 import Link from "next/link";
 import ViolaLogo from "../public/assets/logo/colorful-logo.svg";
@@ -27,6 +28,7 @@ const Auth = () => {
   const [countryCode, setCountryCode] = useState("+98");
   const currentBreakPoint = useTheme();
   const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
+ const [loading, setLoading] = useState(false)
 
 
   const phoneVerificationHandle =  (phoneNumber) => {
@@ -43,10 +45,12 @@ const Auth = () => {
       }); 
     }
     if (wordCounter.length === 10) {
+      setLoading(true)
    axios.post('http://sample.localhost/api/auth/register',{
     phone: phoneNumber,
     country_code:countryCode
 }).then(response => {
+  setLoading(false)
           setUserTempInfo({token:response.data.secret,phone:response.data.phone})
     router.push('/otp')
         }).catch(error => alert(error))
@@ -58,13 +62,15 @@ const Auth = () => {
       maxWidth="lg"
       sx={{
         my: "70px",
-        height: "100vh",
+        height: "70vh",
         display: "flex",
         gap: "20px",
         flexDirection: "column",
         alignItems: "center",
+        justifyContent:'center'
       }}
     >
+        <Paper elevation={1} sx={{p:5,width:'100%', height:'fit-content', display:'flex', flexDirection:'column',alignItems:'center' ,justifyContent:'center'}} >
       <Box sx={{ width: { xs: 150, sm: 150, md: 200, lg: 300 } }}>
         <ViolaLogo />
       </Box>
@@ -96,6 +102,9 @@ const Auth = () => {
             margin: "15px auto",
           }}
         >
+        {loading? 
+        <CircularProgress color="secondary" />
+          :
           <Box
             sx={{ position: "relative", display: "flex", alignItems: "center" }}
           >
@@ -134,6 +143,7 @@ const Auth = () => {
               isInputNum={true}
             />
           </Box>
+        }
           {/* <Button
             variant="contained"
             sx={{
@@ -151,6 +161,7 @@ const Auth = () => {
         </form>
         
       </Box>
+      </Paper>
     </Container>
   );
 };
