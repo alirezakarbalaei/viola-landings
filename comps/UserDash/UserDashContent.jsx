@@ -27,14 +27,17 @@ const UserDashContent = () => {
     <Grid
       item
       sx={{
+        position:'relative',
         display: "flex",
+        background:'red',
+        border:'3px solid red',
         flexDirection: "column",
         flexGrow: 2,
         width: "calc(100% - 60px)",
         left:lessThanMd ? '60px' : '0',
         background: "#ffffff",
-        height: "100vh",
-        mx: 3,
+        height: "100%",
+        m: 1,
         p: 4,
         borderRadius: "15px",
         boxShadow: "3px 3px 30px rgba(0, 0, 0, 0.1)",

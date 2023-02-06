@@ -50,6 +50,7 @@ const Auth = () => {
     phone: phoneNumber,
     country_code:countryCode
 }).then(response => {
+  console.log(response)
   setLoading(false)
           setUserTempInfo({token:response.data.secret,phone:response.data.phone})
     router.push('/otp')
