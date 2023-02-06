@@ -16,14 +16,10 @@ function Orders() {
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   const [openOrder, setOpenOrder] = useState(false)
   const [orderId, setOrderId] = useState(0)
-  const [orderCollapser, setOrderCollapser] = useState(false)
 
   const orderSelector = (id,e) => {
       setOrderId(id)
-      if(id == orderId) {
         setOpenOrder(!openOrder)
-        setOrderCollapser(!orderCollapser)
-      }
   }
 
   const [orders, isError, isLoading] = useAxios({
@@ -100,7 +96,7 @@ function Orders() {
                 borderRadius: "8px",
                 background: "#646464",
                 width: "100%",
-                height: orderCollapser ? "80vh": '80px',
+                height: openOrder && orderId === order.ID ? "80vh": '80px',
                 borderRadius: "15px",
               }}
             >
