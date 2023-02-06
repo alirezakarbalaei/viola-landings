@@ -14,6 +14,14 @@ import useAxios from "../../hooks/useAxios";
 function Orders() {
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
+  const [openOrder, setOpenOrder] = useState(false)
+  const [orderId, setOrderId] = useState(0)
+
+  const orderSelector = (id,e) => {
+    setOrderId(id)
+    setOpenOrder(!openOrder)
+
+  }
 
   const [orders, isError, isLoading] = useAxios({
     url: "/panel/orders/pending",
@@ -43,13 +51,12 @@ function Orders() {
       {/* boxes container */}
       <Box
         sx={{
-          position: "absolute",
+          position: "relative",
           zIndex: "1",
           top: "15px",
-          left: "-70px",
           display: "flex",
           flexDirection: "column",
-          alignItems: "flex-end",
+          alignItems: "center",
           width: "100%",
           overflowY: "auto",
           direction: "rtl",
@@ -60,12 +67,13 @@ function Orders() {
           boxShadow: "3px 3px 30px rgba(0, 0, 0, 0.1)",
           borderRadius: "15px",
           background: "#fefefe",
-          py: 5,
+          py: 1,
         }}
       >
         {orders.data.data.map((order, i) => (
           //design container for box and box detail
           <Box
+          key={i}
             sx={{
               position: "relative",
               width: "100%",
@@ -73,39 +81,76 @@ function Orders() {
               display: "flex",
               justifyContent: "center",
               color: "#fff",
+              cursor: "pointer",
+              transition:'1s'
             }}
           >
             {/* this is detail box */}
             <Box
               sx={{
                 position: "relative",
-                display:'flex',
-                justifyContent:'center',
-                alignItems:'center',
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
                 right: "50px",
                 zIndex: "-1px",
                 borderRadius: "8px",
                 background: "#646464",
                 width: "100%",
-                minHeight: "80px",
+                height: openOrder ? "80vh": '80px',
                 borderRadius: "15px",
               }}
             >
-            {/* excerpt design container */}
-            <Box sx={{display:'flex',justifyContent:'space-between',width:'80%'}} >
-              <Typography variant="cardDetail" >estgserryy</Typography>
-              <Typography variant="cardDetail" >estgserryy</Typography>
-              <Typography variant="cardDetail" >estgserryy</Typography>
-            </Box>
+              {/* excerpt design container */}
+         {  openOrder && orderId === order.ID ?
+
+          <Box
+                sx={{
+                  position: "absolute",
+                  zIndex: 1,
+                  height: "100%",
+                  width:'100%',
+                  background: "#fefefe",
+                  border: "6px solid #FFC23D",
+                  borderRadius: "15px",
+                  p: 2,
+                  boxShadow: "3px 3px 30px rgba(0, 0, 0, 0.2)",
+                }}
+              >
+                <Message body="dsgsdg" direction="right" color="dark" />
+                <Message body="sdfghdfghdd" direction="left" color="gray" />
+                <Message
+                  body="tfgujd wrter  ret erty e tyetety  ety"
+                  direction="right"
+                  color="dark"
+                />
+              </Box>
+          :
+            <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  width: "80%",
+                }}
+              >
+                <Typography variant="cardDetail">{order.created}</Typography>
+                <Typography variant="cardDetail">{order.unit_price}</Typography>
+                <Typography variant="cardDetail">{order.productName}</Typography>
+              </Box>
+
+              //see order and consultation message box 
+            
+            }
             </Box>
 
-            {/* order box */}
+            {/* order numberbox  */}
             <Box
               sx={{
                 position: "relative",
                 zIndex: 1,
                 width: "80px",
                 minHeight: "80px",
+                maxHeight: "80px",
                 background: "#555555",
                 border: "7px solid #FFC23D",
                 borderRadius: "50%",
@@ -116,20 +161,14 @@ function Orders() {
                   borderRadius: "8px",
                 },
               }}
+              data-orderindex = {order.ID}
+              onClick={(e) => orderSelector(order.ID,e)}
             >
               <Typography variant="cardDetail">#{i + 1}</Typography>
             </Box>
           </Box>
         ))}
       </Box>
-
-      {/* <Box sx={{ position:'relative',zIndex:1 , height:'100%',background:'#fefefe',border:'6px solid #FFC23D',borderRadius:'15px',p:2,
-        boxShadow: '3px 3px 30px rgba(0, 0, 0, 0.2)'
-        }} >
-                  <Message body='dsgsdg' direction='right' color='dark' />
-                  <Message body='sdfghdfghdd' direction='left' color='gray' />
-                  <Message body='tfgujd wrter  ret erty e tyetety  ety' direction='right' color='dark' />
-        </Box> */}
     </Box>
   );
 }

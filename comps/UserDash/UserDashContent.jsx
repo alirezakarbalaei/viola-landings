@@ -100,7 +100,7 @@ const UserDashContent = () => {
         </Box>
       </Box>
       
-      <Box sx={{display:"flex", justifyContent:'center',width:'100%'}}  mt={5} >
+      <Box sx={{position:'relative',display:"flex", justifyContent:'center',width:'100%'}}  mt={2} >
 <Orders />
       </Box>
 
