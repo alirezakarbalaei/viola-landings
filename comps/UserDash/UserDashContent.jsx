@@ -52,7 +52,7 @@ const UserDashContent = () => {
           gap: "20px",
         }}
       >
-        <Box
+        {/* <Box
           sx={{
             display:'flex',
             justifyContent:'space-between',
@@ -81,7 +81,7 @@ const UserDashContent = () => {
             src='/assets/logo/uaed-logo.svg'
             />
           </Box>
-        </Box>
+        </Box> */}
         <Box
           sx={{
             display:'flex',
