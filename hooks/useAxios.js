@@ -1,46 +1,21 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import axios from 'axios';
 
-const useAxios = (configObj) => {
-    const {
-        axiosInstance,
-        method,
-        url,
-        requestConfig = {}
-    } = configObj;
 
-    const [response, setResponse] = useState([]);
-    const [error, setError] = useState('');
-    const [loading, setLoading] = useState(true);
-    const [reload, setReload] = useState(0);
-
-    const refetch = () => setReload(prev => prev + 1);
-
+const useAxios = (configParams) => {
+    axios.defaults.baseURL = 'http://sample.localhost/api'
+    const [res, setRes] = useState('')
+    const [err, setErr] = useState('')
+    const [loading, setLoading] = useState(true)
     useEffect(() => {
-        const controller = new AbortController();
-
-        const fetchData = async () => {
-            try {
-                const res = await axiosInstance[method.toLowerCase()](url, {
-                    ...requestConfig,
-                    signal: controller.signal
-                })
-                setResponse(res.data)
-            } catch(err) {
-                setError(err.message)
-            } finally {
-                setLoading(false)
-            }
-        }
-
-        fetchData();
-
-        // useEffect cleanup function
-        return () => controller.abort();
-
-        // eslint-disable-next-line
-    },[response])
-
-    return [response, error, loading, refetch];
+       fetchDataUsingAxios(configParams);
+    },[])
+    const fetchDataUsingAxios = async () => {
+        await axios.request(configParams)
+        .then(res => setRes(res))
+        .catch(err => setErr(err))
+        .finally(() => setLoading(false))
+    }
+    return [res, err, loading];
 }
-
 export default useAxios;

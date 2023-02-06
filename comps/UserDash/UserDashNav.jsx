@@ -155,11 +155,11 @@ const UserDashNav = () => {
    return ( <Accordion 
   //  data-id= {props.menuId}
   //  onClick={getMenuId}
-        disableGutters={props.subMenu}
+        disableGutters={props.submenu}
     sx={{width:'100%',p:1}}>
       <AccordionSummary   
       //expandIcon={<ExpandMoreIcon />}
-      expanded={false}
+      expanded='false'
         sx={{
         '&.Mui-expanded': {
    },

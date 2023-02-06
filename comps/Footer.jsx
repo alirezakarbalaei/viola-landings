@@ -197,9 +197,9 @@ function Footer() {
                   alignItems: "center",
                 }}
               >
-                {socialMedias.map((socialMedia, index) => (
-                  <a href={socialMedia.href} target='_blank' rel="external" >
-                  <Button key={index} sx={{ borderRadius: "10px" }}>
+                {socialMedias.map((socialMedia, i) => (
+                  <a key={i} href={socialMedia.href} target='_blank' rel="external" >
+                  <Button sx={{ borderRadius: "10px" }}>
                     <Box
                       sx={{
                         width: lessThanMd ? "25px" : "28px",

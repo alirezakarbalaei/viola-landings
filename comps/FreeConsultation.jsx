@@ -92,10 +92,10 @@ function FreeConsultation() {
           </Button>
 </a>
           <Box sx={{ display: "flex", flexDirection: "row",alignItems:'center', my:'60px' }}>
-          {socialMedias.map( (socialMedia,index) => (
-            <a href={socialMedia.href} target='_blank' rel="external">
+          {socialMedias.map( (socialMedia,i) => (
+            <a key={i} href={socialMedia.href} target='_blank' rel="external">
             <Button>
-            <Box sx={{width:lessThanMd ? '37px' : '30px',mx:lessThanMd ? '8px' : '21px'}} key={index} >
+            <Box sx={{width:lessThanMd ? '37px' : '30px',mx:lessThanMd ? '8px' : '21px'}} >
               <Image width='100%' height='100%' layout='responsive' src={socialMedia.iconSrc} alt="" />
             </Box>
             </Button>

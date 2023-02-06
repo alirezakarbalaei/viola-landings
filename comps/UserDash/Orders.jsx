@@ -1,4 +1,4 @@
-import React, {useContext} from "react";
+import React, {useContext,useState, useEffect} from "react";
 import {
   Grid,
   Box,
@@ -8,11 +8,28 @@ import {
   Button,
 } from "@mui/material";
 import Message from './Message'
+import useAxios from "../../hooks/useAxios";
 
 function Orders() {
     let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
+
+  const [data, setData] = useState(null);
+  const [orders, isError, isLoading] = useAxios({
+        url: '/panel/orders/pending',
+        method: 'get',
+        body: {},
+        headers: {}
+  });
+
+  useEffect(() => {
+    if(orders && orders.data) setData(orders.data)
+    console.log('data is: ', data)
+ }, [orders]);
+
+
   return (
+    
     <Box
       sx={{
         position:'relative',
@@ -21,7 +38,6 @@ function Orders() {
       }}
     >
         {/* this is overlaped Box */}
-       
         <Box
           sx={{
             position:'absolute',
@@ -52,7 +68,7 @@ function Orders() {
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
-              ":nth-child(1)": {
+              ":nth-of-type(1)": {
                 borderRadius: "8px",
               },
             }}
