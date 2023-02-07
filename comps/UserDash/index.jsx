@@ -5,8 +5,8 @@ import { Box, Container, Grid,
   useTheme
 } from '@mui/material'
 import UserDashContent from "./UserDashContent"
-import axios from 'axios';
 import UserTickets from '../../context/UserTickets';
+
 
 
 
@@ -16,7 +16,6 @@ export default function index() {
   const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   const lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
  
-
   return (
    
       // show the main dashboard if fakeDashboard props declared false

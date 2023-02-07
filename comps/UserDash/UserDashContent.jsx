@@ -29,8 +29,6 @@ const UserDashContent = () => {
       sx={{
         position:'relative',
         display: "flex",
-        background:'red',
-        border:'3px solid red',
         flexDirection: "column",
         flexGrow: 2,
         width: "calc(100% - 60px)",

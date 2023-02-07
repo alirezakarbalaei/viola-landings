@@ -7,33 +7,69 @@ import {
   useTheme,
   Button,
   CircularProgress,
+  TextField,
+  OutlinedInput
 } from "@mui/material";
 import Message from "./Message";
+import OrderMessage from "./Message/orderMessage";
+import AuthMessage from "./Message/authMessage";
 import useAxios from "../../hooks/useAxios";
+import SendIcon from "@mui/icons-material/Send";
+
+import IconButton from "@mui/material/IconButton";
+import InputAdornment from "@mui/material/InputAdornment";
+import axios from "axios";
+
 
 function Orders() {
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
-  const [openOrder, setOpenOrder] = useState(false)
-  const [orderId, setOrderId] = useState(0)
 
-  const orderSelector = (id,e) => {
-      setOrderId(id)
-        setOpenOrder(!openOrder)
-  }
+  const [showPassword, setShowPassword] = React.useState(false);
+const [orderDetails, setOrderDetails] = useState({})
+
+
+  // openOrder used for unique open close in map function
+  const [openOrder, setOpenOrder] = useState(false);
+
+  //order id get order ID from api and set
+  const [orderId, setOrderId] = useState(0);
+
+  // open and close orders with this logic:
+  // here i got the Order ID from api and store it in orderId state instead of open order
+  // that is a boolean value works unique with consition on map function in ui for open and close specific elements
+  // if after click orderId value(product ID) was true and openOrder toggle was true and each of them was equal to straight retrived orderId
+  // in map function then you can toggle the specific order (open and close with click)
+  const orderSelector = async (id, e) => {
+  
+    
+    setOrderId(id);
+    setOpenOrder(!openOrder);
+    // below condition executes when a specific order is open and you want when click on another order
+    // prev order get closed and new clicked order toggle correctlly
+    if (orderId != id) {
+      setOpenOrder(true);
+    }
+    const res = await axios.get(`http://sample.localhost/api/panel/order/${id}`)
+    setOrderDetails(res.data.data)
+  };
 
   const [orders, isError, isLoading] = useAxios({
-    url: "/panel/orders/pending",
+    url: "/panel/orders",
     method: "get",
     body: {},
     headers: {},
   });
 
+  //bellow code is fetchingg each order details
+  
+
   useEffect(() => {
     if (orders && orders.data) {
       console.log("data is: ", orders.data.data);
     }
-  }, [orders]);
+    console.log('orderDetails: ', orderDetails.messages)
+  }, [orders, orderDetails]);
 
   return isLoading ? (
     <CircularProgress color="secondary" />
@@ -70,9 +106,9 @@ function Orders() {
         }}
       >
         {orders.data.data.map((order, i) => (
-          //design container for box and box detail
+          //design container for box and box detail every single row
           <Box
-          key={i}
+            key={i}
             sx={{
               position: "relative",
               width: "100%",
@@ -81,13 +117,15 @@ function Orders() {
               justifyContent: "center",
               color: "#fff",
               cursor: "pointer",
-              transition:'1s'
             }}
+            data-orderindex={order.ID}
+            onClick={(e) => orderSelector(order.ID, e)}
           >
-            {/* this is detail box */}
+            {/* row container for implementing positions and z-indexes */}
             <Box
               sx={{
                 position: "relative",
+                overflow: "hidden",
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "center",
@@ -96,50 +134,82 @@ function Orders() {
                 borderRadius: "8px",
                 background: "#646464",
                 width: "100%",
-                height: openOrder && orderId === order.ID ? "80vh": '80px',
+                height: openOrder && orderId === order.ID ? "fit-content" : "80px",
                 borderRadius: "15px",
+                transition: "1s",
+                ":hover": {
+                  background: "purple",
+                },
               }}
             >
-              {/* excerpt design container */}
-         {  openOrder && orderId === order.ID ?
+              {openOrder && orderId === order.ID ? (
+                // this is opened order ticket box
+                <Box
+                  sx={{
+                    position: "relative",
+                    overflowY: "scroll",
+                    zIndex: 1,
+                    maxHeight: "100%",
+                    width: "100%",
+                    background: "#fefefe",
+                    border: "6px solid #FFC23D",
+                    borderRadius: "15px",
+                    boxShadow: "3px 3px 30px rgba(0, 0, 0, 0.2)",
+                    m:1,
+                    transition:'1s',
+                    direction:'ltr'
+                  }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                  }}
+                >
+                <Box sx={{width:'100%',height:'30px',color:'#333',p:4,display:'flex',justifyContent:'center', alignItems:'center'}} >{order.productName}</Box>
+                <OrderMessage  order={order} direction="right" color="dark" />
+                <AuthMessage order={order} direction="left" color="gray" />
 
-          <Box
-                sx={{
-                  position: "absolute",
-                  zIndex: 1,
-                  height: "100%",
-                  width:'100%',
-                  background: "#fefefe",
-                  border: "6px solid #FFC23D",
-                  borderRadius: "15px",
-                  p: 2,
-                  boxShadow: "3px 3px 30px rgba(0, 0, 0, 0.2)",
-                }}
-              >
-                <Message body="dsgsdg" direction="right" color="dark" />
-                <Message body="sdfghdfghdd" direction="left" color="gray" />
-                <Message
-                  body="tfgujd wrter  ret erty e tyetety  ety"
-                  direction="right"
-                  color="dark"
-                />
-              </Box>
-          :
-            <Box
-                sx={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  width: "80%",
-                }}
-              >
-                <Typography variant="cardDetail">{order.created}</Typography>
-                <Typography variant="cardDetail">{order.unit_price}</Typography>
-                <Typography variant="cardDetail">{order.productName}</Typography>
-              </Box>
-
-              //see order and consultation message box 
-            
-            }
+                {/* {orderDetails !== {} && orderDetails.map((orderDetail, i) => (
+                  <Message orderDetails={orderDetail} body='' order={order} direction="right" color="dark" />
+                ))
+                } */}
+                
+                  {/* this is message sender */}
+                  <OutlinedInput
+                    sx={{
+                      position: "sticky",
+                      bottom: 0,
+                      background:'#fff',
+                      direction: "ltr",
+                      width: "100%",
+                      boxShadow: "1px 1px 10px rgba(0, 0, 0, 0.1)",
+                    }}
+                    type="textarea"
+                    endAdornment={
+                      <InputAdornment position="end">
+                        <IconButton sx={{ transform: "rotate(180deg)" }}>
+                          <SendIcon color="secondary" />
+                        </IconButton>
+                      </InputAdornment>
+                    }
+                  />
+                </Box>
+              ) : (
+                // this is a excerpt of order before you open it
+                <Box
+                  sx={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    width: "80%",
+                  }}
+                >
+                  <Typography variant="cardDetail">{order.created}</Typography>
+                  <Typography variant="cardDetail">
+                    {order.unit_price}
+                  </Typography>
+                  <Typography variant="cardDetail">
+                    {order.productName}
+                  </Typography>
+                </Box>
+              )}
             </Box>
 
             {/* order numberbox  */}
@@ -160,8 +230,6 @@ function Orders() {
                   borderRadius: "8px",
                 },
               }}
-              data-orderindex = {order.ID}
-              onClick={(e) => orderSelector(order.ID,e)}
             >
               <Typography variant="cardDetail">#{i + 1}</Typography>
             </Box>
