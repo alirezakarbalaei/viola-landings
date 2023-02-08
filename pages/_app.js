@@ -15,6 +15,8 @@ import GiftCardsOrder from "../context/GiftCardsOrder";
 import { NextResponse } from "next/server";
 import { useRouter } from "next/router";
 import UserTickets from "../context/UserTickets";
+import { Provider } from "react-redux";
+import store from "../redux/store";
 
 const cacheRtl = createCache({
   key: "css",
@@ -41,6 +43,7 @@ function MyApp({ Component, pageProps }) {
   };
   return (
     <CacheProvider value={cacheRtl}>
+    <Provider store={store} >
       <ThemeProvider
         theme={darkMode ? createTheme(darkTheme) : createTheme(lightTheme)}
       >
@@ -57,6 +60,7 @@ function MyApp({ Component, pageProps }) {
           </GiftCardsOrder.Provider>
         </UserTickets.Provider>
       </ThemeProvider>
+    </Provider>
     </CacheProvider>
   );
 }
