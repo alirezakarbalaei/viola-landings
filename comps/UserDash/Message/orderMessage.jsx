@@ -17,7 +17,7 @@ const OrderMessage = ({direction, color, order}) => {
         position: "relative",
         width: "60%",
         minHeight: "fit-content",
-        background: color === 'dark' ? "#6A1B9A" : '#f1f1f1',
+        background: 'lightBlue',
         borderRadius: "15px",
         color: color === 'dark' ? "#fff" : "#3F3F3F",
         p: 3,

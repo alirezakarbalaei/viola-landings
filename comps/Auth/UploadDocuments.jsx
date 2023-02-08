@@ -58,12 +58,7 @@ const NationalCode = ({activeStep, nextStep}) => {
         nextStep()
       }else{
         setLoading(false)
-        Swal.fire({
-          position: 'center',
-          icon: 'error',
-          title: 'دوباره سعی کنید',
-          showConfirmButton: true,
-        });  
+        
       }
   }
 
@@ -137,6 +132,7 @@ const PictureAuth = () => {
      axios.post('http://sample.localhost/api/panel/upload-document/nationalCode',data).then(response => {
       setLoading2(false)
       setUploadCheck2(true)
+      nextStep()
     })
   }
 

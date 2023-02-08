@@ -34,7 +34,7 @@ const UserDashContent = () => {
         width: "calc(100% - 60px)",
         left:lessThanMd ? '60px' : '0',
         background: "#ffffff",
-        height: "100%",
+        height: "100vh",
         m: 1,
         p: 4,
         borderRadius: "15px",

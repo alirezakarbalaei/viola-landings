@@ -23,6 +23,7 @@ import useAuth from "../../../hooks/useAuth";
 import GiftCardsOrder from "../../../context/GiftCardsOrder";
 import AuthModal from "../../../comps/Auth/AuthModal";
 import axios from 'axios'
+import Swal from "sweetalert2";
 
 
 export const getStaticPaths = async () => {
@@ -68,26 +69,36 @@ const {giftCardsOrder,setGiftCardsOrder} = useContext(GiftCardsOrder)
     // and code in else section run when the national code is not registered and open the uploaddocuments component in modal with open state
     // here open state is for open and close uploadDocument modal dont attention to its public name because of isolations and props drilling
     if(nationalCodeVerify === 1){
-      setAddToCartLoader(true)
-       axios.post('http://sample.localhost/api/product/addOrderRequest',{
-        productName: giftCardsOrder.productName,
-      countryName: giftCardsOrder.countryName,
-      unit: giftCardsOrder.unit,
-      amount: giftCardsOrder.amount,
-      description: giftCardsOrder.description,
-      note: giftCardsOrder.note,
-      body: giftCardsOrder.body
-      }).then(response => {
-        console.log('ORDER ID: ',response.data.data.body.request.ID)
-        axios.post('http://sample.localhost/api/product/complete/order',{
-          orderResultId: response.data.data.body.request.ID,
-          gateway:'zibal'
-        }).then((response) => {
-          setAddToCartLoader(false)
-          console.log('vandar response: ', response.data.action)
-          window.location.replace(response.data.action);
-        })
-      }).then(error => console.log('error logged when calling add order api: ', error))
+      if(!giftCardsOrder.unit && !giftCardsOrder.amount && !giftCardsOrder.countryName){
+        Swal.fire({
+          position: 'center',
+          icon: 'error',
+          title: 'لطفا پرچم کشور و قیمت مدنظر خود را کلیک کنید.',
+          showConfirmButton: true,
+        });  
+      }else{
+        setAddToCartLoader(true)
+        axios.post('http://sample.localhost/api/product/addOrderRequest',{
+         productName: giftCardsOrder.productName,
+       countryName: giftCardsOrder.countryName,
+       unit: giftCardsOrder.unit,
+       amount: giftCardsOrder.amount,
+       description: giftCardsOrder.description,
+       note: giftCardsOrder.note,
+       body: giftCardsOrder.body
+       }).then(response => {
+         console.log('ORDER ID: ',response.data.data.body.request.ID)
+         axios.post('http://sample.localhost/api/product/complete/order',{
+           orderResultId: response.data.data.body.request.ID,
+           gateway:'vandar'
+         }).then((response) => {
+           setAddToCartLoader(false)
+           console.log('vandar response: ', response.data.URL)
+           window.location.replace(response.data.URL)
+         })
+       }).then(error => console.log('error logged when calling add order api: ', error))
+      }
+
     }else {
       setOpen(true)
     }

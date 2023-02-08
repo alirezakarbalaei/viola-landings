@@ -15,15 +15,18 @@ import OrderMessage from "./Message/orderMessage";
 import AuthMessage from "./Message/authMessage";
 import useAxios from "../../hooks/useAxios";
 import SendIcon from "@mui/icons-material/Send";
-
+import useAuth from "../../hooks/useAuth";
 import IconButton from "@mui/material/IconButton";
 import InputAdornment from "@mui/material/InputAdornment";
 import axios from "axios";
 
 
 function Orders() {
+  const {authLvl} = useAuth()
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
+  const[customMessages, setCustomMessages] = useState()
+  const [loading1, setLoading1] = useState(false)
 
   const [showPassword, setShowPassword] = React.useState(false);
 const [orderDetails, setOrderDetails] = useState({})
@@ -40,9 +43,7 @@ const [orderDetails, setOrderDetails] = useState({})
   // that is a boolean value works unique with consition on map function in ui for open and close specific elements
   // if after click orderId value(product ID) was true and openOrder toggle was true and each of them was equal to straight retrived orderId
   // in map function then you can toggle the specific order (open and close with click)
-  const orderSelector = async (id, e) => {
-  
-    
+  const orderSelector =  (id, e) => {
     setOrderId(id);
     setOpenOrder(!openOrder);
     // below condition executes when a specific order is open and you want when click on another order
@@ -50,8 +51,18 @@ const [orderDetails, setOrderDetails] = useState({})
     if (orderId != id) {
       setOpenOrder(true);
     }
-    const res = await axios.get(`http://sample.localhost/api/panel/order/${id}`)
-    setOrderDetails(res.data.data)
+    // const res = await axios.get(`http://sample.localhost/api/panel/order/${id}`)
+    setLoading1(true)
+    axios.get(`http://sample.localhost/api/panel/order/${id}`).then(res => {
+      setLoading1(false)
+      if(res.data.data.messages !== null){
+        setCustomMessages(res.data.data.messages.items)
+        console.log('customMessages: ',customMessages)
+      }else{
+        setCustomMessages(null)
+      }
+    })
+    
   };
 
   const [orders, isError, isLoading] = useAxios({
@@ -164,13 +175,21 @@ const [orderDetails, setOrderDetails] = useState({})
                   }}
                 >
                 <Box sx={{width:'100%',height:'30px',color:'#333',p:4,display:'flex',justifyContent:'center', alignItems:'center'}} >{order.productName}</Box>
-                <OrderMessage  order={order} direction="right" color="dark" />
-                <AuthMessage order={order} direction="left" color="gray" />
+                <OrderMessage  order={order} direction="right" />
+                {authLvl ==='level1' && <AuthMessage order={order} direction="left" color="dark" />}
 
-                {/* {orderDetails !== {} && orderDetails.map((orderDetail, i) => (
-                  <Message orderDetails={orderDetail} body='' order={order} direction="right" color="dark" />
+                {loading1 ? 
+                (
+                  <>
+                  <p style={{color:'#333'}} >Retrieving messages</p>
+                  <CircularProgress color="secondary" />
+                  </>
+                )
+                :
+                 customMessages !== null && customMessages.map((customMessage, i) => (
+                  <Message textDirection='right'  color={customMessage.repliable_type === 'User' ? 'gray' : 'dark'}direction = {customMessage.repliable_type === 'User' ? 'right' : 'left'} text={customMessage.text} adminOrUser={customMessage.repliable_type} />
                 ))
-                } */}
+                }
                 
                   {/* this is message sender */}
                   <OutlinedInput

@@ -24,7 +24,9 @@ const AuthMessage = ({direction, color, body, order}) => {
       جهت تکمیل سفارش ابتدا احراز هویت خود را 
 با زدن دکمه زیر تکمیل نمایید.
       </Typography><br />
-      <Button variant="contained" >rfgtsr</Button>
+      <Box sx={{display:'flex',justifyContent:'flex-end',width:'100%'}} >
+      <Button sx={{background:'#FFC23D',my:2}} >تکمیل احراز هویت</Button>
+      </Box>
 
 
     <Box sx={{ position:'absolute',left:0,bottom:'-30px',color:'#929292' ,width:'100%',display:'flex',justifyContent:'space-between'}} >
