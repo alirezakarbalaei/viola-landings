@@ -1,11 +1,21 @@
-import * as React from 'react';
-import Grid from '@mui/material/Grid';
-import Typography from '@mui/material/Typography';
-import TextField from '@mui/material/TextField';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Checkbox from '@mui/material/Checkbox';
+
+import React, {useContext,useState,useEffect} from 'react';
+import {Grid, Typography, TextField, FormControlLabel, Checkbox, CircularProgress} from '@mui/material'
+import axios from 'axios';
 
 export default function AddressForm() {
+const [userInfo, setUserInfo] = useState({}) 
+const [loading, setLoading] = useState(false)
+ 
+
+  useEffect(() => {
+    setLoading(true)
+    axios.get('http://sample.localhost/api/panel/profile').then(res => {
+      setLoading(false)
+      setUserInfo(res.data)
+      console.log('this is userinformations in userpanel: ', userInfo)
+    }).catch( err => console.log('this is error in retriving user panel info: ', err))
+  },[])
   return (
     <React.Fragment>
       <Grid container spacing={3}>
@@ -15,6 +25,7 @@ export default function AddressForm() {
       </Typography>
       </Grid>
         <Grid item xs={12} sm={6}>
+        
           <TextField
             required
             id="firstName"
@@ -23,7 +34,9 @@ export default function AddressForm() {
             fullWidth
             autoComplete="given-name"
             variant="standard"
+            value={userInfo.userName !== null ? userInfo.userName : 'نام و نام خانوادگی'}
           />
+        
         </Grid>
         <Grid item xs={12} sm={6}>
           <TextField
@@ -34,6 +47,7 @@ export default function AddressForm() {
             fullWidth
             autoComplete="family-name"
             variant="standard"
+            value={userInfo.email !== null ? userInfo.email : 'ایمیل'}
           />
         </Grid>
         <Grid item xs={12} sm={6}>
@@ -45,6 +59,7 @@ export default function AddressForm() {
             fullWidth
             autoComplete="family-name"
             variant="standard"
+            value={userInfo.nationalcode !== null ? userInfo.nationalcode : 'کدملی'}
           />
         </Grid>
         <Grid item xs={12} sm={6}>
