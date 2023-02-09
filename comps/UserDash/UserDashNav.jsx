@@ -21,8 +21,16 @@ import Orders from '@mui/icons-material/AssignmentOutlined';
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 import About from '@mui/icons-material/HelpCenterOutlined';
 import CustomPayment from '@mui/icons-material/DashboardCustomizeOutlined';
+import MenuList from '@mui/material/MenuList';
+import MenuItem from '@mui/material/MenuItem';
+import Paper from '@mui/material/Paper';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import DraftsIcon from '@mui/icons-material/Drafts';
+import SendIcon from '@mui/icons-material/Send';
+import PriorityHighIcon from '@mui/icons-material/PriorityHigh';
 
-const UserDashNav = () => {
+
+const UserDashNav = ({handleChangeMenu}) => {
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
 
@@ -30,6 +38,7 @@ const UserDashNav = () => {
 
   const menuList = [
     {
+      id:1,
       menuname:'داشبورد',
     submenu:false,
     icon:<DashboardIcon />,
@@ -41,6 +50,7 @@ const UserDashNav = () => {
     ]
   },
     {
+      id:2,
       menuname:'حساب کاربری',
     submenu:false,
     icon:<Account />,
@@ -52,6 +62,7 @@ const UserDashNav = () => {
     ]
   },
     {
+      id:3,
     menuname:'سفارشات',
     submenu:false,
     icon:<Orders />,
@@ -63,6 +74,7 @@ const UserDashNav = () => {
     ]
   },
     {
+      id:4,
     menuname:'پرداخت کاستوم',
     submenu:false,
     icon:<CustomPayment />,
@@ -74,6 +86,7 @@ const UserDashNav = () => {
     ]
   },
     {
+      id:5,
       menuname:'درباره ویولا',
     submenu:false,
     icon:<About />,
@@ -91,7 +104,7 @@ const UserDashNav = () => {
   const NavCollapser = ({ collapsed }) => {
     return collapsed ? (
       <IconButton
-        onClick={() => setCollapsed(false)}
+        onClick={() => {setCollapsed(false)}}
         sx={{
           position: "absolute",
           zIndex: 2,
@@ -112,11 +125,15 @@ const UserDashNav = () => {
           }
         }}
       >
+      <Box sx={{display:'flex',justifyContent:'center',position:'relative'}} >
         <ArrowBackIosIcon  />
+      </Box>
       </IconButton>
     ) : (
       <IconButton
-        onClick={() => setCollapsed(true)}
+        onClick={(e) => {
+          setCollapsed(true)
+          }}
         sx={{
           position: "absolute",
           zIndex: 2,
@@ -182,10 +199,21 @@ const UserDashNav = () => {
   )
 }
 
-const getMenuId = e => {
+const ViolaMenuList = (props) => {
 
-  console.log(';: ',e.target)
+  return (
+    <MenuList onClick={() => handleChangeMenu(props.id)} sx={{width:'100%',p:1}}>
+       <MenuItem>
+          <ListItemIcon>
+          {props.icon}
+          </ListItemIcon>
+          <Typography variant="inherit">{props.menuname}</Typography>
+        </MenuItem>
+    </MenuList>
+  )
 }
+
+
 
   return (
     <Grid
@@ -261,7 +289,7 @@ const getMenuId = e => {
         >
         {
           menuList.map((menuItem , i)=>(
-          <ViolaAccordion data-test={menuItem} onClick={(e) => getMenuId(e)} collapsed={collapsed} key={i} menuId={i} {...menuItem} />
+          <ViolaMenuList data-test={menuItem} onClick={(e) => getMenuId(e)} collapsed={collapsed} key={i} menuId={i} {...menuItem} />
           ))
         }      
         </Box>

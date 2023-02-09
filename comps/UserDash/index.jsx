@@ -15,13 +15,20 @@ export default function index() {
   const currentBreakPoint = useTheme();
   const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   const lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
+  const [changeMenu, setChangeMenue] = useState(1)
+
+  const handleChangeMenu = (id) => {
+    setChangeMenue(id)
+    console.log('this is selected menu id: ',id)
+  }
  
   return (
    
       // show the main dashboard if fakeDashboard props declared false
       <Box sx={{position:'relative',overflow:'hidden',display:'flex',flexDirection:'row',justifyContent:'center',alignItems:'center'}} >
-      <UserDashNav/>
-        <UserDashContent/>
+      
+    <UserDashNav handleChangeMenu={handleChangeMenu} />
+        <UserDashContent changeMenu={changeMenu} />
     </Box>
   )
 }

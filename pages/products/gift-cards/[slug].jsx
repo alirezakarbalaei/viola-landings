@@ -68,15 +68,8 @@ const {giftCardsOrder,setGiftCardsOrder} = useContext(GiftCardsOrder)
     // here we understand that user submitted the national code and condition can send request for straight payment
     // and code in else section run when the national code is not registered and open the uploaddocuments component in modal with open state
     // here open state is for open and close uploadDocument modal dont attention to its public name because of isolations and props drilling
-    if(nationalCodeVerify === 1){
-      if(!giftCardsOrder.unit && !giftCardsOrder.amount && !giftCardsOrder.countryName){
-        Swal.fire({
-          position: 'center',
-          icon: 'error',
-          title: 'لطفا پرچم کشور و قیمت مدنظر خود را کلیک کنید.',
-          showConfirmButton: true,
-        });  
-      }else{
+    if(nationalCodeVerify === 1 && giftCardsOrder.unit != null && giftCardsOrder.amount !== null && giftCardsOrder.countryName !== null ){
+      
         setAddToCartLoader(true)
         axios.post('http://sample.localhost/api/product/addOrderRequest',{
          productName: giftCardsOrder.productName,
@@ -97,10 +90,17 @@ const {giftCardsOrder,setGiftCardsOrder} = useContext(GiftCardsOrder)
            window.location.replace(response.data.URL)
          })
        }).then(error => console.log('error logged when calling add order api: ', error))
-      }
-
     }else {
+      if(nationalCodeVerify === 0){
+        // this state opens upload modal for auth adn national code
       setOpen(true)
+      }
+      Swal.fire({
+        position: 'center',
+        icon: 'error',
+        title: 'لطفا پرچم کشور و قیمت مدنظر خود را کلیک کنید.',
+        showConfirmButton: true,
+      }); 
     }
   }
   const handleCloseAuthModa = () => setOpen(false);

@@ -19,10 +19,35 @@ import Image from "next/image";
 import DashboardIcon from "../../public/assets/userpanel/dashboard.svg";
 import { object } from "yup";
 import Orders from "./Orders";
+import Account from './Account'
+import AddressForm from './EditInfo/AddressForm'
+import useAxios from "../../hooks/useAxios";
+import axios from "axios";
 
-const UserDashContent = () => {
+const UserDashContent = ({changeMenu}) => {
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
+  const [walletData, setWalletData] = useState(0)
+  const [rialWalletLoader, setRialWalletLoader] = useState(false)
+  // const {data, isError, isLoading} = useAxios({
+  //   method:'get',
+  //   url:'/panel/wallet/rial/balance',
+  //   body:{},
+  //   headers:{}
+  // })
+
+
+  useEffect(() => {
+    setRialWalletLoader(true)
+    axios.get('http://sample.localhost/api/panel/wallet/rial/balance').then(res => {
+      setRialWalletLoader(false)
+      console.log('this is rial wallet data: ', res)
+      setWalletData(res.data.body.sum)
+      console.log('this is wallet data: ', walletData)
+    }).catch(err => console.log('this is error: ', err))
+
+console.log('im dash content that retrieves menu change number :  ', changeMenu)
+  },[changeMenu])
   return (
     <Grid
       item
@@ -94,12 +119,14 @@ const UserDashContent = () => {
           }}
         >
           <Typography variant='cardDetail' sx={{fontSize:lessThanMd ? '10px' : 'inherit'}} mx={1} >موجودی:</Typography>
-          <Typography variant='cardDetail' sx={{fontSize:lessThanMd ? '10px' : 'inherit'}} >۳۴۵.۰۰۰ تومان</Typography>
+          <Typography variant='cardDetail' sx={{fontSize:lessThanMd ? '10px' : 'inherit'}} >{walletData} تومان</Typography>
         </Box>
       </Box>
       
       <Box sx={{position:'relative',display:"flex", justifyContent:'center',width:'100%'}}  mt={2} >
-<Orders />
+{changeMenu === 1 && <Account changeMenu={changeMenu === 1} /> }
+{changeMenu === 2 && <AddressForm /> }
+{changeMenu === 3 && <Orders /> }
       </Box>
 
       

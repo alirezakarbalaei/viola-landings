@@ -154,6 +154,10 @@
         fontSize:'1.1rem',
         color:'#3F3F3F'
       },
+      smallText: {
+        fontSize:'.7rem',
+        color:'#3F3F3F'
+      }
     },
   }
 

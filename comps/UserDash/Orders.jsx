@@ -19,6 +19,7 @@ import useAuth from "../../hooks/useAuth";
 import IconButton from "@mui/material/IconButton";
 import InputAdornment from "@mui/material/InputAdornment";
 import axios from "axios";
+import Image from 'next/image';
 
 
 function Orders() {
@@ -83,7 +84,18 @@ const [orderDetails, setOrderDetails] = useState({})
   }, [orders, orderDetails]);
 
   return isLoading ? (
-    <CircularProgress color="secondary" />
+    <Box sx={{
+      position: "relative",
+      display:'flex',
+      flexDirection:'column',
+      alignItems:'center',
+      justifyContent:'center',
+      width: "90%",
+      height: "100vh",
+    }} >
+<Image className='violaLoader' width={180} height={180} src='/assets/logo/colorful-logo.svg'  />
+    <CircularProgress  color='secondary' />
+</Box>
   ) : (
     <Box
       sx={{
