@@ -19,7 +19,8 @@ function HeroHeader() {
   const lessThanMid = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   const headerCards = [
     {
-      src:"/assets/header/tether.svg"
+      src:"/assets/header/tether.svg",
+      url:''
     },
     {
       src:"/assets/header/youtube.svg"

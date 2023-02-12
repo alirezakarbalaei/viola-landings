@@ -90,17 +90,21 @@ const {giftCardsOrder,setGiftCardsOrder} = useContext(GiftCardsOrder)
            window.location.replace(response.data.URL)
          })
        }).then(error => console.log('error logged when calling add order api: ', error))
-    }else {
-      if(nationalCodeVerify === 0){
-        // this state opens upload modal for auth adn national code
-      setOpen(true)
-      }
+    }else if(giftCardsOrder.unit == null && giftCardsOrder.amount == null && giftCardsOrder.countryName == null){
       Swal.fire({
         position: 'center',
         icon: 'error',
         title: 'لطفا پرچم کشور و قیمت مدنظر خود را کلیک کنید.',
         showConfirmButton: true,
       }); 
+    }
+    
+    else {
+     
+        // this state opens upload modal for auth adn national code
+      setOpen(true)
+      
+    
     }
   }
   const handleCloseAuthModa = () => setOpen(false);

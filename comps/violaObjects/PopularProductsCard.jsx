@@ -1,9 +1,11 @@
 import {Box, Card, CardContent, Button, Typography} from "@mui/material";
 import Link from 'next/link';
+import useTomans from "../../hooks/useTomans";
 
 
 function PopularProductsCard({ children, title,price, category, slug, id, simpleCard, uaed }) {
  
+  const [commafy] = useTomans()
  
   return (
     <Card
@@ -69,12 +71,12 @@ function PopularProductsCard({ children, title,price, category, slug, id, simple
        <>
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <Typography variant="p">شروع قیمت از</Typography>
-          <Typography variant="p">{price /10} تومن</Typography>
+          <Typography variant="p">{commafy(price)} تومان</Typography>
         </Box>
-        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+        {/* <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <Typography variant="p">سود شما از خرید</Typography>
          <Typography variant="p" sx={{color:'#7A00D9', fontFamily:'normal'}} >UAED {uaed}</Typography>
-        </Box>
+        </Box> */}
         </>
         }
         <Box sx={{display:'flex',justifyContent:'flex-end',width:'100%'}} >
