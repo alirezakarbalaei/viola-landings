@@ -66,6 +66,7 @@ const AuthLoginRegister = (props) => {
           phone: phoneNumber,
           country_code:countryCode
         }).then(res => {
+          console.log('res of register: ',res)
           setRegisterLoader(false)
           setUserTempInfo({token:res.data.secret,phone:res.data.phone})
               setOtpPage(true) 
