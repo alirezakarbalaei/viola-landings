@@ -24,6 +24,7 @@ import ContactMailOutlinedIcon from '@mui/icons-material/ContactMailOutlined';
 import InsertEmoticonOutlinedIcon from '@mui/icons-material/InsertEmoticonOutlined';
 import CheckIcon from '@mui/icons-material/Check';
 import AddIcon from '@mui/icons-material/Add';
+import AuthContext from "../../context/AuthContext";
 
 
 
@@ -254,7 +255,6 @@ const CardNumber = ({activeStep, nextStep}) => {
       setShowSheba(true)
       setCompletePurchase(true)
       setLoading(false)
-      console.log('card details: ',response)
     }).then(error => console.log('this is cardNumber error: ',error))
   }
 
@@ -265,7 +265,6 @@ const CardNumber = ({activeStep, nextStep}) => {
       gateway:'candar'
     }).then((response) => {
       setLoading(false)
-      console.log('complete order response: ', response)
     })
   }
 
@@ -325,7 +324,8 @@ const CardNumber = ({activeStep, nextStep}) => {
   )
 }
 
-const UploadDocuments = () => {
+const UploadDocuments = (props) => {
+  const {userAuth, setUserAuth} = useContext(AuthContext)
   const [activeStep, setActiveStep] = useState(0);
   const {authenticated, authLvl} = useAuth()
   const { giftCardsOrder, setGiftCardsOrder } = useContext(GiftCardsOrder)
@@ -354,9 +354,9 @@ const handleSweetAlert = () => {
 });  
   }  
 
-  const handleSubmit = () => {
-    
-  }
+  useEffect(() => {
+    props.setOpen(true)
+  },[])
 
   return (
     <Box sx={{width:'100%'}} >

@@ -12,9 +12,11 @@ import { CacheProvider } from "@emotion/react";
 import createCache from "@emotion/cache";
 import FilteredGiftCards from "../context/FilteredGiftCards";
 import GiftCardsOrder from "../context/GiftCardsOrder";
+import AccRechargeOrders from "../context/AccRechargeOrders";
 import { NextResponse } from "next/server";
 import { useRouter } from "next/router";
 import UserTickets from "../context/UserTickets";
+import AuthContext from "../context/AuthContext";
 
 const cacheRtl = createCache({
   key: "css",
@@ -32,7 +34,21 @@ function MyApp({ Component, pageProps }) {
     note: "",
     body: {},
   });
+  const [accRechargeOrder, setAccRechargeOrder] = useState({
+    loginAddress: '',
+    userSiteId: '',
+    userSitePassword: '',
+    paymantAddressOfSite:'',
+    productPrice: '',
+    payUnit: ''
+  })
+  
   const [userTickets, setUserTickets] = useState({})
+  const [userAuth, setUserAuth] = useState({
+    nationalCodeVerify:0,
+    authenticated:false,
+    authLvl:0
+  })
 
   const [darkMode, setDarkMode] = useState(false);
 
@@ -41,6 +57,7 @@ function MyApp({ Component, pageProps }) {
   };
   return (
     <CacheProvider value={cacheRtl}>
+      <AuthContext.Provider value={{userAuth, setUserAuth}} >
       <ThemeProvider
         theme={darkMode ? createTheme(darkTheme) : createTheme(lightTheme)}
       >
@@ -49,14 +66,17 @@ function MyApp({ Component, pageProps }) {
           <GiftCardsOrder.Provider
             value={{ giftCardsOrder, setGiftCardsOrder }}
           >
+            <AccRechargeOrders.Provider value={{accRechargeOrder, setAccRechargeOrder}}>
             <FilteredGiftCards.Provider value={{ filterPrice, setFilterPrice }}>
               <Layout>
                 <Component {...pageProps} />
               </Layout>
             </FilteredGiftCards.Provider>
+            </AccRechargeOrders.Provider>
           </GiftCardsOrder.Provider>
         </UserTickets.Provider>
       </ThemeProvider>
+      </AuthContext.Provider>
     </CacheProvider>
   );
 }

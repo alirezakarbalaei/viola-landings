@@ -4,7 +4,6 @@ import useAuth from "../../../hooks/useAuth";
 
 const OrderMessage = ({direction, color, order}) => {
   const {userInformation} = useAuth()
-  console.log('user Information: ', userInformation)
   let currentBreakPoint = useTheme()
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   const [msgDirection, setMsgDirection] = useState(`${direction}`)

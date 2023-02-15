@@ -13,7 +13,6 @@ const [loading, setLoading] = useState(false)
     axios.get('http://sample.localhost/api/panel/profile').then(res => {
       setLoading(false)
       setUserInfo(res.data)
-      console.log('this is userinformations in userpanel: ', userInfo)
     }).catch( err => console.log('this is error in retriving user panel info: ', err))
   },[])
   return (

@@ -80,13 +80,11 @@ const {giftCardsOrder,setGiftCardsOrder} = useContext(GiftCardsOrder)
        note: giftCardsOrder.note,
        body: giftCardsOrder.body
        }).then(response => {
-         console.log('ORDER ID: ',response.data.data.body.request.ID)
          axios.post('http://sample.localhost/api/product/complete/order',{
            orderResultId: response.data.data.body.request.ID,
            gateway:'vandar'
          }).then((response) => {
            setAddToCartLoader(false)
-           console.log('vandar response: ', response.data.URL)
            window.location.replace(response.data.URL)
          })
        }).then(error => console.log('error logged when calling add order api: ', error))
@@ -137,8 +135,7 @@ const [unit, setUnit] = useState(null)
    setGiftCardsOrder({...giftCardsOrder,productName:productDetails.slug})
   }
   useEffect(()=>{
-    console.log('giftcards order: ', giftCardsOrder)
-    console.log('nationalCodeVerify: ', nationalCodeVerify)
+
   },[giftCardsOrder,authenticated,authLvl])
 
 

@@ -19,7 +19,6 @@ export default function index() {
 
   const handleChangeMenu = (id) => {
     setChangeMenue(id)
-    console.log('this is selected menu id: ',id)
   }
  
   return (

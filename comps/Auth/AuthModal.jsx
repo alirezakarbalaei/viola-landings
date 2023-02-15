@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React , {useState, useEffect, useContext } from 'react'
 import PropTypes from 'prop-types';
 import {Backdrop, Box, Modal, Button, Typography, useTheme, useMediaQuery} from '@mui/material';
 // web.cjs is required for IE11 support
@@ -6,6 +6,8 @@ import { useSpring, animated } from 'react-spring';
 import AuthLoginRegister from './AuthLoginRegister';
 import UploadDocuments from './UploadDocuments';
 import useAuth from '../../hooks/useAuth'
+import AuthContext from '../../context/AuthContext';
+
 
 const Fade = React.forwardRef(function Fade(props, ref) {
   const { in: open, children, onEnter, onExited, ...other } = props;
@@ -51,16 +53,13 @@ const style = {
 };
 
 export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, setOpen}) {
+  const { userAuth, setUserAuth } = useContext(AuthContext)
   const currentBreakPoint = useTheme();
     const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
   const {authenticated, authLvl} = useAuth()
-  const [uploadWidth, setUploadWidth] = React.useState(true)
+  const [uploadWidth, setUploadWidth] = useState(true)
 
-  React.useEffect(() => {
-    if (authenticated === true){
-     
-    }
-  },[authenticated])
+ 
 
   return (
     <div >
@@ -88,9 +87,9 @@ export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, s
             
             display:'flex',justifyContent:'center'
           }}>
-          {!authenticated && <AuthLoginRegister open={open} setOpen={setOpen} /> }
+          {!userAuth.authenticated && <AuthLoginRegister open={open} setOpen={setOpen} authenticated={authenticated} /> }
    
-          { authenticated && authLvl === 'level1' && <UploadDocuments />}
+          { userAuth.authenticated && userAuth.authLvl === 'level0' && <UploadDocuments open={open} setOpen={setOpen} />}
           </Box>
         </Fade>
       </Modal>

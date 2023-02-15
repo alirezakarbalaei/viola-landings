@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useContext} from 'react'
+import React, {useState, useEffect, useContext, useMemo} from 'react'
 import { Container, Box, Button, Typography, Paper, useMediaQuery, useTheme, CircularProgress } from '@mui/material';
 import Link from 'next/link';
 import ViolaLogo from '../../public/assets/logo/colorful-logo.svg'
@@ -10,10 +10,13 @@ import { useLocalStorage } from '../../hooks/useLocalStorage';
 import { useRouter } from 'next/router';
 import GiftCardsOrder from '../../context/GiftCardsOrder';
 import Swal from 'sweetalert2'
+import useAuth from '../../hooks/useAuth';
+import AuthContext from '../../context/AuthContext';
 
 
 const AuthLoginRegister = (props) => {
-  const {giftCardsorder, setGiftCardsOrder} = useContext(GiftCardsOrder)
+  const {userAuth, setUserAuth } = useContext(AuthContext)
+    const {giftCardsorder, setGiftCardsOrder} = useContext(GiftCardsOrder)
     const [phoneNumber, setPhoneNumber] = useState('')
     const [countryCode, setCountryCode] = useState("+98");
     const currentBreakPoint = useTheme();
@@ -39,8 +42,10 @@ const AuthLoginRegister = (props) => {
       secret:otpCode
   }
   ).then(response => {
+    console.log('otp response: ', response)
     setOtpLoader(false)
     if(response.data.success === true && response.data.phoneVerify === true){
+      alert('phone verified')
       props.setOpen(false)
     }
           });
@@ -83,6 +88,7 @@ const AuthLoginRegister = (props) => {
       setSeconds(60)
     }
 
+    console.log('from Auth context: ', userAuth)
     useEffect(()=>{
       let myInterval = setInterval(() => {
               if (seconds > 0) {

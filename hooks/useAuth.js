@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useContext } from 'react';
 import axios from 'axios';
 import { useRouter } from 'next/router';
+import AuthContext from '../context/AuthContext';
 
 const useAuth = () => {
+    const {userAuth, setUserAuth} = useContext(AuthContext)
     const router = useRouter()
     const [openPopper, setOpenPopper] = useState(false)
     const [authenticated, setAuthenticated] = useState(false)
@@ -45,6 +47,11 @@ const useAuth = () => {
                      setUserAddress(res.data.userAddress)
                      setAuthLvl(res.data.userInformations.customers)
                      setNationalCodeVerify(res.data.userInformations.nationalcode_verify)
+                     setUserAuth({
+                        nationalCodeVerify: nationalCodeVerify,
+                        authenticated: authenticated,
+                        authLvl: authLvl
+                     })
                 }
                 catch(err){
                
@@ -54,7 +61,7 @@ const useAuth = () => {
             }
         )()
 
-    },[openPopper,loading])
+    },[openPopper,loading,authenticated,authLvl,userAuth])
 
     return {openPopper,
          setOpenPopper,

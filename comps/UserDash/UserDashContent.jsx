@@ -41,12 +41,9 @@ const UserDashContent = ({changeMenu}) => {
     setRialWalletLoader(true)
     axios.get('http://sample.localhost/api/panel/wallet/rial/balance').then(res => {
       setRialWalletLoader(false)
-      console.log('this is rial wallet data: ', res)
       setWalletData(res.data.body.sum)
-      console.log('this is wallet data: ', walletData)
     }).catch(err => console.log('this is error: ', err))
 
-console.log('im dash content that retrieves menu change number :  ', changeMenu)
   },[changeMenu])
   return (
     <Grid

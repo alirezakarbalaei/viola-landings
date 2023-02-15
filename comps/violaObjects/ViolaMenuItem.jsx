@@ -10,25 +10,13 @@ const ViolaMenuItem = ({ currencies, ...props }) => {
 
   return (
     <Box sx={{ display: "flex", flexDirection: "column" }}>
-        <Typography variant='p' > </Typography>
           <TextField
-          size='small'
           select
           value={currency}
           defaultValue={currency}
           onChange={handleChange}
           //   helperText="Please select your currency"
           SelectProps={{ MenuProps: { disableScrollLock: true } }}
-          sx={{
-            width: "183px",
-            display: "inline-flex",
-            justiftyContent: "space-between",
-
-            "& .MuiInputBase-root": {
-              maxHeight: "60px",
-              background:"#F4F4F4",
-            }
-          }}
         >
           {currencies.map((currency) => (
             <MenuItem

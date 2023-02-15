@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import MenuIcon from "@mui/icons-material/Menu";
 import {
   Button,
@@ -29,6 +29,7 @@ import { ClickAwayListener } from '@mui/base'
 import Fade from '@mui/material/Fade';
 import useAuth from "../hooks/useAuth";
 import useAxios from "../hooks/useAxios";
+import AuthContext from "../context/AuthContext";
 
 
 const drawerWidth = 240;
@@ -90,6 +91,7 @@ function Navbar(props) {
     loading,
     fetchAccountPopper
   } = useAuth()
+  const { userAuth, setUserAuth } = useContext(AuthContext)
   const [anchorEl, setAnchorEl] = React.useState(null); //for account popper
   const [arrowRef, setArrowRef] = useState(null); // its for popper arrow
   const router = useRouter();
@@ -188,12 +190,12 @@ function Navbar(props) {
           borderRadius:'15px'
         }}
       >
-    {authenticated && <Box sx={{display:'flex', alignItems:'center'}} my={2} >
+    {userAuth.authenticated && <Box sx={{display:'flex', alignItems:'center'}} my={2} >
    <Avatar sx={{ width: 56, height: 56 }} {...stringAvatar(`${userInformation.userName !== null ? userInformation.userName : 'کاربرگرامی'}`)} />
         <Typography variant="cardDetail" mx={2} >{userInformation.userName !== null ? userInformation.userName : 'کاربرگرامی'}</Typography>
    </Box>}
-      {authenticated && <Divider variant="middle" sx={{mb:2}} />}
-      { !authenticated && <Box sx={{display:'flex', justifyContent:'center', alignItems:'center', gap:'10px'}}  >
+      {userAuth.authenticated && <Divider variant="middle" sx={{mb:2}} />}
+      { !userAuth.authenticated && <Box sx={{display:'flex', justifyContent:'center', alignItems:'center', gap:'10px'}}  >
       <Link href='/auth' >
       <Button variant='text' >
       ورود یا ثبت نام
@@ -201,7 +203,7 @@ function Navbar(props) {
       </Link>
       </Box>}
       
-      { authenticated && <Link href='/userpanel' >
+      { userAuth.authenticated && <Link href='/userpanel' >
       <Button variant='text' textAlign='center' >
          داشبورد
       </Button>
@@ -216,7 +218,7 @@ function Navbar(props) {
         پشتیبانی
       </Button>
       </Link>
-      { authenticated && 
+      { userAuth.authenticated && 
       <Button variant='text' textAlign='center' onClick={logOut} >
         خروج
       </Button>
@@ -258,9 +260,6 @@ function Navbar(props) {
   const container =
     window !== undefined ? () => window().document.body : undefined;
   
-    useEffect(() => {
-      fetchAccountPopper()
-    },[openPopper])
 
   return (
     <Box

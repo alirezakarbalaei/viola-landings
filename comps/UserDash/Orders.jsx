@@ -58,7 +58,6 @@ const [orderDetails, setOrderDetails] = useState({})
       setLoading1(false)
       if(res.data.data.messages !== null){
         setCustomMessages(res.data.data.messages.items)
-        console.log('customMessages: ',customMessages)
       }else{
         setCustomMessages(null)
       }
@@ -76,12 +75,11 @@ const [orderDetails, setOrderDetails] = useState({})
   //bellow code is fetchingg each order details
   
 
-  useEffect(() => {
-    if (orders && orders.data) {
-      console.log("data is: ", orders.data.data);
-    }
-    console.log('orderDetails: ', orderDetails.messages)
-  }, [orders, orderDetails]);
+  // useEffect(() => {
+  //   if (orders && orders.data) {
+
+  //   }
+  // }, [orders, orderDetails]);
 
   return isLoading ? (
     <Box sx={{

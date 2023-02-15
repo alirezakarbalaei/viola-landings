@@ -63,7 +63,6 @@ const index = ({changeMenu}) => {
   useEffect(() => {
     if(data.data){
       setPopulars(data.data.products)
-      console.log('populars products: ',populars)
     }
   },[data])
 
