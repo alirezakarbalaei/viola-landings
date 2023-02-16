@@ -47,6 +47,7 @@ const NationalCode = ({activeStep, nextStep}) => {
       const res = await axios.post('http://sample.localhost/api/panel/get-nationalCode',{
         'national_code':getNationalCode
       })
+      console.log('national code res: ',res)
       if(res.data.code === 0){
         Swal.fire({
           position: 'center',
@@ -355,8 +356,9 @@ const handleSweetAlert = () => {
   }  
 
   useEffect(() => {
+  console.log('jigili auth: ', userAuth)
     props.setOpen(true)
-  },[])
+  },[open])
 
   return (
     <Box sx={{width:'100%'}} >

@@ -157,14 +157,13 @@ function Navbar(props) {
      anchorEl={anchorEl} transition
     id={id}
       open={openPopper}
-      setOpenPopper={setOpenPopper}
       sx={{zIndex:1100,position:'absolute',
       boxShadow:' 3px 3px 30px rgba(0, 0, 0, 0.1)'
       }}
     >
 
     {({ TransitionProps   }) => (
-   <Fade  {...TransitionProps } timeout={450} >
+   <Fade  {...TransitionProps } timeout={false} >
    {loading ?
     <Box
         sx={{
@@ -191,8 +190,8 @@ function Navbar(props) {
         }}
       >
     {userAuth.authenticated && <Box sx={{display:'flex', alignItems:'center'}} my={2} >
-   <Avatar sx={{ width: 56, height: 56 }} {...stringAvatar(`${userInformation.userName !== null ? userInformation.userName : 'کاربرگرامی'}`)} />
-        <Typography variant="cardDetail" mx={2} >{userInformation.userName !== null ? userInformation.userName : 'کاربرگرامی'}</Typography>
+   <Avatar sx={{ width: 56, height: 56 }} {...stringAvatar(`${userAuth.userInformation.userName !== null ? userAuth.userInformation.userName : 'کاربرگرامی'}`)} />
+        <Typography variant="cardDetail" mx={2} >{userAuth.userInformation.userName !== null ? userAuth.userInformation.userName : 'کاربرگرامی'}</Typography>
    </Box>}
       {userAuth.authenticated && <Divider variant="middle" sx={{mb:2}} />}
       { !userAuth.authenticated && <Box sx={{display:'flex', justifyContent:'center', alignItems:'center', gap:'10px'}}  >

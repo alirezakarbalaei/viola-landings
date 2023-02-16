@@ -44,11 +44,7 @@ function MyApp({ Component, pageProps }) {
   })
   
   const [userTickets, setUserTickets] = useState({})
-  const [userAuth, setUserAuth] = useState({
-    nationalCodeVerify:0,
-    authenticated:false,
-    authLvl:0
-  })
+  const [userAuth, setUserAuth] = useState({})
 
   const [darkMode, setDarkMode] = useState(false);
 

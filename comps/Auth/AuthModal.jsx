@@ -60,7 +60,9 @@ export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, s
   const [uploadWidth, setUploadWidth] = useState(true)
 
  
-
+useEffect(() => {
+  console.log('userAuth from main modal : ', userAuth)
+},[])
   return (
     <div >
       <Modal
@@ -89,7 +91,7 @@ export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, s
           }}>
           {!userAuth.authenticated && <AuthLoginRegister open={open} setOpen={setOpen} authenticated={authenticated} /> }
    
-          { userAuth.authenticated && userAuth.authLvl === 'level0' && <UploadDocuments open={open} setOpen={setOpen} />}
+          { userAuth.authenticated && userAuth.authLvl === 'level0' || 'level1' && userAuth.nationalCodeVerify === 0 && <UploadDocuments open={open} setOpen={setOpen} />}
           </Box>
         </Fade>
       </Modal>

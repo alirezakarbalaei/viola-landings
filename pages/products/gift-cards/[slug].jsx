@@ -24,6 +24,7 @@ import GiftCardsOrder from "../../../context/GiftCardsOrder";
 import AuthModal from "../../../comps/Auth/AuthModal";
 import axios from 'axios'
 import Swal from "sweetalert2";
+import AuthContext from "../../../context/AuthContext";
 
 
 export const getStaticPaths = async () => {
@@ -59,7 +60,8 @@ export const getStaticPaths = async () => {
 
 
 export default function Products({product}) {
-const {authenticated, authLvl, nationalCodeVerify} = useAuth()
+  const {userAuth} = useContext(AuthContext)
+
 const {giftCardsOrder,setGiftCardsOrder} = useContext(GiftCardsOrder)
   // it's start of submit modal just for upload documents
   const [open, setOpen] = React.useState(false);
@@ -68,8 +70,8 @@ const {giftCardsOrder,setGiftCardsOrder} = useContext(GiftCardsOrder)
     // here we understand that user submitted the national code and condition can send request for straight payment
     // and code in else section run when the national code is not registered and open the uploaddocuments component in modal with open state
     // here open state is for open and close uploadDocument modal dont attention to its public name because of isolations and props drilling
-    if(nationalCodeVerify === 1 && giftCardsOrder.unit != null && giftCardsOrder.amount !== null && giftCardsOrder.countryName !== null ){
-      
+    if(userAuth.nationalCodeVerify === 1 && giftCardsOrder.unit != null && giftCardsOrder.amount !== null && giftCardsOrder.countryName !== null ){
+      setOpen(false)
         setAddToCartLoader(true)
         axios.post('http://sample.localhost/api/product/addOrderRequest',{
          productName: giftCardsOrder.productName,
@@ -88,22 +90,21 @@ const {giftCardsOrder,setGiftCardsOrder} = useContext(GiftCardsOrder)
            window.location.replace(response.data.URL)
          })
        }).then(error => console.log('error logged when calling add order api: ', error))
-    }else if(giftCardsOrder.unit == null && giftCardsOrder.amount == null && giftCardsOrder.countryName == null){
+    }else{
+     if(userAuth.authenticated){
+      setOpen(false)
       Swal.fire({
         position: 'center',
         icon: 'error',
         title: 'لطفا پرچم کشور و قیمت مدنظر خود را کلیک کنید.',
         showConfirmButton: true,
       }); 
-    }
-    
-    else {
-     
-        // this state opens upload modal for auth adn national code
+     }else{
       setOpen(true)
-      
-    
+     }
     }
+    
+   
   }
   const handleCloseAuthModa = () => setOpen(false);
 // it's end of submit modal
@@ -134,9 +135,7 @@ const [unit, setUnit] = useState(null)
    setUnit(clickedFlag.unit)
    setGiftCardsOrder({...giftCardsOrder,productName:productDetails.slug})
   }
-  useEffect(()=>{
 
-  },[giftCardsOrder,authenticated,authLvl])
 
 
   return (
