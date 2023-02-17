@@ -375,7 +375,7 @@ const handleSweetAlert = () => {
       </Stepper>
       <Box sx={{display:'flex',justifyContent:'center', alignItems:'center'}} >
       {activeStep == 0 && <NationalCode activeStep={activeStep} nextStep={nextStep}  />}
-      {activeStep == 1 && <PictureAuth />}
+      {activeStep == 1 && <PictureAuth activeStep={activeStep} nextStep={nextStep} />}
       {activeStep == 2 && <CardNumber activeStep={activeStep} nextStep={nextStep}  />}
       {activeStep == 3 && <p>write your conditions</p>}
 

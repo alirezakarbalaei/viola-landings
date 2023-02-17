@@ -45,8 +45,7 @@ const AuthLoginRegister = (props) => {
     console.log('otp response: ', response)
     setOtpLoader(false)
     if(response.data.success === true && response.data.phoneVerify === true){
-      alert('phone verified')
-      props.setOpen(false)
+      props.setOpen(true)
     }
           });
       }
@@ -106,7 +105,7 @@ const AuthLoginRegister = (props) => {
           return ()=> {
               clearInterval(myInterval);
             };
-      });
+      },[]);
 
   return (
     <>

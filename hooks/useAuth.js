@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useRouter } from 'next/router';
 import AuthContext from '../context/AuthContext';
 
+
 const useAuth = () => {
     const {userAuth, setUserAuth} = useContext(AuthContext)
     const router = useRouter()
@@ -12,7 +13,7 @@ const useAuth = () => {
 
    const logOut = async() => {
     axios.post('http://sample.localhost/api/auth/logout')
-    setAuthenticated(null)
+    setUserAuth({...userAuth,authenticated:null})
     setOpenPopper(false)
     router.push('/')
    }
@@ -22,14 +23,17 @@ const useAuth = () => {
         (
             async function(){
                 try{
-                    const res = await axios.get('http://sample.localhost/api/panel/profile')
-                    await setUserAuth({
-                        nationalCodeVerify: res.data.userInformations.nationalcode_verify,
-                        authenticated: res.data.success,
-                        authLvl: res.data.userInformations.customers,
-                        userAddress: res.data.userAddress,
-                        userBanks: res.data.userBanks,
-                        userInformation: res.data.userInformations
+                    const res = await axios.get('http://sample.localhost/api/panel/profile',{
+                        withCredentials: true,    // IMPORTANT!!!
+                      })
+                    console.log('tru userAuth res: ',res)
+                     setUserAuth({
+                        nationalCodeVerify: res.data.userInformations.nationalcode_verify || null,
+                        authenticated: res.data.success || null,
+                        authLvl: res.data.userInformations.customers || null,
+                        userAddress: res.data.userAddress || null,
+                        userBanks: res.data.userBanks || null,
+                        userInformation: res.data.userInformations || null
                      })
                 }
                 catch(err){
@@ -40,7 +44,7 @@ const useAuth = () => {
             }
         )()
 
-    },[userAuth])
+    },[])
 
     return {openPopper,
          setOpenPopper,

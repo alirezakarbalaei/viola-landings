@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import axios from 'axios'
 export default function middleware(req) {
     let verify = req.cookies.get('ViolaToken');
     let url = req.url;
