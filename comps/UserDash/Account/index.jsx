@@ -9,9 +9,11 @@ import useAxios from '../../../hooks/useAxios'
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 import "swiper/css/navigation";
+import AuthContext from '../../../context/AuthContext'
 
 
 const index = ({changeMenu}) => {
+  const {userAuth, setUserAuth} = useContext(AuthContext)
   const currentBreakPoint = useTheme();
   const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   const lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
@@ -22,10 +24,7 @@ const index = ({changeMenu}) => {
     header: {}
   })
   const [populars, setPopulars] = useState({})
-  const {
-    authenticated,
-    userInformation,
-  } = useAuth()
+
 
 
     // start the avatar color and word generator function
@@ -66,7 +65,7 @@ const index = ({changeMenu}) => {
     }
   },[data])
 
-  return (authenticated ? 
+  return (userAuth.authenticated ? 
     (<Box sx={{
       position: "relative",
       width: "90%",
@@ -76,7 +75,7 @@ const index = ({changeMenu}) => {
   <Box sx={{display:'flex',flexDirection:'row',alignItems:'center',width:'100%',height:'auto'}} >
 <Avatar sx={{width:lessThanMd ? '80px' : '180px', height:lessThanMd ? '80px' : '180px'}}  />
 <Box sx={{display:'flex',flexDirection:'column',gap:'12px'}} >
-        <Typography variant="h1" mx={2} >{userInformation.userName !== null ? userInformation.userName : 'کاربرگرامی'}</Typography>
+        <Typography variant="h1" mx={2} >{userAuth.userInformation.userName !== null ? userAuth.userInformation.userName : 'کاربرگرامی'}</Typography>
         <Box sx={{display:'flex',justyifyContent:'space-between',alignItems:'center',gap:'10px'}} >
         <Typography variant="p" mx={2} >سطح کاربری: سطح اول</Typography>
           <Typography variant='smallText' sx={{ background:'#6A1B9A',color:'#fff',padding:1,cursor:'pointer',textAlign:'center',borderRadius:'30px'}} >ارتقا سطح کاربری</Typography>

@@ -91,7 +91,7 @@ useEffect(() => {
           }}>
           {!userAuth.authenticated && <AuthLoginRegister open={open} setOpen={setOpen} authenticated={authenticated} /> }
    
-          { userAuth.authenticated && userAuth.authLvl === 'level0' || 'level1' && userAuth.nationalCodeVerify === 0 && <UploadDocuments open={open} setOpen={setOpen} />}
+          { userAuth.authenticated && userAuth.authLvl === 'level0' && userAuth.nationalCodeVerify === 0 && <UploadDocuments open={open} setOpen={setOpen} />}
           </Box>
         </Fade>
       </Modal>

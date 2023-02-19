@@ -59,6 +59,13 @@ const NationalCode = ({activeStep, nextStep}) => {
         setLoading(false)
         nextStep()
       }else{
+        Swal.fire({
+          position: 'center',
+          icon: 'error',
+          title: 'مشکلی در ثبت کدملی رخ داد لطفا دوباره سعی کنید.',
+          timer:false,
+          showConfirmButton:false
+        }); 
         setLoading(false)
         
       }
@@ -332,6 +339,10 @@ const UploadDocuments = (props) => {
   const { giftCardsOrder, setGiftCardsOrder } = useContext(GiftCardsOrder)
 
 
+  const handleSubmit = () => {
+    console.log('im handle submit')
+  }
+
   const nextStep = (currentStep) => {
     if (activeStep < 3) setActiveStep((currentStep) => currentStep + 1);
     if(activeStep == 2) handleSweetAlert()
@@ -356,9 +367,9 @@ const handleSweetAlert = () => {
   }  
 
   useEffect(() => {
-  console.log('jigili auth: ', userAuth)
+  console.log('active step: ', activeStep)
     props.setOpen(true)
-  },[open])
+  },[open,activeStep])
 
   return (
     <Box sx={{width:'100%'}} >
@@ -380,16 +391,17 @@ const handleSweetAlert = () => {
       {activeStep == 3 && <p>write your conditions</p>}
 
       </Box>
-      <Box sx={{display:'flex',width:'100%',justifyContent:'center'}}>
-      <Button onClick={() => previousStep()} variant="outlined">
-      مرحله قبلی
-      </Button>
-      <Button  sx={{background:'#FFC23D', color:'#231F20', borderRadius:'15px', ':hover':{
-        background:'purple',color:'#fff'
-      }}} onClick={() => {nextStep(); handleSubmit();}} variant="outlined">
-      مرحله بعد
-      </Button>
-      </Box>
+      {activeStep === 1 && <Box sx={{display:'flex',width:'100%',justifyContent:'center'}}>
+        {/* <Button onClick={() => previousStep()} variant="outlined">
+        مرحله قبلی
+        </Button> */}
+        <Button  sx={{background:'#FFC23D', color:'#231F20', borderRadius:'15px', ':hover':{
+          background:'purple',color:'#fff'
+        }}} onClick={() => {nextStep(); handleSubmit();}} variant="outlined">
+         رد کردن
+        </Button>
+        </Box>
+      }
     </Box>
   );
 };

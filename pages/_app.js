@@ -30,8 +30,8 @@ function MyApp({ Component, pageProps }) {
     countryName: null,
     unit: null,
     amount: null,
-    description: "",
-    note: "",
+    description: null,
+    note: null,
     body: {},
   });
   const [accRechargeOrder, setAccRechargeOrder] = useState({

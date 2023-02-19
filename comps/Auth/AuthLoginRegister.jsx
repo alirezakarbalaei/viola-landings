@@ -16,6 +16,7 @@ import AuthContext from '../../context/AuthContext';
 
 const AuthLoginRegister = (props) => {
   const {userAuth, setUserAuth } = useContext(AuthContext)
+  const {authRefetch} = useAuth()
     const {giftCardsorder, setGiftCardsOrder} = useContext(GiftCardsOrder)
     const [phoneNumber, setPhoneNumber] = useState('')
     const [countryCode, setCountryCode] = useState("+98");
@@ -45,7 +46,15 @@ const AuthLoginRegister = (props) => {
     console.log('otp response: ', response)
     setOtpLoader(false)
     if(response.data.success === true && response.data.phoneVerify === true){
-      props.setOpen(true)
+      Swal.fire({
+        position: 'center',
+        icon: 'success',
+        title: '<p>ورد موفق، بریم برا انتخاب ویژگی های محصول</p>',
+        showConfirmButton: true,
+        confirmButtonText:'بزن بریم'
+      }); 
+      authRefetch()
+      props.setOpen(false)
     }
           });
       }

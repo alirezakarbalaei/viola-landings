@@ -2,6 +2,7 @@ import { useEffect, useState, useContext } from 'react';
 import axios from 'axios';
 import { useRouter } from 'next/router';
 import AuthContext from '../context/AuthContext';
+import Cookies from 'universal-cookie';
 
 
 const useAuth = () => {
@@ -10,34 +11,59 @@ const useAuth = () => {
     const [openPopper, setOpenPopper] = useState(false)
     const [error, setErrpr] = useState(null)
     const [loading, setLoading] = useState(false)
-
+    const cookies = new Cookies()
    const logOut = async() => {
     axios.post('http://sample.localhost/api/auth/logout')
-    setUserAuth({...userAuth,authenticated:null})
+    setUserAuth({...userAuth,authenticated:null,authLvl:null,nationalCodeVerify:0})
     setOpenPopper(false)
     router.push('/')
    }
 
-    useEffect(() => {
+   const authRefetch = async () => {
+        try{
+            const res = await axios.get('http://sample.localhost/api/panel/profile',{
+                withCredentials: true,    // IMPORTANT!!!
+              })
+            console.log('tru userAuth res: ',userAuth)
+             setUserAuth({
+                ...userAuth,
+                nationalCodeVerify: res.data.userInformations.nationalcode_verify,
+                authenticated: res.data.success,
+                authLvl: res.data.userInformations.customers,
+                userAddress: res.data.userAddress,
+                userBanks: res.data.userBanks,
+                userInformation: res.data.userInformations
+             })
+        }
+        catch(err){
+    //    console.log("error inside useAuth: ", err)
+        }finally{
+            setLoading(false)
+        }
+    
+   }
 
+
+    useEffect(() => {
         (
             async function(){
                 try{
                     const res = await axios.get('http://sample.localhost/api/panel/profile',{
                         withCredentials: true,    // IMPORTANT!!!
                       })
-                    console.log('tru userAuth res: ',res)
+                    console.log('tru userAuth res: ',userAuth)
                      setUserAuth({
-                        nationalCodeVerify: res.data.userInformations.nationalcode_verify || null,
-                        authenticated: res.data.success || null,
-                        authLvl: res.data.userInformations.customers || null,
-                        userAddress: res.data.userAddress || null,
-                        userBanks: res.data.userBanks || null,
-                        userInformation: res.data.userInformations || null
+                        ...userAuth,
+                        nationalCodeVerify: res.data.userInformations.nationalcode_verify,
+                        authenticated: res.data.success,
+                        authLvl: res.data.userInformations.customers,
+                        userAddress: res.data.userAddress,
+                        userBanks: res.data.userBanks,
+                        userInformation: res.data.userInformations
                      })
                 }
                 catch(err){
-               console.log("error inside useAuth: ", err)
+            //    console.log("error inside useAuth: ", err)
                 }finally{
                     setLoading(false)
                 }
@@ -49,6 +75,7 @@ const useAuth = () => {
     return {openPopper,
          setOpenPopper,
          logOut,
+         authRefetch,
              error,
               loading,
             }

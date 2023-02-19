@@ -23,7 +23,7 @@ const Flags = ({ prices, handlePrices, productDetails }) => {
   const { giftCardsOrder, setGiftCardsOrder} = useContext(GiftCardsOrder)
   const [selected, setSelected] = useState(0);
   const [flag, setFlag] = useState(prices[0].countryCode); // this is country code
-  const [countryName, setCountryName] = useState('') //this is country name
+  const [countryName, setCountryName] = useState(null) //this is country name
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));

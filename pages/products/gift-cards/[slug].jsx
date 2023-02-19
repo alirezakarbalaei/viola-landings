@@ -90,8 +90,7 @@ const {giftCardsOrder,setGiftCardsOrder} = useContext(GiftCardsOrder)
            window.location.replace(response.data.URL)
          })
        }).then(error => console.log('error logged when calling add order api: ', error))
-    }else{
-     if(userAuth.authenticated){
+    }else if(userAuth.authenticated && giftCardsOrder.unit === null && giftCardsOrder.amount === null && giftCardsOrder.countryName === null){
       setOpen(false)
       Swal.fire({
         position: 'center',
@@ -99,10 +98,19 @@ const {giftCardsOrder,setGiftCardsOrder} = useContext(GiftCardsOrder)
         title: 'لطفا پرچم کشور و قیمت مدنظر خود را کلیک کنید.',
         showConfirmButton: true,
       }); 
+     }else if(userAuth.authenticated && giftCardsOrder.unit === null && giftCardsOrder.amount === null){
+      setOpen(false)
+      Swal.fire({
+        position: 'center',
+        icon: 'error',
+        title: 'برای ادامه یک قیمت انتخاب کنید.',
+        showConfirmButton: true,
+      }); 
      }else{
+      console.log('gift cards order: ', giftCardsOrder)
       setOpen(true)
      }
-    }
+    
     
    
   }
