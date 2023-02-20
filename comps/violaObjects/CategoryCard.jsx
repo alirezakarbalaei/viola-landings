@@ -16,11 +16,13 @@ import Link from 'next/link'
 
 function Media(props) {
   const { loading = false } = props;
-  const { giftCard } = props;
+  const { obj } = props;
+  const {productCategory} = props;
+  console.log('from media: ',obj)
 
   return (
     <Grid container wrap="nowrap">
-      {(loading ? Array.from(new Array(1)) : [giftCard]).map((item, index) => (
+      {(loading ? Array.from(new Array(1)) : [obj]).map((item, index) => (
         <Box
           key={index}
           sx={{
@@ -104,7 +106,7 @@ function Media(props) {
                   width: "100%",
                 }}
               >
-                <Link href={`/products/gift-cards/${item.slug}`} >
+                <Link href={`/products/${productCategory}/${item.slug}`} >
                 <Button
                   variant="outlined"
                   sx={{ mx:1,my:1,border:'1px solid #9e9e9e',':hover' : {
@@ -192,7 +194,7 @@ Media.propTypes = {
   giftCard: PropTypes.array,
 };
 
-export default function CategoryCards({ giftCard }) {
+export default function CategoryCards({ obj,productCategory }) {
   return (
     <Box
       sx={{
@@ -202,7 +204,7 @@ export default function CategoryCards({ giftCard }) {
         userSelect: "none",
       }}
     >
-      <Media loading={false} giftCard={giftCard} />
+      <Media loading={false} obj={obj} productCategory={productCategory} />
     </Box>
   );
 }

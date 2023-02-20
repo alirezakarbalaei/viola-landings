@@ -49,7 +49,7 @@ const AuthLoginRegister = (props) => {
       Swal.fire({
         position: 'center',
         icon: 'success',
-        title: '<p>ورد موفق، بریم برا انتخاب ویژگی های محصول</p>',
+        title: '<p>ورود موفق، بریم برا انتخاب ویژگی های محصول</p>',
         showConfirmButton: true,
         confirmButtonText:'بزن بریم'
       }); 

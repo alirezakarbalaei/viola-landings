@@ -5,11 +5,14 @@ import GiftCardsOrder from "../../context/GiftCardsOrder";
 import axios from "axios";
 import LoadingButton from '@mui/lab/LoadingButton';
 import ShoppingBasketOutlinedIcon from '@mui/icons-material/ShoppingBasketOutlined';
+import useTomans from "../../hooks/useTomans";
 
 const Invoice = ({handleAuthModal,addToCartLoader}) => {
   const { giftCardsOrder, setGiftCardsOrder } = useContext(GiftCardsOrder)
 const [loading, setLoading] = useState(false)
 const [calculatedInvoice, setCalculatedInvoice] = useState({})
+const [commafy] = useTomans()
+
   
  useEffect(() => {
    try{
@@ -73,7 +76,7 @@ const [calculatedInvoice, setCalculatedInvoice] = useState({})
       <Box sx={{ display: "flex", justifyContent: "space-between", fontWeight:'500' }} my={1} >
         <Typography variant="p">قیمت واحد ارزی</Typography>
         {loading ? <CircularProgress color="secondary"  />:
-        <Typography variant="p">{calculatedInvoice.eachUnit}</Typography> 
+        <Typography variant="p">{commafy(calculatedInvoice.eachUnit)}</Typography> 
          }
       </Box>
       <Box sx={{ display: "flex", justifyContent: "space-between", fontWeight:'500' }} my={1}>
@@ -96,7 +99,7 @@ const [calculatedInvoice, setCalculatedInvoice] = useState({})
       <Box sx={{ display: "flex", justifyContent: "space-between", fontWeight:'500' }} my={1} mt={3}>
         <Typography variant="p">مبلغ نهایی</Typography>
         {loading ? <CircularProgress color="secondary"  />:
-        <Typography variant="p">{calculatedInvoice.total}</Typography> 
+        <Typography variant="p">{commafy(calculatedInvoice.total)}</Typography> 
          }
       </Box>
 

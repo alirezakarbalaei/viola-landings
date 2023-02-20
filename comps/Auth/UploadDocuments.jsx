@@ -340,7 +340,26 @@ const UploadDocuments = (props) => {
 
 
   const handleSubmit = () => {
-    console.log('im handle submit')
+    if(activeStep === 3) {
+      alert('active step is 3')
+    }
+    // axios.post('http://sample.localhost/api/product/addOrderRequest',{
+    //   productName: giftCardsOrder.productName,
+    // countryName: giftCardsOrder.countryName,
+    // unit: giftCardsOrder.unit,
+    // amount: giftCardsOrder.amount,
+    // description: giftCardsOrder.description,
+    // note: giftCardsOrder.note,
+    // body: giftCardsOrder.body
+    // }).then(response => {
+    //   axios.post('http://sample.localhost/api/product/complete/order',{
+    //     orderResultId: response.data.data.body.request.ID,
+    //     gateway:'vandar'
+    //   }).then((response) => {
+    //     setAddToCartLoader(false)
+    //     window.location.replace(response.data.URL)
+    //   })
+    // }).then(error => console.log('error logged when calling add order api: ', error))
   }
 
   const nextStep = (currentStep) => {

@@ -10,7 +10,6 @@ export const getStaticProps = async () => {
   const res = await fetch('http://sample.localhost/api/site/gift-cards/products')
   const data = await res.json()
   const giftCardsCat = data.data.items
-
   return {
     props: {
       giftCardsCat,
@@ -20,6 +19,8 @@ export const getStaticProps = async () => {
 
 export default function Index({giftCardsCat}) {
   const currentRoute = useRouter()
+  const productCategory = 'gift-cards'
+
   return (
     <Container maxWidth='xl'>
       <BreadCrumbs currentRoute={currentRoute} categoryPage={giftCardsCat} />
@@ -27,7 +28,7 @@ export default function Index({giftCardsCat}) {
         {
           giftCardsCat.map((giftCard, i) => (
             <Grid item xs={6} sm={6} md={4} lg={4} key={i} my={2} >
-            <CategoryCard giftCard={giftCard} />
+            <CategoryCard obj={giftCard} productCategory={productCategory} />
             </Grid>
           ))
         }
