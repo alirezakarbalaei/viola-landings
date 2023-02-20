@@ -23,7 +23,7 @@ const index = ({changeMenu}) => {
     body: {},
     header: {}
   })
-  const [populars, setPopulars] = useState({})
+  const [populars, setPopulars] = useState()
 
 
 
@@ -62,14 +62,15 @@ const index = ({changeMenu}) => {
   useEffect(() => {
     if(data.data){
       setPopulars(data.data.products)
+      console.log('populars in account dashboard: ',populars)
     }
-  },[data])
+  },[data,populars])
 
   return (userAuth.authenticated ? 
     (<Box sx={{
       position: "relative",
       width: "90%",
-      height: "100vh",
+      height: "100%",
     }} >
 
   <Box sx={{display:'flex',flexDirection:'row',alignItems:'center',width:'100%',height:'auto'}} >
@@ -90,10 +91,10 @@ const index = ({changeMenu}) => {
       >
         محصولات پر مخاطب
       </Typography>
-      <Swiper
-      spaceBetween={lessThanMd? lessThanSm ? 300 : 200 : 410}
+    {populars !== undefined &&  <Swiper
+      spaceBetween={lessThanMd? lessThanSm ? 300 : 200 : 400}
         loop={true}
-        slidesPerView={lessThanMd? lessThanSm ? 2 : 2 : 4}
+        slidesPerView={lessThanMd? lessThanSm ? 2 : 2 : 3}
         navigation={lessThanMd ? true : false}
       >
         {populars.map((popular,i) => (
@@ -103,7 +104,7 @@ const index = ({changeMenu}) => {
             </PopularProductsCard>
           </SwiperSlide>
         ))}
-      </Swiper>
+      </Swiper>}
       </Box>
 
 
@@ -115,7 +116,7 @@ const index = ({changeMenu}) => {
       >
     خرید های قبلی شما
       </Typography>
-      <Swiper
+      {populars !== undefined&& <Swiper
       spaceBetween={lessThanMd? lessThanSm ? 300 : 200 : 410}
         loop={true}
         slidesPerView={lessThanMd? lessThanSm ? 2 : 2 : 4}
@@ -128,8 +129,9 @@ const index = ({changeMenu}) => {
             </PopularProductsCard>
           </SwiperSlide>
         ))}
-      </Swiper>
+      </Swiper>}
       </Box>
+      
 </Box>)
 :
 (

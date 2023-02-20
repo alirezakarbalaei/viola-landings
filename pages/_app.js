@@ -38,7 +38,6 @@ function MyApp({ Component, pageProps }) {
     loginAddress: '',
     userSiteId: '',
     userSitePassword: '',
-    paymantAddressOfSite:'',
     productPrice: '',
     payUnit: ''
   })
