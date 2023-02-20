@@ -61,6 +61,7 @@ const UserDashContent = ({changeMenu}) => {
         p: 4,
         borderRadius: "15px",
         boxShadow: "3px 3px 30px rgba(0, 0, 0, 0.1)",
+        overflow:'hidden'
       }}
     >
       <Box
