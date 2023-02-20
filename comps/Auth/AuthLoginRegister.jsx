@@ -114,7 +114,7 @@ const AuthLoginRegister = (props) => {
           return ()=> {
               clearInterval(myInterval);
             };
-      },[]);
+      });
 
   return (
     <>

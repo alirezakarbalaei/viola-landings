@@ -196,24 +196,24 @@ function Navbar(props) {
       {userAuth.authenticated && <Divider variant="middle" sx={{mb:2}} />}
       { !userAuth.authenticated && <Box sx={{display:'flex', justifyContent:'center', alignItems:'center', gap:'10px'}}  >
       <Link href='/auth' >
-      <Button variant='text' >
+      <Button variant='text' onClick={() => setOpenPopper(false)} >
       ورود یا ثبت نام
       </Button>
       </Link>
       </Box>}
       
       { userAuth.authenticated && <Link href='/userpanel' >
-      <Button variant='text' textAlign='center' >
+      <Button variant='text' textAlign='center'  onClick={() => setOpenPopper(false)} >
          داشبورد
       </Button>
       </Link>}
       <Link href='/' >
-      <Button variant='text' textAlign='center' >
+      <Button variant='text' textAlign='center'  onClick={() => setOpenPopper(false)}>
         گردونه شانس
       </Button>
       </Link>
       <Link href='/' >
-      <Button variant='text' textAlign='center' >
+      <Button variant='text' textAlign='center' onClick={() => setOpenPopper(false)}>
         پشتیبانی
       </Button>
       </Link>
