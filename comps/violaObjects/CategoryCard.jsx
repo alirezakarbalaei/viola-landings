@@ -17,8 +17,8 @@ import Link from 'next/link'
 function Media(props) {
   const { loading = false } = props;
   const { obj } = props;
-  const {productCategory} = props;
-  console.log('from media: ',obj)
+  const { productCategory } = props;
+  console.log('from media: ',productCategory)
 
   return (
     <Grid container wrap="nowrap">

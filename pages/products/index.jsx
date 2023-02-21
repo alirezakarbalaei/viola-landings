@@ -23,8 +23,7 @@ function handleClick(event) {
 
 export default function index({productsData}) {
   const currentRoute = useRouter()
-  const productCategory = productsData.productType
-console.log('products data from all products: ', productsData)
+  const productCategory = null //this value lets categoryCard component decide
   return (
     <Container
    maxWidth='xl'
@@ -38,7 +37,7 @@ console.log('products data from all products: ', productsData)
         {
           productsData.map((productData, i) => (
             <Grid item xs={6} sm={6} md={4} lg={4} key={i} my={2} >
-            <CategoryCard obj={productData} productCategory={productCategory} />
+            <CategoryCard obj={productData} productCategory={productData.ProductType} />
             </Grid>
           ))
         }

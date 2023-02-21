@@ -12,6 +12,7 @@ import GiftCardsOrder from '../../context/GiftCardsOrder';
 import Swal from 'sweetalert2'
 import useAuth from '../../hooks/useAuth';
 import AuthContext from '../../context/AuthContext';
+import ViolaCard from '../violaObjects/ViolaCard'
 
 
 const AuthLoginRegister = (props) => {
@@ -199,6 +200,7 @@ const AuthLoginRegister = (props) => {
         <Typography variant='h1' >
         ویولا، پرداخت آسان ارزی
         </Typography>
+        <ViolaCard/>
         <Box sx={{width:'100%', height:'40%', display:'flex', flexDirection:'column',alignItems:'center' ,justifyContent:'center'}} >
             {/* <Typography variant='cardHeader' mt={5} mb={1} >
             ورود یا ثبت نام
