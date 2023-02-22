@@ -99,8 +99,8 @@ const ViolaCardFront = ({handleMouseEnter, cardRotated}) => {
           textAlign: "right",
         }}
       >
-        <Typography variant="h1" sx={{ color: "#fff" }}>
-          5$
+        <Typography variant="h1" sx={{ color: "#fff",fontStyle:'italic' }}>
+          $?
         </Typography>
       </Box>
       <Box

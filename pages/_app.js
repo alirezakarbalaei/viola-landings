@@ -17,6 +17,8 @@ import { NextResponse } from "next/server";
 import { useRouter } from "next/router";
 import UserTickets from "../context/UserTickets";
 import AuthContext from "../context/AuthContext";
+import ViolaCardContext from "../context/ViolaCardContext";
+import ImplicitInvoiceContext from "../context/ImplicitInvoiceContext";
 
 const cacheRtl = createCache({
   key: "css",
@@ -35,15 +37,23 @@ function MyApp({ Component, pageProps }) {
     body: {},
   });
   const [accRechargeOrder, setAccRechargeOrder] = useState({
-    loginAddress: '',
-    userSiteId: '',
-    userSitePassword: '',
-    productPrice: '',
-    payUnit: ''
+    loginAddress: null,
+    userSiteId: null,
+    userSitePassword: null,
+    productPrice: null,
+    payUnit: "usd"
   })
   
   const [userTickets, setUserTickets] = useState({})
   const [userAuth, setUserAuth] = useState({})
+  const [vcardData, setVcardData] = useState({})
+  const [implicitInvoice,setImplicitInvoice] = useState({
+    username: null,
+    email: null,
+    phoneNumber: null,
+    discountCode:null,
+    description: null
+  })
 
   const [darkMode, setDarkMode] = useState(false);
 
@@ -53,11 +63,13 @@ function MyApp({ Component, pageProps }) {
   return (
     <CacheProvider value={cacheRtl}>
       <AuthContext.Provider value={{userAuth, setUserAuth}} >
+        <ViolaCardContext.Provider value={{vcardData, setVcardData}}>
       <ThemeProvider
         theme={darkMode ? createTheme(darkTheme) : createTheme(lightTheme)}
       >
         <CssBaseline />
         <UserTickets.Provider value={{userTickets, setUserTickets}}>
+        <ImplicitInvoiceContext.Provider value={{implicitInvoice,setImplicitInvoice}}>
           <GiftCardsOrder.Provider
             value={{ giftCardsOrder, setGiftCardsOrder }}
           >
@@ -69,8 +81,10 @@ function MyApp({ Component, pageProps }) {
             </FilteredGiftCards.Provider>
             </AccRechargeOrders.Provider>
           </GiftCardsOrder.Provider>
+          </ImplicitInvoiceContext.Provider>
         </UserTickets.Provider>
       </ThemeProvider>
+      </ViolaCardContext.Provider>
       </AuthContext.Provider>
     </CacheProvider>
   );

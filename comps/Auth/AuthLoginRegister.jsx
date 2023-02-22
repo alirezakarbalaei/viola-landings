@@ -13,9 +13,12 @@ import Swal from 'sweetalert2'
 import useAuth from '../../hooks/useAuth';
 import AuthContext from '../../context/AuthContext';
 import ViolaCard from '../violaObjects/ViolaCard'
+import AddCardIcon from '@mui/icons-material/AddCard';
+import ViolaCardContext from '../../context/ViolaCardContext';
 
 
 const AuthLoginRegister = (props) => {
+  const {vcardData, setVcardData} = useContext(ViolaCardContext)
   const {userAuth, setUserAuth } = useContext(AuthContext)
   const {authRefetch} = useAuth()
     const {giftCardsorder, setGiftCardsOrder} = useContext(GiftCardsOrder)
@@ -25,6 +28,8 @@ const AuthLoginRegister = (props) => {
     const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
     const [otpPage, setOtpPage] = useState(false)
     const [ userTempInfo, setUserTempInfo ] = useLocalStorage('userTempInfo',null)
+    // below field temporary set a var from entered viola card response from api to localstorage the value should be delete after register or login with number
+  const [ vcardId, setVcardId ] = useLocalStorage('__qwsd23aASfd',null)
     const [otpCode, setOtpCode] = useState('')
     const [verification, setVerification] = useState('')
     const router = useRouter()
@@ -33,6 +38,8 @@ const AuthLoginRegister = (props) => {
     const [seconds, setSeconds ] =  useState(initialSeconds);
     const [otpLoader, setOtpLoader] = useState(false)
     const [registerLoader, setRegisterLoader] = useState(false)
+    const [activatedViolaCard, setActivatedViolaCard] = useState(false)
+
   
     const otpHandler = (otpCode) => {
       setOtpCode(otpCode)
@@ -44,7 +51,6 @@ const AuthLoginRegister = (props) => {
       secret:otpCode
   }
   ).then(response => {
-    console.log('otp response: ', response)
     setOtpLoader(false)
     if(response.data.success === true && response.data.phoneVerify === true){
       Swal.fire({
@@ -80,7 +86,6 @@ const AuthLoginRegister = (props) => {
           phone: phoneNumber,
           country_code:countryCode
         }).then(res => {
-          console.log('res of register: ',res)
           setRegisterLoader(false)
           setUserTempInfo({token:res.data.secret,phone:res.data.phone})
               setOtpPage(true) 
@@ -88,6 +93,10 @@ const AuthLoginRegister = (props) => {
           
       }
     };
+    const submitViolaCard = async () => {
+      
+     console.log('vcard data: ', vcardData)
+    }
 
 
     const sendOtpAgain = async () => {
@@ -97,7 +106,6 @@ const AuthLoginRegister = (props) => {
       setSeconds(60)
     }
 
-    console.log('from Auth context: ', userAuth)
     useEffect(()=>{
       let myInterval = setInterval(() => {
               if (seconds > 0) {
@@ -194,13 +202,20 @@ const AuthLoginRegister = (props) => {
         height: "70%",
       }}
     >
-            <Box sx={{width:{ xs: 150, sm: 150, md: 150, lg: 150}}} >
+      <Button variant='contained' sx={{my:2}} onClick={() => setActivatedViolaCard(!activatedViolaCard)} endIcon={<AddCardIcon/>} >{activatedViolaCard ? 'حذف' : 'افزودن'} ویولا کارت</Button>
+       { activatedViolaCard ? 
+       <Box sx={{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'space-around',gap:'10px'}} >
+       <ViolaCard/>
+       <Button onClick={submitViolaCard} variant='contained' color="success" sx={{color:'#fff'}} >ثبت</Button>
+       </Box>
+       :
+       <Box sx={{width:{ xs: 150, sm: 150, md: 150, lg: 150}}} >
         <ViolaLogo />
         </Box>
-        <Typography variant='h1' >
+        }
+        <Typography variant='h1' my={1} >
         ویولا، پرداخت آسان ارزی
         </Typography>
-        <ViolaCard/>
         <Box sx={{width:'100%', height:'40%', display:'flex', flexDirection:'column',alignItems:'center' ,justifyContent:'center'}} >
             {/* <Typography variant='cardHeader' mt={5} mb={1} >
             ورود یا ثبت نام

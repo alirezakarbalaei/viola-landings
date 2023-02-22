@@ -60,9 +60,7 @@ export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, s
   const [uploadWidth, setUploadWidth] = useState(true)
 
  
-useEffect(() => {
-  console.log('userAuth from main modal : ', userAuth)
-},[])
+
   return (
     <div >
       <Modal
@@ -75,6 +73,7 @@ useEffect(() => {
         BackdropProps={{
           timeout: 500,
         }}
+        sx={{zIndex:1000000}}
       >
         <Fade in={open} sx={{filter: open ? "blur(3px)" : "none"}} >
           <Box sx={style} style={{

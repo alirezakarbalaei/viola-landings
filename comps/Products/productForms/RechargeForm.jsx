@@ -1,4 +1,4 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext, useEffect } from "react";
 import axios from "axios";
 import { object, string } from "yup";
 import { Box, Typography, TextField, Button, Grid } from "@mui/material";
@@ -25,23 +25,29 @@ const currencies = [
 ];
 
 export default function RechargeForm() {
-  const {accRechargeOrder, setAccRechargeOrder} = useContext(AccRechargeOrders)
-  const retriveFormValues = () => {
-    setAccRechargeOrder({ ...accRechargeOrder, ...values });
-  };
+  const { accRechargeOrder, setAccRechargeOrder } =
+    useContext(AccRechargeOrders);
+  // const retriveFormValues = () => {
+  //   // setAccRechargeOrder({values});
+  //   console.log("recharge form formik.values: ", ...values);
+  // };
 
-  const { values, handleBlur, errors, touched, handleChange, handleSubmit } =
+  const formik =
     useFormik({
       initialValues: {
-        loginAddress: "",
-        userSiteId: "",
-        userSitePassword: "",
-        paymantAddressOfSite: "",
-        productPrice: "",
-        payUnit: "",
+        loginAddress: null,
+        userSiteId: null,
+        userSitePassword: null,
+        productPrice: null,
+        payUnit: "usd",
       },
       validationSchema: accountRechargeSchema,
     });
+
+    useEffect(() => {
+      console.log("recharge form formik.values: ", formik.values);
+setAccRechargeOrder({...accRechargeOrder,...formik.values})
+    },[formik.values])
 
   return (
     <Grid item xs={12} sm={12} md={6} lg={6}>
@@ -55,84 +61,69 @@ export default function RechargeForm() {
         <Typography variant="h2" my={2}>
           اطلاعات خرید خود را وارد کنید
         </Typography>
-        <form onChange={retriveFormValues}>
+        <form>
           <Grid container spacing={2}>
             <Grid item xs={12} sm={12} md={12} lg={12}>
               <TextField
                 sx={{ width: "100%" }}
-                value={values.loginAddress}
-                onChange={handleChange}
-                onBlur={handleBlur}
+                value={formik.values.loginAddress}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
                 id="loginAddress"
                 label={
-                  errors.loginAddress && touched.loginAddress
+                  formik.errors.loginAddress && formik.touched.loginAddress
                     ? "خطا در فرمت نوشته"
                     : "آدرس لاگین سایت مورد نظر"
                 }
-                error={errors.loginAddress}
+                error={formik.errors.loginAddress}
               />
             </Grid>
 
             <Grid item xs={12} sm={12} md={6} lg={6}>
               <TextField
                 sx={{ width: "100%" }}
-                value={values.userSiteId}
-                onChange={handleChange}
-                onBlur={handleBlur}
+                value={formik.values.userSiteId}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
                 id="userSiteId"
                 label={
-                  errors.userSiteId && touched.userSiteId
+                  formik.errors.userSiteId && formik.touched.userSiteId
                     ? "خطا در آیدی شما"
                     : "آیدی شما در سایت"
                 }
-                error={errors.userSiteId}
+                error={formik.errors.userSiteId}
               />
             </Grid>
 
             <Grid item xs={12} sm={12} md={6} lg={6}>
               <TextField
                 sx={{ width: "100%" }}
-                value={values.userSitePassword}
-                onChange={handleChange}
-                onBlur={handleBlur}
+                value={formik.values.userSitePassword}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
                 id="userSitePassword"
                 label={
-                  errors.userSitePassword && touched.userSitePassword
+                  formik.errors.userSitePassword && formik.touched.userSitePassword
                     ? "خطا در  پسورد"
                     : "پسورد شما در سایت"
                 }
-                error={errors.userSitePassword}
+                error={formik.errors.userSitePassword}
               />
             </Grid>
 
             <Grid item sx={12} sm={12} md={6} lg={4}>
               <TextField
                 sx={{ width: "100%" }}
-                value={values.paymantAddressOfSite}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                id="paymantAddressOfSite"
-                label={
-                  errors.paymantAddressOfSite && touched.paymantAddressOfSite
-                    ? "خطا در آدرس صفحه پرداخت"
-                    : "آدرس صفحه پرداخت در سایت"
-                }
-                error={errors.paymantAddressOfSite}
-              />
-            </Grid>
-            <Grid item sx={12} sm={12} md={6} lg={4}>
-              <TextField
-                sx={{ width: "100%" }}
-                value={values.productPrice}
-                onChange={handleChange}
-                onBlur={handleBlur}
+                value={formik.values.productPrice}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
                 id="productPrice"
                 label={
-                  errors.productPrice && touched.productPrice
+                  formik.errors.productPrice && formik.touched.productPrice
                     ? "خطا در مبلغ پرداختی"
                     : "مبلغ پرداختی در سایت"
                 }
-                error={errors.productPrice}
+                error={formik.errors.productPrice}
               />
             </Grid>
 

@@ -1,6 +1,8 @@
 import React from "react";
 import {Grid, Box, Button, Container, Typography, useTheme, useMediaQuery } from "@mui/material";
-
+import Link from 'next/link'
+import Image from 'next/image'
+import ChevronLeftOutlinedIcon from '@mui/icons-material/ChevronLeftOutlined';
 
 const heroHeaderPic = {
   width: "80%",
@@ -23,53 +25,68 @@ function HeroHeader() {
       url:''
     },
     {
-      src:"/assets/header/youtube.svg"
+      src:"/assets/header/youtube.svg",
+      url:''
     },
     {
-      src:"/assets/header/visa.svg"
+      src:"/assets/header/visa.svg",
+      url:'/products/gift-cards/visa-virtual-card'
     },
     {
-      src:"/assets/header/adobe.svg"
+      src:"/assets/header/adobe.svg",
+      url:''
     },
     {
-      src:"/assets/header/ps.svg"
+      src:"/assets/header/ps.svg",
+      url:'/products/gift-cards/play-station'
     },
     {
-      src:"/assets/header/figma.svg"
+      src:"/assets/header/figma.svg",
+      url:'/products/account-recharge/figma'
     },
     {
-      src:"/assets/header/ahrefs.svg"
+      src:"/assets/header/ahrefs.svg",
+      url:'/products/account-recharge/ahrefs'
     },
     {
-      src:"/assets/header/google.svg"
+      src:"/assets/header/google.svg",
+      url:''
     },
     {
-      src:"/assets/header/spotify.svg"
+      src:"/assets/header/spotify.svg",
+      url:'/products/gift-cards/spotify'
     },
     {
-      src:"/assets/header/pubg.svg"
+      src:"/assets/header/pubg.svg",
+      url:''
     },
     {
-      src:"/assets/header/twitterbluetick.svg"
+      src:"/assets/header/twitterbluetick.svg",
+      url:''
     },
     {
-      src:"/assets/header/udemy.svg"
+      src:"/assets/header/udemy.svg",
+      url:''
     },
    
   ]
 
   const overlayCards = [
     {
-      value:'شارژ بروکری'
+      value:'شارژ بروکری',
+      url:'/products'
     },
     {
-      value:'پرداخت بین‌الملل'
+      value:'پرداخت بین‌الملل',
+      url:'/products'
     },
     {
-      value:'پرداخت ارزی'
+      value:'پرداخت ارزی',
+      url:'/products/exchange/tether'
     },
     {
-      value:'همه سرویس‌ها'
+      value:'همه سرویس‌ها',
+      url:'/products'
     },
   ]
   
@@ -147,12 +164,17 @@ function HeroHeader() {
                   justifyContent:'center',
                   alignItems:'center',
                 }}>
-                  <img style={{width:lessThanMid ? '74px' : '111px',height:'111px'}} src={headerCard.src}  alt="" />
+                  <Box sx={{width:lessThanMid ? '74px' : '111px',height:'111px',cursor:'pointer'}} >
+
+                    <Link href={headerCard.url} >
+                  <Image width='100%' height='100%' layout='responsive' src={headerCard.src}  alt="" />
+                    </Link>
+                  </Box>
                 </Grid>
               ))
               }
             </Grid>
-            <Typography variant='cardHeader'  sx={{color:'#fff',mt:{xs:0,sm:0,md:1,lg:1}}} >محصولات پرفروش</Typography>
+            <Typography variant='body1'  sx={{color:'#fff',mt:{xs:0,sm:0,md:1,lg:1}}} >محصولات پرفروش</Typography>
             {/* end header information in mobile mode */}
 
 
@@ -160,7 +182,7 @@ function HeroHeader() {
           </Grid>
           <Grid
             item
-            sx={{ direction: heroDirection === "rtl" ? "rtl" : "ltr",position:'relative',mb:{xs:1,} }}
+            sx={{ direction: heroDirection === "rtl" ? "rtl" : "ltr",position:'relative' }}
             xs={12}
             md={6}
             my={8}
@@ -170,15 +192,18 @@ function HeroHeader() {
                 display: { xs: "none", sm: "none", md: "flex" },
                 flexDirection: "column",
                 alignItems: "center",
-                mr:2
+                justifyContent:'center',
               }}
             >
-              <img
-              width="264px"
-              height="230px"
+              <Box sx={{width:'264px', height:'230px'}} >
+              <Image
+              width="100%"
+              height="100%"
+              layout="responsive"
               src="/assets/logo/white-logo.svg"
               alt=""
             />
+              </Box>
               <Typography mt={3} variant="h1" color="text.tritary">
               ویولا، امن‌ترین راهکار پرداخت ارزی
               </Typography>
@@ -203,8 +228,10 @@ function HeroHeader() {
                 }} >
 
                   {overlayCards.map((overlayCard, index) => (
+<Link href={overlayCard.url} key={index}>
 
-                <Button variant='contained' key={index} sx={{
+
+                <Button variant='contained'  sx={{
                   background: '#ffe259',
                   background: '-webkit-linear-gradient(to left, #ffe259, #ffa751)',
                   background: 'linear-gradient(to right, #ffe259, #ffa751)',
@@ -219,10 +246,12 @@ function HeroHeader() {
                   justifyContent:'center',
                   alignItems:'center',
                   boxShadow: '3px 3px 30px rgba(0, 0, 0, 0.15)',
-                  }}>
+                  }}
+                  endIcon={<ChevronLeftOutlinedIcon/>}
+                  >
                     {overlayCard.value}
-                 <img style={{margin:'0 13px'}} src="/assets/header/leftArrow.svg" alt="" />
                 </Button>
+</Link>
                   ))}
                 
       </Box>
@@ -239,7 +268,7 @@ function HeroHeader() {
         fontWeight:'500'
       }}  >
         
-
+<Link href='/products'>
         <Button variant='contained' sx={{
                     background: '#ffe259',
                     background: '-webkit-linear-gradient(to right, #ffe259, #ffa751)',
@@ -252,11 +281,13 @@ function HeroHeader() {
                   alignItems:'center',
                   boxShadow: '3px 3px 30px rgba(0, 0, 0, 0.15)',
                   color:'#555555'
-                  }}>
+                  }}
+                  endIcon={<ChevronLeftOutlinedIcon/>}
+                  >
                  همه سرویس‌ها
-                 <img style={{margin:'0 13px'}} src="/assets/header/leftArrow.svg" alt="" />
+              
                 </Button>
-
+                </Link>
 
       </Box>
       </Container>

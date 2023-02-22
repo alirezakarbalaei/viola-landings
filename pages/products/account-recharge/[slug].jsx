@@ -6,7 +6,7 @@ import {
   Flags,
   Illustration,
   GiftcardPrices,
-  ProductInvoice,
+  InvoiceForm,
   ProductDetail,
   ProductComments,
   RechargeForm,
@@ -19,6 +19,12 @@ import Canada from "../../../public/assets/Products/flags/ca.svg";
 import Spain from "../../../public/assets/Products/flags/ea.svg";
 import ProductsContext from "../../../context/ProductsContext";
 import { accountRecharge } from '../../../comps/Products/VisualConfigs/AccountRecharge';
+import AuthModal from "../../../comps/Auth/AuthModal";
+import axios from 'axios'
+import Swal from "sweetalert2";
+import AuthContext from "../../../context/AuthContext";
+import AccRechargeOrders from "../../../context/AccRechargeOrders";
+import useAuth from "../../../hooks/useAuth";
 
 
 export const getStaticPaths = async () => {
@@ -52,6 +58,68 @@ export const getStaticPaths = async () => {
 
 
 export default function Products({ product }) {
+  const {userAuth} = useContext(AuthContext)
+
+  const {accRechargeOrder, setAccRechargeOrder} = useContext(AccRechargeOrders)
+  // it's start of submit modal just for upload documents
+  const [open, setOpen] = React.useState(false);
+  const [addToCartLoader, setAddToCartLoader] = useState(false)
+  const handleAuthModal = () => {
+    console.log('test: ', accRechargeOrder)
+    // here we understand that user submitted the national code and condition can send request for straight payment
+    // and code in else section run when the national code is not registered and open the uploaddocuments component in modal with open state
+    // here open state is for open and close uploadDocument modal dont attention to its public name because of isolations and props drilling
+    if(userAuth.nationalCodeVerify === 1 && accRechargeOrder.payUnit != null && accRechargeOrder.productPrice !== null ){
+      setOpen(false)
+        setAddToCartLoader(true)
+        axios.post('http://sample.localhost/api/product/addOrderRequest',{
+         productName: accRechargeOrder.productName,
+       countryName: "آمریکا",
+       unit: accRechargeOrder.payUnit,
+       amount: accRechargeOrder.productPrice,
+       description: accRechargeOrder.description,
+       note: accRechargeOrder.note,
+       body: {
+        username: accRechargeOrder.userSiteId,
+        password: accRechargeOrder.userSitePassword,
+        AddressDesiredSite: accRechargeOrder.loginAddress,
+      }
+       }).then(response => {
+         axios.post('http://sample.localhost/api/product/complete/order',{
+           orderResultId: response.data.data.body.request.ID,
+           gateway:'vandar'
+         }).then((response) => {
+           setAddToCartLoader(false)
+           window.location.replace(response.data.URL)
+         })
+       }).then(error => console.log('error logged when calling add order api: ', error))
+    }else if(userAuth.authenticated && accRechargeOrder.productPrice === null){
+      setOpen(false)
+      Swal.fire({
+        position: 'center',
+        icon: 'error',
+        title: 'لطفا قیمت محصول مورد نظر را وارد کنید.',
+        showConfirmButton: true,
+      }); 
+     }else if(userAuth.authenticated && accRechargeOrder.productPrice === null){
+      setOpen(false)
+      Swal.fire({
+        position: 'center',
+        icon: 'error',
+        title: 'برای ادامه یک قیمت انتخاب کنید.',
+        showConfirmButton: true,
+      }); 
+     }else{
+      setOpen(true)
+     }
+    
+    
+   
+  }
+  const handleCloseAuthModa = () => setOpen(false);
+// it's end of submit modal
+
+
 // started states for dyamic components
 // Cp keys define component and Cf key defines Config
 const [breadCrumbsCp, setBreadCrumbsCp] = useState(accountRecharge.breadCrumbsCf);
@@ -99,6 +167,7 @@ const [relatedProducts, setRelatedProducts] = useState(product.related_products)
 
   return (
     <Container maxWidth="xl">
+            <AuthModal open={open} setOpen={setOpen} handleAuthModal={handleAuthModal} handleCloseAuthModa={handleCloseAuthModa} /> {/*this modal will open when submit the product*/}
 {breadCrumbsCp && <BreadCrumbs/> }
       <Grid
         container
@@ -121,8 +190,8 @@ const [relatedProducts, setRelatedProducts] = useState(product.related_products)
       </Grid>
 
       <Grid container sx={{ justifyContent: "space-between" }} spacing={3} mb='100px' >
-        <ProductInvoice />
-        <Invoice />
+        <InvoiceForm  />
+        <Invoice whichProduct='accountrecharge' handleAuthModal={handleAuthModal} addToCartLoader={addToCartLoader} setAddToCartLoader={setAddToCartLoader}  />
       </Grid>
       <ProductDetail productDetails={productDetails} />
       <RelatedProducts relatedProducts={relatedProducts} />

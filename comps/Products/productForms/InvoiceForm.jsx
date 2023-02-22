@@ -1,4 +1,4 @@
-import React, { useState, useEffect,useContext } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import axios from "axios";
 import { object, string } from "yup";
 import { Box, Typography, TextField, Button, Grid } from "@mui/material";
@@ -6,39 +6,40 @@ import SpotifySvg from '../../../public/assets/Products/spotify.svg';
 import Us from '../../../public/assets/Products/flags/us.svg';
 import England from '../../../public/assets/Products/flags/gb-eng.svg'
 import { useFormik } from 'formik';
-import ReactPhoneInput from 'react-phone-input-material-ui';
-import GiftCardsOrder from "../../../context/GiftCardsOrder";
 import { invoiceSchema } from "../../../schemas";
+import ImplicitInvoiceContext from "../../../context/ImplicitInvoiceContext";
 
 
 
 
 
 
-const ProductInvoice = () => {
-  const {giftCardsOrder, setGiftCardsOrder} = useContext(GiftCardsOrder)
-
+const InvoiceForm = () => {
+const {implicitInvoice, setImplicitInvoice} = useContext(ImplicitInvoiceContext)
 
   
-  const retriveFormValues = () => {
-    setGiftCardsOrder({...giftCardsOrder,...values})
-  }
+  
 
-  const {values, handleBlur, errors, touched, handleChange, handleSubmit} = useFormik({
+  const formik = useFormik({
     initialValues: {
-      username: '',
-      email: '',
-      phoneNumber: '',
-      discountCode:'',
-      description: ''
+      username: null,
+      email: null,
+      phoneNumber: null,
+      discountCode:null,
+      description: null
     },
     validationSchema: invoiceSchema,
-    
+     
   })
 
+ useEffect(() => {
+   console.log('implicit invoice: ', implicitInvoice)
+  setImplicitInvoice(() => formik.values)
+  },[formik])
 
   return (
-      <form onChange={retriveFormValues} >
+    <Grid item xs={12} sm={12} md={6} lg={6}>
+      <form>
           <Box>
             <Typography variant="h1" my={3}
             >تکمیل اطلاعات سفارش شما</Typography>
@@ -48,36 +49,36 @@ const ProductInvoice = () => {
                   sx={{width:'100%',
 
                   }}
-                  value={values.username}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
+                  value={formik.values.username}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
                   id="username"
-                  label={errors.username  && touched.username ? 'خطا در فرمت نوشته' : 'نام کاربری'}
-                  error={errors.username}
+                  label={formik.errors.username  && formik.touched.username ? 'خطا در فرمت نوشته' : 'نام کاربری'}
+                  error={formik.errors.username}
                    />
                 </Grid>
 
                 <Grid item xs={12} sm={12} md={6} lg={6}>
                 <TextField 
                 sx={{width:'100%'}}
-                  value={values.email}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
+                  value={formik.values.email}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
                   id="email"
-                  label={errors.email  && touched.email ? 'ایمیل نامعتبر است' : 'ایمیل'}
-                  error={errors.email}
+                  label={formik.errors.email  && formik.touched.email ? 'ایمیل نامعتبر است' : 'ایمیل'}
+                  error={formik.errors.email}
                    />
                 </Grid>
 
                 <Grid item xs={12} sm={12} md={6} lg={6}>
                 <TextField 
                 sx={{width:'100%'}}
-                  value={values.phoneNumber}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
+                  value={formik.values.phoneNumber}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
                   id="phoneNumber"
-                  label={errors.phoneNumber  && touched.phoneNumber ? 'نقص در فرمت شماره' : 'شماره تماس'}
-                  error={errors.phoneNumber}
+                  label={formik.errors.phoneNumber  && formik.touched.phoneNumber ? 'نقص در فرمت شماره' : 'شماره تماس'}
+                  error={formik.errors.phoneNumber}
                    />
                 </Grid>
 
@@ -85,20 +86,20 @@ const ProductInvoice = () => {
                 <Grid item xs={12} sm={12} md={6} lg={6}>
                 <TextField 
                 sx={{width:'100%'}}
-                  value={values.discountCode}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
+                  value={formik.values.discountCode}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
                   id="discountCode"
-                  label={errors.discountCode  && touched.discountCode ? 'کد تخفیف نامعتبر است' : 'کد تخفیف'}
-                  error={errors.discountCode}
+                  label={formik.errors.discountCode  && formik.touched.discountCode ? 'کد تخفیف نامعتبر است' : 'کد تخفیف'}
+                  error={formik.errors.discountCode}
                   placeholder='cWsz0rW3Kt'
                    />
                 </Grid>
 
                 <Grid item xs={12} sm={12} md={12} lg={12} >
                 <TextField
-                value={values.description}
-                onChange={handleChange}
+                value={formik.values.description}
+                onChange={formik.handleChange}
                     label="پیام خود را وارد کنید"
                     multiline
                     maxRows={4}
@@ -116,7 +117,8 @@ const ProductInvoice = () => {
               </Grid>
           </Box>
       </form>
+      </Grid>
   )
 }
 
-export default ProductInvoice
+export default InvoiceForm

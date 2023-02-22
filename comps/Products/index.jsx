@@ -1,7 +1,7 @@
 export { default as ProductDetail } from './ProductDetail';
 export { default as Illustration } from './Illustration';
 export { default as Flags } from './Flags';
-export { default as ProductInvoice } from './ProductInvoice';
+export { default as InvoiceForm } from './productForms/InvoiceForm'
 export { default as Invoice } from './Invoice';
 export { default as BreadCrumbs } from './BreadCrumbs';
 export { default as ProductComments } from './ProductComments';

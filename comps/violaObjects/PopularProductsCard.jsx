@@ -8,6 +8,7 @@ function PopularProductsCard({ children, title,price, category, slug, id, simple
   const [commafy] = useTomans()
  
   return (
+    <Link href={`/products/${category}/${slug}`} >
     <Card
       sx={{
         position: "relative",
@@ -81,11 +82,14 @@ function PopularProductsCard({ children, title,price, category, slug, id, simple
         }
         <Box sx={{display:'flex',justifyContent:'flex-end',width:'100%'}} >
           <Link  href={`/products/${category}/${slug}`} >
+            <a href={`/products/${category}/${slug}`}>
         <Button sx={{ background: "#FFC23D", width:'131px', fontWeight:'500' }}>شارژ اکانت</Button>
+        </a>
           </Link>
         </Box>
       </CardContent>
     </Card>
+    </Link>
   );
 }
 

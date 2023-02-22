@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useContext, useEffect} from "react";
 import { Box, Typography, Stack, TextField, InputBase } from "@mui/material";
 import Image from "next/image";
 import AppleIcon from "@mui/icons-material/Apple";

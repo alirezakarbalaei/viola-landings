@@ -6,7 +6,7 @@ import {
   Flags,
   Illustration,
   GiftcardPrices,
-  ProductInvoice,
+  InvoiceForm,
   ProductDetail,
   ProductComments,
   RechargeForm,
@@ -176,8 +176,8 @@ const [unit, setUnit] = useState(null)
         spacing={3}
         mb="100px"
       >
-        <ProductInvoice />
-        <Invoice handleAuthModal={handleAuthModal} addToCartLoader={addToCartLoader} setAddToCartLoader={setAddToCartLoader} />
+        <InvoiceForm whichProduct='giftcards' giftCardsOrder={giftCardsOrder} setGiftCardsOrder={setGiftCardsOrder} />
+        <Invoice whichProduct='giftcard' handleAuthModal={handleAuthModal} addToCartLoader={addToCartLoader} setAddToCartLoader={setAddToCartLoader} />
       </Grid>
       <RelatedProducts relatedProducts={relatedProducts} />
       <ProductDetail productDetails={productDetails}  />
