@@ -9,7 +9,7 @@ import ShoppingBasketOutlinedIcon from "@mui/icons-material/ShoppingBasketOutlin
 import useTomans from "../../hooks/useTomans";
 import Image from 'next/image'
 
-const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct }) => {
+const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct,amount, unit }) => {
   const { giftCardsOrder, setGiftCardsOrder } = useContext(GiftCardsOrder);
   const { accRechargeOrder, setAccRechargeOrder } =
     useContext(AccRechargeOrders);
@@ -18,15 +18,15 @@ const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct }) => {
   const [commafy] = useTomans();
 
   useEffect(() => {
-    if (whichProduct === "giftcard" && giftCardsOrder.unit !== null && giftCardsOrder.amount !== null) {
+    if (whichProduct === "giftcard" && unit !== null && amount !== 0) {
       console.log("entered calculation of gc invoice");
       try {
           setLoading(true);
           setCalculatedInvoice({});
           axios
             .post("http://sample.localhost/api/getPrice", {
-              unit: giftCardsOrder.unit,
-              amount: giftCardsOrder.amount,
+              unit: unit,
+              amount: amount,
             })
             .then((response) => {
               setLoading(false);
@@ -34,25 +34,27 @@ const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct }) => {
             });
         
       } catch (err) {}
-    } else if (whichProduct === "accountrecharge" &&  accRechargeOrder.productPrice !== null) {
-      console.log("entered calculation of acc invoice");
-      try {
-          setLoading(true);
-          setCalculatedInvoice({});
-          axios
-            .post("http://sample.localhost/api/getPrice", {
-              unit: "usd",
-              amount: accRechargeOrder.productPrice,
-            })
-            .then((response) => {
-              setLoading(false);
-              setCalculatedInvoice(response.data.data);
-            });
+    }
+   //   else if (whichProduct === "accountrecharge" &&  accRechargeOrder.productPrice !== null) {
+    //   console.log("entered calculation of acc invoice");
+    //   try {
+    //       setLoading(true);
+    //       setCalculatedInvoice({});
+    //       axios
+    //         .post("http://sample.localhost/api/getPrice", {
+    //           unit: "usd",
+    //           amount: accRechargeOrder.productPrice,
+    //         })
+    //         .then((response) => {
+    //           setLoading(false);
+    //           setCalculatedInvoice(response.data.data);
+    //         });
         
-      } catch (err) {
-        console.log("this error logged from invoice", err);
-      }
-    } else {
+    //   } catch (err) {
+    //     console.log("this error logged from invoice", err);
+    //   }
+    // }
+     else {
       console.log("this is a custom product");
     }
   }, [giftCardsOrder, accRechargeOrder]);

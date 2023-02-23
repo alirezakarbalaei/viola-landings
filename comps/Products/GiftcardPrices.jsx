@@ -20,20 +20,22 @@ import "swiper/css";
 import 'swiper/css/pagination'
 import GiftCardsOrder from "../../context/GiftCardsOrder";
 
-export default function GiftcardPrices({ unit }) {
+export default function GiftcardPrices({ unit,amounts,selectedAmount,setSelectedAmount }) {
   const { giftCardsOrder, setGiftCardsOrder } = useContext(GiftCardsOrder)
 const [selected, setSelected] = useState(0)
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
-  const { filterPrice } = useContext(FilteredGiftCards);
-  const [price, setPrice] = useState();
   const handlePrice = (i,price,unit) => {
     setSelected(i)
-    setGiftCardsOrder({...giftCardsOrder,amount:price,unit:unit})
+    setSelectedAmount(price)
+
   }
 
-  return (
+
+
+
+  return (amounts !== undefined && 
     <Grid item xs={12} sm={12} md={12} lg={12} mb={8}>
       <Typography variant="h1" mb={3}>
         مبلغ گیفت کارت را انتخاب کنید
@@ -48,7 +50,7 @@ const [selected, setSelected] = useState(0)
         className="giftCardPriceSwiperContainer"
       >
    
-          {filterPrice.map((price, i) => (
+          {amounts.map((price, i) => (
            
               <SwiperSlide
               value={price}

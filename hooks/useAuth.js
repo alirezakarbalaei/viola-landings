@@ -24,7 +24,7 @@ const useAuth = () => {
             const res = await axios.get('http://sample.localhost/api/panel/profile',{
                 withCredentials: true,    // IMPORTANT!!!
               })
-            console.log('tru userAuth res: ',userAuth)
+            // console.log('tru userAuth res: ',userAuth)
              setUserAuth({
                 ...userAuth,
                 nationalCodeVerify: res.data.userInformations.nationalcode_verify,
@@ -51,7 +51,7 @@ const useAuth = () => {
                     const res = await axios.get('http://sample.localhost/api/panel/profile',{
                         withCredentials: true,    // IMPORTANT!!!
                       })
-                    console.log('tru userAuth res: ',userAuth)
+                    // console.log('tru userAuth res: ',userAuth)
                      setUserAuth({
                         ...userAuth,
                         nationalCodeVerify: res.data.userInformations.nationalcode_verify,
