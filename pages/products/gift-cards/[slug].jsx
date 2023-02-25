@@ -63,27 +63,64 @@ export default function Products({ product }) {
   // it's start of submit modal just for upload documents
   const [open, setOpen] = React.useState(false);
   const [addToCartLoader, setAddToCartLoader] = useState(false);
+
+  // it's end of submit modal
+
+  const currentRoute = useRouter();
+  const [relatedProducts, setRelatedProducts] = useState(
+    product.related_products
+  );
+  const [otherProducts, setOtherProducts] = useState(product.other_services);
+  const [productDetails, setProductDetails] = useState(product.productDetails);
+  const [userComments, setUserComments] = useState(product.comments.data);
+
+  const [countryName, setCountryName] = useState(undefined)
+  const [giftCard, setGiftCard] = useState();
+
+  // started states for dyamic components
+  // Cp keys define component and Cf key defines Config
+  const [breadCrumbsCp, setBreadCrumbsCp] = useState(giftCards.breadCrumbsCf);
+
+  const [flagsCp, setFlags] = useState(giftCards.flagsCf);
+  const handleGiftCard = (event, newGiftCard) => {
+    setGiftCard(newGiftCard);
+  };
+  const [productName, setProductName] = useState("");
+  const [unit, setUnit] = useState(undefined);
+  const [amounts, setAmounts] = useState(undefined);
+  const [flag, setFlag] = useState("");
+  const [selected, setSelected] = useState(0);
+  const [selectedAmount, setSelectedAmount] = useState(0);
+  const [userInfo, setUserInfo] = useState({});
+
+
+
   const handleAuthModal = () => {
     // here we understand that user submitted the national code and condition can send request for straight payment
     // and code in else section run when the national code is not registered and open the uploaddocuments component in modal with open state
     // here open state is for open and close uploadDocument modal dont attention to its public name because of isolations and props drilling
+    console.log('data before send: ',{
+      unit :unit,
+      selectedAmount: selectedAmount,
+      countryName: countryName
+    })
     if (
       userAuth.nationalCodeVerify === 1 &&
-      giftCardsOrder.unit != null &&
-      giftCardsOrder.amount !== null &&
-      giftCardsOrder.countryName !== null
+      unit !== undefined &&
+      selectedAmount !== 0 &&
+      countryName !== undefined
     ) {
       setOpen(false);
       setAddToCartLoader(true);
       axios
         .post("http://sample.localhost/api/product/addOrderRequest", {
-          productName: giftCardsOrder.productName,
-          countryName: giftCardsOrder.countryName,
-          unit: giftCardsOrder.unit,
-          amount: giftCardsOrder.amount,
-          description: giftCardsOrder.description,
-          note: giftCardsOrder.note,
-          body: giftCardsOrder.body,
+          productName: productName,
+          countryName: flag.countryName,
+          unit: unit,
+          amount: selectedAmount,
+          description: userInfo.description,
+          note: userInfo.note,
+          body: {},
         })
         .then((response) => {
           axios
@@ -101,9 +138,9 @@ export default function Products({ product }) {
         );
     } else if (
       userAuth.authenticated &&
-      giftCardsOrder.unit === null &&
-      giftCardsOrder.amount === null &&
-      giftCardsOrder.countryName === null
+      unit === undefined &&
+      selectedAmount === undefined &&
+      flag.countryName === undefined
     ) {
       setOpen(false);
       Swal.fire({
@@ -114,8 +151,8 @@ export default function Products({ product }) {
       });
     } else if (
       userAuth.authenticated &&
-      giftCardsOrder.unit === null &&
-      giftCardsOrder.amount === null
+      giftCardsOrder.unit === undefined &&
+      giftCardsOrder.amount === undefined
     ) {
       setOpen(false);
       Swal.fire({
@@ -130,41 +167,32 @@ export default function Products({ product }) {
     }
   };
   const handleCloseAuthModa = () => setOpen(false);
-  // it's end of submit modal
 
-  const currentRoute = useRouter();
-  const [relatedProducts, setRelatedProducts] = useState(
-    product.related_products
-  );
-  const [otherProducts, setOtherProducts] = useState(product.other_services);
-  const [productDetails, setProductDetails] = useState(product.productDetails);
-  const [userComments, setUserComments] = useState(product.comments.data);
 
-  // const [countries, setCountries] = useState(prices.countryName)
-  const [giftCard, setGiftCard] = useState();
-
-  // started states for dyamic components
-  // Cp keys define component and Cf key defines Config
-  const [breadCrumbsCp, setBreadCrumbsCp] = useState(giftCards.breadCrumbsCf);
-
-  const [flagsCp, setFlags] = useState(giftCards.flagsCf);
-  const handleGiftCard = (event, newGiftCard) => {
-    setGiftCard(newGiftCard);
-  };
-  const [productName, setProductName] = useState("");
-  const [unit, setUnit] = useState(null);
-  const [amounts, setAmounts] = useState(null);
-  const [flag, setFlag] = useState("");
-  const [selected, setSelected] = useState(0);
-  const [selectedAmount, setSelectedAmount] = useState(0);
-  const [userInfo, setUserInfo] = useState({});
+  console.log('dat on load: ',  {
+    productName: productName,
+    countryName: flag.countryName,
+    unit: unit,
+    amount: selectedAmount,
+    description: userInfo.description,
+    note: userInfo.note,
+    body: {},
+  })
 
   useEffect(() => {
+   console.log('is this ready for payment: ',  {
+    productName: productName,
+    countryName: flag.countryName,
+    unit: unit,
+    amount: selectedAmount,
+    description: userInfo.description,
+    note: userInfo.note,
+    body: {},
+  })
     setProductName(product.productDetails.slug);
     setAmounts(flag.amount);
     setUnit(flag.unit);
     setGiftCardsOrder({ ...giftCardsOrder, ...flag });
-    console.log(giftCardsOrder);
     console.log("flag data: ", {
       productName,
       ...flag,
@@ -208,6 +236,7 @@ export default function Products({ product }) {
             setSelected={setSelected}
             productName={productName}
             setProductName={setProductName}
+            setSelectedAmount={setSelectedAmount}
           />
         )}
         <Illustration illustrationSrc={productDetails.illustration} />

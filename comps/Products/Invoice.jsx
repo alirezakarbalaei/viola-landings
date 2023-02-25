@@ -1,8 +1,6 @@
 import React, { useState, useContext, useEffect } from "react";
 import { Box, Grid, Typography, Divider, Button } from "@mui/material";
 import { CircularProgress } from "@mui/material";
-import GiftCardsOrder from "../../context/GiftCardsOrder";
-import AccRechargeOrders from "../../context/AccRechargeOrders";
 import axios from "axios";
 import LoadingButton from "@mui/lab/LoadingButton";
 import ShoppingBasketOutlinedIcon from "@mui/icons-material/ShoppingBasketOutlined";
@@ -10,15 +8,13 @@ import useTomans from "../../hooks/useTomans";
 import Image from 'next/image'
 
 const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct,amount, unit }) => {
-  const { giftCardsOrder, setGiftCardsOrder } = useContext(GiftCardsOrder);
-  const { accRechargeOrder, setAccRechargeOrder } =
-    useContext(AccRechargeOrders);
+ 
   const [loading, setLoading] = useState(false);
   const [calculatedInvoice, setCalculatedInvoice] = useState({});
   const [commafy] = useTomans();
 
   useEffect(() => {
-    if (whichProduct === "giftcard" && unit !== null && amount !== 0) {
+    if (whichProduct === "giftcard" && unit !== undefined && amount !== 0) {
       console.log("entered calculation of gc invoice");
       try {
           setLoading(true);
@@ -33,7 +29,9 @@ const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct,amount, unit }
               setCalculatedInvoice(response.data.data);
             });
         
-      } catch (err) {}
+      } catch (err) {
+        console.log('this error is about invoice price calculation: ',err)
+      }
     }
    //   else if (whichProduct === "accountrecharge" &&  accRechargeOrder.productPrice !== null) {
     //   console.log("entered calculation of acc invoice");
@@ -57,7 +55,7 @@ const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct,amount, unit }
      else {
       console.log("this is a custom product");
     }
-  }, [giftCardsOrder, accRechargeOrder]);
+  }, [unit, amount]);
   return (
     <Grid item xs={12} sm={12} md={6} lg={6}>
       <Box

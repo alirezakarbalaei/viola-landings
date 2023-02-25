@@ -19,18 +19,21 @@ import Image from "next/image";
 
 const Flags = ({
   flags,
-  flag,
   setFlag,
-  handlePrices,
+  flag,
+setSelectedAmount,
   productDetails,
   selected,
-  setSelected,
-  productName,
-  setProductName,
+  setSelected
 }) => {
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
+
+  useEffect(() => {
+    console.log('from flags: ', flag)
+    setSelectedAmount(0)
+  },[flag])
 
   return (
     <Grid
@@ -96,9 +99,8 @@ const Flags = ({
               padding: "10px",
             }}
             onClick={() => {
-              console.log("dada: ", eachflag.countryName);
-              setFlag(eachflag);
               setSelected(i);
+              setFlag(eachflag);
             }}
             key={i}
           >

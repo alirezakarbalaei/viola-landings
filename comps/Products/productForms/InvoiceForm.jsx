@@ -7,11 +7,12 @@ import { invoiceSchema } from "../../../schemas";
 const InvoiceForm = ({setUserInfo}) => {
   const formik = useFormik({
     initialValues: {
-      username: null,
-      email: null,
-      phoneNumber: null,
-      discountCode: null,
-      description: null,
+      username: '',
+      email: '',
+      phoneNumber: '',
+      discountCode: '',
+      description: '',
+      note:''
     },
     validationSchema: invoiceSchema,
   });
