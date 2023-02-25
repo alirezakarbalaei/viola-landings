@@ -1,4 +1,4 @@
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect } from "react";
 import {
   Typography,
   Box,
@@ -9,7 +9,6 @@ import {
   useTheme,
   useMediaQuery,
 } from "@mui/material";
-import FilteredGiftCards from "../../context/FilteredGiftCards";
 import EuroIcon from "@mui/icons-material/Euro";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import CurrencyPoundIcon from "@mui/icons-material/CurrencyPound";
@@ -18,21 +17,13 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation,Pagination } from 'swiper'
 import "swiper/css";
 import 'swiper/css/pagination'
-import GiftCardsOrder from "../../context/GiftCardsOrder";
 
-export default function GiftcardPrices({ unit,amounts,selectedAmount,setSelectedAmount }) {
-  const { giftCardsOrder, setGiftCardsOrder } = useContext(GiftCardsOrder)
-const [selected, setSelected] = useState(0)
+export default function GiftcardPrices({ unit,amounts,setSelectedAmount,selectedPrice,setSelectedPrice }) {
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
-  const handlePrice = (i,price,unit) => {
-    setSelected(i)
-    setSelectedAmount(price)
 
-  }
-
-
+    
 
 
   return (amounts !== undefined && 
@@ -50,19 +41,22 @@ const [selected, setSelected] = useState(0)
         className="giftCardPriceSwiperContainer"
       >
    
-          {amounts.map((price, i) => (
+          {amounts.map((amount, i) => (
            
               <SwiperSlide
-              value={price}
+              value={amount}
               className="giftCardSelection"
                style={{overflow:'hidden',display:'flex',flexDirection:'row',alignItems:'center',gap:'10px',color:'black',borderRadius:'15px',
                transition:'.7s',
                boxShadow: "3px 3px 30px rgba(0, 0, 0, 0.1)",
-               filter:selected === i ? 'grayscale(0)' : 'grayscale(1)',
-                    opacity:selected === i ? '1' : '.3',
+               filter:selectedPrice === i ? 'grayscale(0)' : 'grayscale(1)',
+                    opacity:selectedPrice === i ? '1' : '.3',
                     cursor:'pointer'
                }}
-               onClick={(e) => handlePrice(i,price,unit)}
+               onClick={(e) => {
+                setSelectedPrice(i)
+                setSelectedAmount(amount)
+               }}
                key={i}
               >
             
@@ -106,7 +100,7 @@ const [selected, setSelected] = useState(0)
                   {unit === '' && '?'}
                 </Box>
                 <Typography variant="cardDetail" sx={{ width: "100%" }}>
-                  {`گیفت کارت ${price} `}
+                  {`گیفت کارت ${amount} `}
                   {(unit === "usd" && "دلاری") ||
                     (unit === "eur" && "یورویی") ||
                     (unit === "gbp" && "پوندی") ||
@@ -116,7 +110,7 @@ const [selected, setSelected] = useState(0)
                     (unit === "nzd" && "دلاری") ||
                     (unit === "try" && "لیر")}
                 </Typography>
-                {selected === i &&
+                {selectedPrice === i &&
                 <>
                 <span className="giftCardSpan giftCardTop topAnimation" ></span>
                 <span className="giftCardSpan giftCardRight rightAnimation" ></span>

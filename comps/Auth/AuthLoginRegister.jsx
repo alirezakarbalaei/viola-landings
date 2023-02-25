@@ -40,7 +40,7 @@ const AuthLoginRegister = (props) => {
     const [registerLoader, setRegisterLoader] = useState(false)
     const [activatedViolaCard, setActivatedViolaCard] = useState(false)
 
-  
+
     const otpHandler = (otpCode) => {
       setOtpCode(otpCode)
        const wordCounter = otpCode.split('');
@@ -52,7 +52,10 @@ const AuthLoginRegister = (props) => {
   }
   ).then(response => {
     setOtpLoader(false)
-    if(response.data.success === true && response.data.phoneVerify === true){
+     authRefetch()
+    if(response.data.success === true && response.data.phoneVerify === true && props.countryCode === undefined && props.selectedAmounts === 0){
+     
+      alert('1')
       Swal.fire({
         position: 'center',
         icon: 'success',
@@ -60,8 +63,36 @@ const AuthLoginRegister = (props) => {
         showConfirmButton: true,
         confirmButtonText:'بزن بریم'
       }); 
-      authRefetch()
       props.setOpen(false)
+    }else if(userAuth.nationalCodeVerify === 1 && response.data.success === true && response.data.phoneVerify === true && props.countryCode !== undefined && props.selectedAmounts !== 0){
+      alert('2')  
+      props.setOpen(false);
+        props.setAddToCartLoader(true);
+        axios
+          .post("http://sample.localhost/api/product/addOrderRequest", {
+            productName: productName,
+            countryName: flag.countryName,
+            unit: unit,
+            amount: selectedAmount,
+            description: userInfo.description,
+            note: userInfo.note,
+            body: {},
+          })
+          .then((response) => {
+            axios
+              .post("http://sample.localhost/api/product/complete/order", {
+                orderResultId: response.data.data.body.request.ID,
+                gateway: "vandar",
+              })
+              .then((response) => {
+                props.setAddToCartLoader(false);
+                window.location.replace(response.data.URL);
+              });
+          })
+          .then((error) =>
+            console.log("error logged when calling add order api: ", error)
+          );
+      
     }
           });
       }

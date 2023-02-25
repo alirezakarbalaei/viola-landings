@@ -52,14 +52,17 @@ const style = {
   p: 4,
 };
 
-export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, setOpen}) {
+export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, setOpen, flag, countryCode, selectedAmount,setAddToCartLoader}) {
   const { userAuth, setUserAuth } = useContext(AuthContext)
   const currentBreakPoint = useTheme();
     const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
-  const {authenticated, authLvl} = useAuth()
+  const {authenticated, authLvl,authRefetch} = useAuth()
   const [uploadWidth, setUploadWidth] = useState(true)
 
- 
+ useEffect(() => {
+  authRefetch()
+  console.log('userAuth from authmodal: ',userAuth)
+ },[open])
 
   return (
     <div >
@@ -73,7 +76,9 @@ export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, s
         BackdropProps={{
           timeout: 500,
         }}
-        sx={{zIndex:1000000}}
+        // remember that sweetalert modals zindex setted to 10000 in style directory global.css
+        //set modals below 10000
+        sx={{zIndex:999}}
       >
         <Fade in={open} sx={{filter: open ? "blur(3px)" : "none"}} >
           <Box sx={style} style={{
@@ -88,9 +93,8 @@ export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, s
             
             display:'flex',justifyContent:'center'
           }}>
-          {!userAuth.authenticated && <AuthLoginRegister open={open} setOpen={setOpen} authenticated={authenticated} /> }
-   
-          { userAuth.authenticated && userAuth.authLvl === 'level0' && userAuth.nationalCodeVerify === 0 && <UploadDocuments open={open} setOpen={setOpen} />}
+          {!userAuth.authenticated && <AuthLoginRegister setAddToCartLoader={setAddToCartLoader} countryCode={countryCode} selectedAmount={selectedAmount} open={open} setOpen={setOpen} authenticated={authenticated} /> }
+          { userAuth.authenticated && userAuth.authLvl === 'level0' && userAuth.nationalCodeVerify === 0 && <UploadDocuments flag={flag} open={open} setOpen={setOpen} />}
           </Box>
         </Fade>
       </Modal>

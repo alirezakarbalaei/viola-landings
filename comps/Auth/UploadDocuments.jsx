@@ -47,6 +47,7 @@ const NationalCode = ({activeStep, nextStep}) => {
       const res = await axios.post('http://sample.localhost/api/panel/get-nationalCode',{
         'national_code':getNationalCode
       })
+      console.log('national code response: ', res)
       if(res.data.code === 0){
         Swal.fire({
           position: 'center',
@@ -102,7 +103,7 @@ const NationalCode = ({activeStep, nextStep}) => {
 };
 
 // auth with user picture and national card picture
-const PictureAuth = () => {
+const PictureAuth = ({nextStep}) => {
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   const [nationalCardPic, setNationalCardPic] = useState(null)
@@ -132,7 +133,7 @@ const PictureAuth = () => {
     })
   }
 
-  const handleNationalCardPic =  e => {
+  const handleNationalCardPic =  (e) => {
     setLoading2(true)
     const data = new FormData();
     data.append('nationalCodeImage',e.target.files[0])

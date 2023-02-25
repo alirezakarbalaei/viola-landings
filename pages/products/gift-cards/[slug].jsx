@@ -86,12 +86,15 @@ export default function Products({ product }) {
     setGiftCard(newGiftCard);
   };
   const [productName, setProductName] = useState("");
-  const [unit, setUnit] = useState(undefined);
+  const [unit, setUnit] = useState(product.product.body.profile_data.prices[0].unit);
   const [amounts, setAmounts] = useState(undefined);
-  const [flag, setFlag] = useState("");
-  const [selected, setSelected] = useState(0);
-  const [selectedAmount, setSelectedAmount] = useState(0);
+  const [flag, setFlag] = useState({});
+  const [selectedPrice, setSelectedPrice] = useState(0);
+  const [selectedFlag,setSelectedFlag] = useState(0)
+  const [selectedAmount, setSelectedAmount] = useState(product.product.body.profile_data.prices[0].amount[0]);
   const [userInfo, setUserInfo] = useState({});
+  const [selected, setSelected] = useState(0)
+
 
 
 
@@ -100,14 +103,15 @@ export default function Products({ product }) {
     // and code in else section run when the national code is not registered and open the uploaddocuments component in modal with open state
     // here open state is for open and close uploadDocument modal dont attention to its public name because of isolations and props drilling
     console.log('data before send: ',{
+      nationalCodeVerify: userAuth.nationalCodeVerify,
       unit :unit,
       selectedAmount: selectedAmount,
       countryName: countryName
     })
     if (
       userAuth.nationalCodeVerify === 1 &&
-      unit !== undefined &&
-      selectedAmount !== 0 &&
+      unit &&
+      selectedAmount &&
       countryName !== undefined
     ) {
       setOpen(false);
@@ -115,7 +119,7 @@ export default function Products({ product }) {
       axios
         .post("http://sample.localhost/api/product/addOrderRequest", {
           productName: productName,
-          countryName: flag.countryName,
+          countryName: countryName,
           unit: unit,
           amount: selectedAmount,
           description: userInfo.description,
@@ -136,31 +140,6 @@ export default function Products({ product }) {
         .then((error) =>
           console.log("error logged when calling add order api: ", error)
         );
-    } else if (
-      userAuth.authenticated &&
-      unit === undefined &&
-      selectedAmount === undefined &&
-      flag.countryName === undefined
-    ) {
-      setOpen(false);
-      Swal.fire({
-        position: "center",
-        icon: "error",
-        title: "لطفا پرچم کشور و قیمت مدنظر خود را کلیک کنید.",
-        showConfirmButton: true,
-      });
-    } else if (
-      userAuth.authenticated &&
-      giftCardsOrder.unit === undefined &&
-      giftCardsOrder.amount === undefined
-    ) {
-      setOpen(false);
-      Swal.fire({
-        position: "center",
-        icon: "error",
-        title: "برای ادامه یک قیمت انتخاب کنید.",
-        showConfirmButton: true,
-      });
     } else {
       console.log("gift cards order: ", giftCardsOrder);
       setOpen(true);
@@ -169,38 +148,21 @@ export default function Products({ product }) {
   const handleCloseAuthModa = () => setOpen(false);
 
 
-  console.log('dat on load: ',  {
-    productName: productName,
-    countryName: flag.countryName,
-    unit: unit,
-    amount: selectedAmount,
-    description: userInfo.description,
-    note: userInfo.note,
-    body: {},
-  })
-
+ 
   useEffect(() => {
-   console.log('is this ready for payment: ',  {
-    productName: productName,
-    countryName: flag.countryName,
-    unit: unit,
-    amount: selectedAmount,
-    description: userInfo.description,
-    note: userInfo.note,
-    body: {},
-  })
+    console.log('single product: ', product.product.body.profile_data.prices[0])
+   console.log('flags data: ',flag)
     setProductName(product.productDetails.slug);
-    setAmounts(flag.amount);
-    setUnit(flag.unit);
-    setGiftCardsOrder({ ...giftCardsOrder, ...flag });
+
     console.log("flag data: ", {
       productName,
-      ...flag,
       amount: selectedAmount,
+      unit:unit,
+      countryName:countryName,
       ...userInfo,
       body: {},
     });
-  }, [flag, selectedAmount, userInfo]);
+  }, [flag,selectedAmount, userInfo,countryName,unit,selectedFlag]);
 
   return (
     <Container maxWidth="xl">
@@ -209,6 +171,9 @@ export default function Products({ product }) {
         setOpen={setOpen}
         handleAuthModal={handleAuthModal}
         handleCloseAuthModa={handleCloseAuthModa}
+        countryCode={flag.countryCode}
+        selectedAmount={selectedAmount}
+        setAddToCartLoader={setAddToCartLoader}
       />
       {/*this modal will open when submit the product*/}
       {breadCrumbsCp && (
@@ -231,12 +196,17 @@ export default function Products({ product }) {
             flags={product.product.body.profile_data.prices}
             flag={flag}
             setFlag={setFlag}
+            setUnit={setUnit}
+            setAmounts={setAmounts}
             productDetails={productDetails}
-            selected={selected}
-            setSelected={setSelected}
+            selectedFlag={selectedFlag}
+            setSelectedPrice={setSelectedPrice}
+            //below prop is for style changing
+            setSelectedFlag={setSelectedFlag}
             productName={productName}
             setProductName={setProductName}
             setSelectedAmount={setSelectedAmount}
+            setCountryName={setCountryName}
           />
         )}
         <Illustration illustrationSrc={productDetails.illustration} />
@@ -247,6 +217,10 @@ export default function Products({ product }) {
           amounts={amounts}
           selectedAmount={selectedAmount}
           setSelectedAmount={setSelectedAmount}
+          selectedPrice={selectedPrice}
+          setSelectedPrice={setSelectedPrice}
+        selected={selected}
+        setSelected={setSelected}
         />
       )}
       <Grid

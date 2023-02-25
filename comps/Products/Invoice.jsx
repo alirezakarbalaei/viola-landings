@@ -14,7 +14,7 @@ const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct,amount, unit }
   const [commafy] = useTomans();
 
   useEffect(() => {
-    if (whichProduct === "giftcard" && unit !== undefined && amount !== 0) {
+    if (whichProduct === "giftcard" && unit !== undefined && amount ) {
       console.log("entered calculation of gc invoice");
       try {
           setLoading(true);
@@ -52,6 +52,8 @@ const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct,amount, unit }
     //     console.log("this error logged from invoice", err);
     //   }
     // }
+
+
      else {
       console.log("this is a custom product");
     }

@@ -23,17 +23,20 @@ const Flags = ({
   flag,
 setSelectedAmount,
   productDetails,
-  selected,
-  setSelected
+  setAmounts,
+  selectedFlag,
+  setSelectedFlag,
+  setUnit,
+  setCountryName,
+  setSelectedPrice
 }) => {
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
 
-  useEffect(() => {
-    console.log('from flags: ', flag)
-    setSelectedAmount(0)
-  },[flag])
+useEffect(() => {
+  setSelectedPrice(0)
+},[flag])
 
   return (
     <Grid
@@ -93,14 +96,18 @@ setSelectedAmount,
               color: "black",
               borderRadius: "15px",
               transition: ".8s",
-              filter: selected === i ? "grayscale(0)" : "grayscale(1)",
-              opacity: selected === i ? "1" : ".3",
+              filter: selectedFlag === i ? "grayscale(0)" : "grayscale(1)",
+              opacity: selectedFlag === i ? "1" : ".3",
               cursor: "pointer",
               padding: "10px",
             }}
             onClick={() => {
-              setSelected(i);
+              setSelectedFlag(i);
               setFlag(eachflag);
+              setSelectedAmount(eachflag.amount[0])
+              setAmounts(eachflag.amount)
+              setUnit(eachflag.unit)
+              setCountryName(eachflag.countryName)
             }}
             key={i}
           >

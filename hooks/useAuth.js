@@ -3,6 +3,9 @@ import axios from 'axios';
 import { useRouter } from 'next/router';
 import AuthContext from '../context/AuthContext';
 import Cookies from 'universal-cookie';
+import Swal from 'sweetalert2'
+import {Button} from '@mui/material'
+
 
 
 const useAuth = () => {
@@ -25,7 +28,7 @@ const useAuth = () => {
                 withCredentials: true,    // IMPORTANT!!!
               })
             // console.log('tru userAuth res: ',userAuth)
-             setUserAuth({
+             await setUserAuth({
                 ...userAuth,
                 nationalCodeVerify: res.data.userInformations.nationalcode_verify,
                 authenticated: res.data.success,
@@ -36,7 +39,7 @@ const useAuth = () => {
              })
         }
         catch(err){
-    //    console.log("error inside useAuth: ", err)
+         //no error
         }finally{
             setLoading(false)
         }
