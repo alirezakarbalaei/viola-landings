@@ -94,6 +94,7 @@ export default function Products({ product }) {
   const [selectedAmount, setSelectedAmount] = useState(product.product.body.profile_data.prices[0].amount[0]);
   const [userInfo, setUserInfo] = useState({});
   const [selected, setSelected] = useState(0)
+  const [productObject, setProductObject] = useState({})
 
 
 
@@ -102,12 +103,6 @@ export default function Products({ product }) {
     // here we understand that user submitted the national code and condition can send request for straight payment
     // and code in else section run when the national code is not registered and open the uploaddocuments component in modal with open state
     // here open state is for open and close uploadDocument modal dont attention to its public name because of isolations and props drilling
-    console.log('data before send: ',{
-      nationalCodeVerify: userAuth.nationalCodeVerify,
-      unit :unit,
-      selectedAmount: selectedAmount,
-      countryName: countryName
-    })
     if (
       userAuth.nationalCodeVerify === 1 &&
       unit &&
@@ -137,9 +132,7 @@ export default function Products({ product }) {
               window.location.replace(response.data.URL);
             });
         })
-        .then((error) =>
-          console.log("error logged when calling add order api: ", error)
-        );
+       
     } else {
       console.log("gift cards order: ", giftCardsOrder);
       setOpen(true);
@@ -153,19 +146,28 @@ export default function Products({ product }) {
     console.log('single product: ', product.product.body.profile_data.prices[0])
    console.log('flags data: ',flag)
     setProductName(product.productDetails.slug);
-
-    console.log("flag data: ", {
-      productName,
-      amount: selectedAmount,
-      unit:unit,
-      countryName:countryName,
-      ...userInfo,
-      body: {},
-    });
+setProductObject({productName: productName,
+  countryName: countryName,
+  unit: unit,
+  amount: selectedAmount,
+  description: userInfo.description,
+  note: userInfo.note,
+  body: {}})
+    console.log('productObject: ', productObject
+    )
   }, [flag,selectedAmount, userInfo,countryName,unit,selectedFlag]);
 
   return (
     <Container maxWidth="xl">
+    {/* {
+          productName: productName,
+          countryName: countryName,
+          unit: unit,
+          amount: selectedAmount,
+          description: userInfo.description,
+          note: userInfo.note,
+          body: {},
+        } */}
       <AuthModal
         open={open}
         setOpen={setOpen}
@@ -174,6 +176,7 @@ export default function Products({ product }) {
         countryCode={flag.countryCode}
         selectedAmount={selectedAmount}
         setAddToCartLoader={setAddToCartLoader}
+        productObject={productObject}
       />
       {/*this modal will open when submit the product*/}
       {breadCrumbsCp && (

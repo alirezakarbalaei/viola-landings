@@ -246,7 +246,7 @@ const PictureAuth = ({nextStep}) => {
 
 // get the user payment card number
 
-const CardNumber = ({activeStep, nextStep}) => {
+const CardNumber = ({activeStep, nextStep,productObject}) => {
   const [getCardNumber, setCardNumber] = useState('')
   const [cardNumValue, setCardNumValue] = useState('')
   const [sheba, setSheba] = useState('')
@@ -259,6 +259,7 @@ const CardNumber = ({activeStep, nextStep}) => {
    axios.post('http://sample.localhost/api/panel/banks/store',{
       pan:cardNumValue
     }).then(response => {
+      console.log('this is sheba: ', response.data)
       setSheba(response.data.data.shebaNumber)
       setShowSheba(true)
       setCompletePurchase(true)
@@ -266,14 +267,22 @@ const CardNumber = ({activeStep, nextStep}) => {
     }).then(error => console.log('this is cardNumber error: ',error))
   }
 
-  const paymentHandler = async () => {
-    setLoading(true)
-    axios.post('http://sample.localhost/api/product/complete/order',{
-      orderResultId:'12',
-      gateway:'candar'
-    }).then((response) => {
-      setLoading(false)
-    })
+  const paymentHandler = () => {
+    console.log('this is productobject in modal: ', productObject)
+    axios
+        .post("http://sample.localhost/api/product/addOrderRequest",productObject)
+        .then((response) => {
+          console.log('response after send prodctDetails(inModal): ',response)
+          axios
+            .post("http://sample.localhost/api/product/complete/order", {
+              orderResultId: response.data.data.body.request.ID,
+              gateway: "vandar",
+            })
+            .then((response) => {
+              console.log('vandar response retrived after set orderId(inModal):', response)
+              window.location.replace(response.data.URL);
+            });
+        })
   }
 
   return (
@@ -364,7 +373,7 @@ const UploadDocuments = (props) => {
 
   const nextStep = (currentStep) => {
     if (activeStep < 3) setActiveStep((currentStep) => currentStep + 1);
-    if(activeStep == 2) handleSweetAlert()
+    // if(activeStep == 2) handleSweetAlert()
     if(activeStep === 0){
      
     }
@@ -375,15 +384,15 @@ const UploadDocuments = (props) => {
   };
 
  
-const handleSweetAlert = () => {  
-    Swal.fire({
-  position: 'center',
-  icon: 'success',
-  title: 'احراز هویت شما با موفقیت انجام شد.',
-  showConfirmButton: true,
-  confirmButtonText:'پنل کاربری'
-});  
-  }  
+// const handleSweetAlert = () => {  
+//     Swal.fire({
+//   position: 'center',
+//   icon: 'success',
+//   title: 'احراز هویت شما با موفقیت انجام شد.',
+//   showConfirmButton: true,
+//   confirmButtonText:'پنل کاربری'
+// });  
+//   }  
 
   useEffect(() => {
   console.log('active step: ', activeStep)
@@ -406,8 +415,11 @@ const handleSweetAlert = () => {
       <Box sx={{display:'flex',justifyContent:'center', alignItems:'center'}} >
       {activeStep == 0 && <NationalCode activeStep={activeStep} nextStep={nextStep}  />}
       {activeStep == 1 && <PictureAuth activeStep={activeStep} nextStep={nextStep} />}
-      {activeStep == 2 && <CardNumber activeStep={activeStep} nextStep={nextStep}  />}
-      {activeStep == 3 && <p>write your conditions</p>}
+      {activeStep == 2 && <CardNumber productObject={props.productObject} activeStep={activeStep} nextStep={nextStep}  />}
+      {activeStep == 3 && <Box>
+        درگاه بانکی مدنظر خود را برای پرداخت انتخاب کنید.
+
+      </Box>}
 
       </Box>
       {activeStep === 1 && <Box sx={{display:'flex',width:'100%',justifyContent:'center'}}>

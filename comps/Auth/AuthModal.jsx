@@ -52,7 +52,7 @@ const style = {
   p: 4,
 };
 
-export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, setOpen, flag, countryCode, selectedAmount,setAddToCartLoader}) {
+export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, setOpen, flag, countryCode, selectedAmount,setAddToCartLoader,productObject}) {
   const { userAuth, setUserAuth } = useContext(AuthContext)
   const currentBreakPoint = useTheme();
     const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
@@ -62,7 +62,7 @@ export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, s
  useEffect(() => {
   authRefetch()
   console.log('userAuth from authmodal: ',userAuth)
- },[open])
+ },[])
 
   return (
     <div >
@@ -94,7 +94,8 @@ export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, s
             display:'flex',justifyContent:'center'
           }}>
           {!userAuth.authenticated && <AuthLoginRegister setAddToCartLoader={setAddToCartLoader} countryCode={countryCode} selectedAmount={selectedAmount} open={open} setOpen={setOpen} authenticated={authenticated} /> }
-          { userAuth.authenticated && userAuth.authLvl === 'level0' && userAuth.nationalCodeVerify === 0 && <UploadDocuments flag={flag} open={open} setOpen={setOpen} />}
+          { userAuth.authenticated && userAuth.authLvl === 'level0' && userAuth.nationalCodeVerify === 0 && <UploadDocuments productObject={productObject} flag={flag} open={open} setOpen={setOpen} />}
+          {/* <UploadDocuments flag={flag} open={open} setOpen={setOpen} /> */}
           </Box>
         </Fade>
       </Modal>
