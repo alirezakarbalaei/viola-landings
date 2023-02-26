@@ -134,7 +134,6 @@ export default function Products({ product }) {
         })
        
     } else {
-      console.log("gift cards order: ", giftCardsOrder);
       setOpen(true);
     }
   };
@@ -143,7 +142,6 @@ export default function Products({ product }) {
 
  
   useEffect(() => {
-    console.log('single product: ', product.product.body.profile_data.prices[0])
    console.log('flags data: ',flag)
     setProductName(product.productDetails.slug);
 setProductObject({productName: productName,
@@ -153,8 +151,7 @@ setProductObject({productName: productName,
   description: userInfo.description,
   note: userInfo.note,
   body: {}})
-    console.log('productObject: ', productObject
-    )
+  
   }, [flag,selectedAmount, userInfo,countryName,unit,selectedFlag]);
 
   return (
@@ -174,9 +171,12 @@ setProductObject({productName: productName,
         handleAuthModal={handleAuthModal}
         handleCloseAuthModa={handleCloseAuthModa}
         countryCode={flag.countryCode}
+        productName={productName}
         selectedAmount={selectedAmount}
         setAddToCartLoader={setAddToCartLoader}
         productObject={productObject}
+        flag={flag}
+        userInfo={userInfo}
       />
       {/*this modal will open when submit the product*/}
       {breadCrumbsCp && (

@@ -51,31 +51,33 @@ const AuthLoginRegister = (props) => {
       secret:otpCode
   }
   ).then(response => {
+    authRefetch()
     setOtpLoader(false)
-     authRefetch()
-    if(response.data.success === true && response.data.phoneVerify === true && props.countryCode === undefined && props.selectedAmounts === 0){
-     
-      alert('1')
-      Swal.fire({
-        position: 'center',
-        icon: 'success',
-        title: '<p>ورود موفق، بریم برا انتخاب ویژگی های محصول</p>',
-        showConfirmButton: true,
-        confirmButtonText:'بزن بریم'
-      }); 
-      props.setOpen(false)
-    }else if(userAuth.nationalCodeVerify === 1 && response.data.success === true && response.data.phoneVerify === true && props.countryCode !== undefined && props.selectedAmounts !== 0){
-      alert('2')  
-      props.setOpen(false);
+    console.log('accformik from otp: ', props.accFormik)
+
+    
+    console.log('condition main data: ',
+    {
+      userauthNationalCodeVerify:userAuth.nationalCodeVerify,
+      responseStatus: response.data.success,
+      phoneVerify: response.data.phoneVerify,
+      countryCode: props.countryCode,
+      selectedAmounts:props.selectedAmount,
+      fromApiNc:response.data.data.nationalcode_verify
+    })
+ 
+   if(response.data.data.nationalcode_verify === 1 && response.data.success === true && response.data.phoneVerify === true && props.countryCode !== undefined && props.selectedAmount ){
+      alert('1')  
+      // props.setOpen(false);
         props.setAddToCartLoader(true);
         axios
           .post("http://sample.localhost/api/product/addOrderRequest", {
-            productName: productName,
-            countryName: flag.countryName,
-            unit: unit,
-            amount: selectedAmount,
-            description: userInfo.description,
-            note: userInfo.note,
+            productName: props.productName,
+            countryName: props.flag.countryName,
+            unit: props.flag.unit,
+            amount: props.selectedAmount,
+            description: props.userInfo.description,
+            note: props.userInfo.note,
             body: {},
           })
           .then((response) => {
@@ -93,6 +95,38 @@ const AuthLoginRegister = (props) => {
             console.log("error logged when calling add order api: ", error)
           );
       
+    }else if(response.data.data.nationalcode_verify === 1 && response.data.success === true && response.data.phoneVerify === true && props.accFormik.productPrice !== undefined){
+      alert('2')  
+      console.log('nasty description: ',props.userInfo)
+      props.setOpen(false);
+        props.setAddToCartLoader(true);
+        axios
+          .post("http://sample.localhost/api/product/addOrderRequest", {
+            productName: props.productName,
+          countryName: "آمریکا",
+          unit: props.accFormik.payUnit,
+          amount: parseInt(props.accFormik.productPrice),
+          description: props.userInfo.description,
+          note: props.userInfo.note,
+          body: {
+           userSiteId: props.accFormik.userSiteId,
+           userSitePassword: props.accFormik.userSitePassword,
+           loginAddress: props.accFormik.loginAddress,
+         }})
+          .then((response) => {
+            axios
+              .post("http://sample.localhost/api/product/complete/order", {
+                orderResultId: response.data.data.body.request.ID,
+                gateway: "vandar",
+              })
+              .then((response) => {
+                props.setAddToCartLoader(false);
+                window.location.replace(response.data.URL);
+              });
+          })
+          .then((error) =>
+            console.log("error logged when calling add order api: ", error)
+          );
     }
           });
       }

@@ -1,11 +1,9 @@
-import React, {useContext, useState} from "react";
+import React, {useContext, useState,useEffect} from "react";
 import { Grid, Box, Typograpgy, Container } from "@mui/material";
 import { useRouter } from "next/router";
 import {
   BreadCrumbs,
-  Flags,
   Illustration,
-  GiftcardPrices,
   InvoiceForm,
   ProductDetail,
   ProductComments,
@@ -18,7 +16,6 @@ import England from "../../../public/assets/Products/flags/gb-eng.svg";
 import Canada from "../../../public/assets/Products/flags/ca.svg";
 import Spain from "../../../public/assets/Products/flags/ea.svg";
 import ProductsContext from "../../../context/ProductsContext";
-import { accountRecharge } from '../../../comps/Products/VisualConfigs/AccountRecharge';
 import AuthModal from "../../../comps/Auth/AuthModal";
 import axios from 'axios'
 import Swal from "sweetalert2";
@@ -60,29 +57,64 @@ export const getStaticPaths = async () => {
 export default function Products({ product }) {
   const {userAuth} = useContext(AuthContext)
 
-  const {accRechargeOrder, setAccRechargeOrder} = useContext(AccRechargeOrders)
+
+  const currentRoute = useRouter();
+
   // it's start of submit modal just for upload documents
   const [open, setOpen] = React.useState(false);
   const [addToCartLoader, setAddToCartLoader] = useState(false)
+  const [userInfo, setUserInfo] = useState({});
+  const [productName, setProductName] = useState("");
+  const [countryName, setCountryName] = useState(undefined)
+  const [selectedAmount, setSelectedAmount] = useState(0);
+
+
+//start of default form states for account recharge
+const [username, setUserName] = useState('')
+const [email, setEmail] = useState('')
+const [phoneNumber, setPhoneNumber] = useState('')
+const [discountCode, setDiscountCode] = useState('')
+const [description, setDescription] = useState('')
+//end of default form states for account recharge
+
+//start of account-recharge states
+// const [loginAddress, setLoginAddress] = useState('')
+// const [userSiteId, setUserSiteId] = useState('')
+// const [userSitePassword, setUserSitePassword] = useState('')
+// const [productPrice, setProductPrice] = useState('')
+// const [payUnit, setPayUnit] = useState('')
+//end of account-recharge states
+
+const [accFormik, setAccFormik] = useState({
+    loginAddress: '',
+    userSiteId: '',
+    userSitePassword: '',
+    productPrice: undefined,
+    payUnit: "usd",
+  })
+
+
+
+
+
   const handleAuthModal = () => {
-    console.log('test: ', accRechargeOrder)
     // here we understand that user submitted the national code and condition can send request for straight payment
     // and code in else section run when the national code is not registered and open the uploaddocuments component in modal with open state
     // here open state is for open and close uploadDocument modal dont attention to its public name because of isolations and props drilling
-    if(userAuth.nationalCodeVerify === 1 && accRechargeOrder.payUnit != null && accRechargeOrder.productPrice !== null ){
+    if(userAuth.nationalCodeVerify === 1 && accFormik.payUnit === 'usd' && accFormik.productPrice !== undefined ){
       setOpen(false)
         setAddToCartLoader(true)
         axios.post('http://sample.localhost/api/product/addOrderRequest',{
-         productName: accRechargeOrder.productName,
+         productName: productName,
        countryName: "آمریکا",
-       unit: accRechargeOrder.payUnit,
-       amount: accRechargeOrder.productPrice,
-       description: accRechargeOrder.description,
-       note: accRechargeOrder.note,
+       unit: accFormik.payUnit,
+       amount: parseInt(accFormik.productPrice),
+       description: userInfo.description,
+       note: userInfo.note,
        body: {
-        username: accRechargeOrder.userSiteId,
-        password: accRechargeOrder.userSitePassword,
-        AddressDesiredSite: accRechargeOrder.loginAddress,
+        userSiteId: accFormik.userSiteId,
+        userSitePassword: accFormik.userSitePassword,
+        loginAddress: accFormik.loginAddress,
       }
        }).then(response => {
          axios.post('http://sample.localhost/api/product/complete/order',{
@@ -93,15 +125,7 @@ export default function Products({ product }) {
            window.location.replace(response.data.URL)
          })
        }).then(error => console.log('error logged when calling add order api: ', error))
-    }else if(userAuth.authenticated && accRechargeOrder.productPrice === null){
-      setOpen(false)
-      Swal.fire({
-        position: 'center',
-        icon: 'error',
-        title: 'لطفا قیمت محصول مورد نظر را وارد کنید.',
-        showConfirmButton: true,
-      }); 
-     }else if(userAuth.authenticated && accRechargeOrder.productPrice === null){
+    }else if(userAuth.authenticated && accFormik.productPrice === 0){
       setOpen(false)
       Swal.fire({
         position: 'center',
@@ -121,54 +145,44 @@ export default function Products({ product }) {
 
 
 // started states for dyamic components
-// Cp keys define component and Cf key defines Config
-const [breadCrumbsCp, setBreadCrumbsCp] = useState(accountRecharge.breadCrumbsCf);
-const [commentCp, setCommentCp] = useState('')
-const [ relatedCp, setRelatedCp] = useState('')
-const [rechargeFormCp, setRechargeFormCp] = useState(accountRecharge.rechargeFormCf)
-const [invoiceCp, setInvoiceCp] = useState('')
-const [invoiceFormCp, setInvoiceFormCp] = useState('')
-const [illustrationCp, setIllustrationCp] = useState('')
 const [productDetails, setProductDetails] = useState(product.productDetails)
-const [giftCardsCp, setGiftCardsCp] = useState(accountRecharge.giftCardsCf)
-const [flagsCp, setFlags] = useState(accountRecharge.flagsCf)
-const [datailCp, setDetailCp] = useState('')
-const [otherProductsCp, setOtherProductsCp] = useState('')
 const [relatedProducts, setRelatedProducts] = useState(product.related_products)
 
 
 
-  const products = useContext(ProductsContext)
   const router = useRouter();
-  const { slug } = router.query;
 
+ useEffect(() => {
 
-  const countries = [
-    { name: "آمریکا", countryCode: "us", countryFlag: <Us /> },
-    { name: "انگلیس", countryCode: "gb-eng", countryFlag: <England /> },
-    { name: "کانادا", countryCode: "ca", countryFlag: <Canada /> },
-    { name: "اسپانیا", countryCode: "ea", countryFlag: <Spain /> },
-  ];
-
-  const prices = [
-    {
-      unit: "USD",
-      amount: [30, 50],
-      countryCode: "USA",
-      countryName: "آمریکا",
-    },
-    {
-      unit: "IRR",
-      amount: [55],
-      countryCode: "IR",
-      countryName: "ایران",
-    },
-  ];
+  setAccFormik(
+    {productName: productName,
+      countryName:countryName,
+      unit: accFormik.payUnit,
+      amount: accFormik.productPrice,
+      description: userInfo.description,
+      note: userInfo.note,
+      body: {
+        userSiteId: accFormik.userSiteId,
+        userSitePassword: accFormik.userSitePassword,
+        loginAddress: accFormik.loginAddress
+      }
+  })
+  setProductName(product.productDetails.slug);
+ },[userInfo])
 
   return (
     <Container maxWidth="xl">
-            <AuthModal open={open} setOpen={setOpen} handleAuthModal={handleAuthModal} handleCloseAuthModa={handleCloseAuthModa} /> {/*this modal will open when submit the product*/}
-{breadCrumbsCp && <BreadCrumbs/> }
+            <AuthModal 
+            accFormik={accFormik}
+            userInfo={userInfo}
+            productName={productName}
+                     open={open}
+        setOpen={setOpen}
+        handleAuthModal={handleAuthModal}
+        handleCloseAuthModa={handleCloseAuthModa}
+        setAddToCartLoader={setAddToCartLoader}
+            /> {/*this modal will open when submit the product*/}
+ <BreadCrumbs currentRoute={currentRoute} product={product} />
       <Grid
         container
         sx={{
@@ -183,15 +197,23 @@ const [relatedProducts, setRelatedProducts] = useState(product.related_products)
         }}
         mb='100px'
       >
-      {flagsCp && <Flags countries={countries} />}
-        {rechargeFormCp && <RechargeForm /> }
+       <RechargeForm
+accFormik={accFormik} setAccFormik={setAccFormik}
+/> 
         <Illustration illustrationSrc={productDetails.illustration} />
-      {giftCardsCp && <GiftcardPrices prices={prices} />}
       </Grid>
 
       <Grid container sx={{ justifyContent: "space-between" }} spacing={3} mb='100px' >
-        <InvoiceForm  />
-        <Invoice whichProduct='accountrecharge' handleAuthModal={handleAuthModal} addToCartLoader={addToCartLoader} setAddToCartLoader={setAddToCartLoader}  />
+      <InvoiceForm setUserInfo={setUserInfo} />
+      <Invoice
+      accFormik={accFormik}
+      amount={accFormik.productPrice}
+          unit='usd'
+          whichProduct="accountrecharge"
+          handleAuthModal={handleAuthModal}
+          addToCartLoader={addToCartLoader}
+          setAddToCartLoader={setAddToCartLoader}
+        />
       </Grid>
       <ProductDetail productDetails={productDetails} />
       <RelatedProducts relatedProducts={relatedProducts} />

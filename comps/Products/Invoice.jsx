@@ -7,13 +7,14 @@ import ShoppingBasketOutlinedIcon from "@mui/icons-material/ShoppingBasketOutlin
 import useTomans from "../../hooks/useTomans";
 import Image from 'next/image'
 
-const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct,amount, unit }) => {
+const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct,amount, unit,accFormik='' }) => {
  
   const [loading, setLoading] = useState(false);
   const [calculatedInvoice, setCalculatedInvoice] = useState({});
   const [commafy] = useTomans();
 
   useEffect(() => {
+    console.log('accFormik: ', accFormik.productPrice)
     if (whichProduct === "giftcard" && unit !== undefined && amount ) {
       console.log("entered calculation of gc invoice");
       try {
@@ -33,28 +34,25 @@ const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct,amount, unit }
         console.log('this error is about invoice price calculation: ',err)
       }
     }
-   //   else if (whichProduct === "accountrecharge" &&  accRechargeOrder.productPrice !== null) {
-    //   console.log("entered calculation of acc invoice");
-    //   try {
-    //       setLoading(true);
-    //       setCalculatedInvoice({});
-    //       axios
-    //         .post("http://sample.localhost/api/getPrice", {
-    //           unit: "usd",
-    //           amount: accRechargeOrder.productPrice,
-    //         })
-    //         .then((response) => {
-    //           setLoading(false);
-    //           setCalculatedInvoice(response.data.data);
-    //         });
+     else if (whichProduct === "accountrecharge" && accFormik !== '' && amount !== undefined) {
+      console.log("entered calculation of acc invoice");
+      try {
+          setLoading(true);
+          setCalculatedInvoice({});
+          axios
+            .post("http://sample.localhost/api/getPrice", {
+              unit: "usd",
+              amount: accFormik.productPrice,
+            })
+            .then((response) => {
+              setLoading(false);
+              setCalculatedInvoice(response.data.data);
+            });
         
-    //   } catch (err) {
-    //     console.log("this error logged from invoice", err);
-    //   }
-    // }
-
-
-     else {
+      } catch (err) {
+        console.log("this error logged from invoice", err);
+      }
+    }else {
       console.log("this is a custom product");
     }
   }, [unit, amount]);

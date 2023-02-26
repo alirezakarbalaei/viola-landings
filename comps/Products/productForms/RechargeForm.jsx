@@ -24,7 +24,7 @@ const currencies = [
   },
 ];
 
-export default function RechargeForm() {
+export default function RechargeForm({accFormik ,setAccFormik}) {
   const { accRechargeOrder, setAccRechargeOrder } =
     useContext(AccRechargeOrders);
   // const retriveFormValues = () => {
@@ -35,19 +35,18 @@ export default function RechargeForm() {
   const formik =
     useFormik({
       initialValues: {
-        loginAddress: null,
-        userSiteId: null,
-        userSitePassword: null,
-        productPrice: null,
+        loginAddress: '',
+        userSiteId: '',
+        userSitePassword: '',
+        productPrice: undefined,
         payUnit: "usd",
       },
       validationSchema: accountRechargeSchema,
     });
 
     useEffect(() => {
-      console.log("recharge form formik.values: ", formik.values);
-setAccRechargeOrder({...accRechargeOrder,...formik.values})
-    },[formik.values])
+      setAccFormik(formik.values)
+    },[formik])
 
   return (
     <Grid item xs={12} sm={12} md={6} lg={6}>
@@ -61,7 +60,7 @@ setAccRechargeOrder({...accRechargeOrder,...formik.values})
         <Typography variant="h2" my={2}>
           اطلاعات خرید خود را وارد کنید
         </Typography>
-        <form>
+        <form  >
           <Grid container spacing={2}>
             <Grid item xs={12} sm={12} md={12} lg={12}>
               <TextField
