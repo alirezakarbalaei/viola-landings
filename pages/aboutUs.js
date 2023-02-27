@@ -12,7 +12,7 @@ function AboutUs() {
   const currentBreakPoint = useTheme();
   const lessThanMid = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
   return (
-    <Container maxWidth="xl" sx={{ my: "70px" }}>
+    <Container maxWidth="xl">
     <Grid container>
       <Grid
         item
@@ -37,9 +37,8 @@ function AboutUs() {
         sm={12}
         md={6}
         lg={6}
-        py={2}
       >
-      <Box sx={{position:'relative', width:'80%'}} >
+      <Box sx={{position:'relative', width:'100%'}} >
         <Image width='100%' height='100%' layout="responsive" src="/assets/aboutus/illustration.svg" alt="" />
       </Box>
       </Grid>

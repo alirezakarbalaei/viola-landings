@@ -47,11 +47,11 @@ function FreeConsultation() {
       }}
     >
       <Grid item xs={12} sm={12} md={6}>
-        <Box sx={{ height: "100px",height:'100px', position:'relative' }}>
+        <Box sx={{ position:'relative',height: "100%",height:'100%' }}>
           <Image
-            width="100px"
-            height="100px"
-            layout="responsive"
+            width="100%"
+            height="100%"
+            layout="fill"
             src="/assets/freeConsultation/1.svg"
             alt=""
           />

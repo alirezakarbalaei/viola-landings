@@ -102,6 +102,19 @@ const [accFormik, setAccFormik] = useState({
     // and code in else section run when the national code is not registered and open the uploaddocuments component in modal with open state
     // here open state is for open and close uploadDocument modal dont attention to its public name because of isolations and props drilling
     if(userAuth.nationalCodeVerify === 1 && accFormik.payUnit === 'usd' && accFormik.productPrice !== undefined ){
+     console.log('acc slug: ',{
+      productName: productName,
+    countryName: "آمریکا",
+    unit: accFormik.payUnit,
+    amount: parseInt(accFormik.productPrice),
+    description: userInfo.description,
+    note: userInfo.note,
+    body: {
+     userSiteId: accFormik.userSiteId,
+     userSitePassword: accFormik.userSitePassword,
+     loginAddress: accFormik.loginAddress,
+   }
+    })
       setOpen(false)
         setAddToCartLoader(true)
         axios.post('http://sample.localhost/api/product/addOrderRequest',{

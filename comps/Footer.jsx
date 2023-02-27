@@ -18,16 +18,16 @@ function Footer() {
       headerLinks: [
         {
           linkName: "درباره ما",
-          route: "/example1",
+          route: "/aboutUs",
         },
         {
           linkName: "ورود و ثبت نام",
-          route: "/example2",
+          route: "/auth",
         },
-        {
-          linkName: "نقشه سایت",
-          route: "/example3",
-        },
+        // {
+        //   linkName: "نقشه سایت",
+        //   route: "/example3",
+        // },
       ],
     },
     {
@@ -35,16 +35,16 @@ function Footer() {
       headerLinks: [
         {
           linkName: "تماس با ما",
-          route: "/sampleComponent",
+          route: "/contactUs",
         },
         {
           linkName: "سوالات متداول",
           route: "/faq",
         },
-        {
-          linkName: "انتقادات و پیشنهادات",
-          route: "/exampleroute1",
-        },
+        // {
+        //   linkName: "انتقادات و پیشنهادات",
+        //   route: "/exampleroute1",
+        // },
       ],
     },
     {
@@ -52,16 +52,16 @@ function Footer() {
       headerLinks: [
         {
           linkName: "قوانین و مقررات",
-          route: "/lowRoute",
+          route: "/privacyPolicy",
         },
-        {
-          linkName: "شرایط استفاد",
-          route: "/useGuide",
-        },
-        {
-          linkName: "حریم خصوصی",
-          route: "/userPrivacy",
-        },
+        // {
+        //   linkName: "شرایط استفاد",
+        //   route: "/useGuide",
+        // },
+        // {
+        //   linkName: "حریم خصوصی",
+        //   route: "/userPrivacy",
+        // },
       ],
     },
   ];

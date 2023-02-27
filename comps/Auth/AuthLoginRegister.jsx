@@ -66,8 +66,7 @@ const AuthLoginRegister = (props) => {
       fromApiNc:response.data.data.nationalcode_verify
     })
  
-   if(response.data.data.nationalcode_verify === 1 && response.data.success === true && response.data.phoneVerify === true && props.countryCode !== undefined && props.selectedAmount ){
-      alert('1')  
+   if(response.data.data.nationalcode_verify === 1 && response.data.success === true && response.data.phoneVerify === true && props.countryCode !== undefined && props.selectedAmount ){ 
       // props.setOpen(false);
         props.setAddToCartLoader(true);
         axios
@@ -96,8 +95,6 @@ const AuthLoginRegister = (props) => {
           );
       
     }else if(response.data.data.nationalcode_verify === 1 && response.data.success === true && response.data.phoneVerify === true && props.accFormik.productPrice !== undefined){
-      alert('2')  
-      console.log('nasty description: ',props.userInfo)
       props.setOpen(false);
         props.setAddToCartLoader(true);
         axios
@@ -159,9 +156,16 @@ const AuthLoginRegister = (props) => {
           
       }
     };
-    const submitViolaCard = async () => {
-      
-     console.log('vcard data: ', vcardData)
+    const submitViolaCard =  () => {
+      Swal.fire({
+        position: 'center',
+        icon: 'success',
+        title: '<p>ویولا کارت شما با موفقیت ثبت شد.</p>',
+        showConfirmButton: true,
+        confirmButtonText:'ادامه'
+      }); 
+    //   axios.post('http://sample.localhost/api/auth/vcard',vcardData).then(res=>console.log('vcard response:', res))
+    //  console.log('vcard data: ', vcardData)
     }
 
 
