@@ -47,7 +47,7 @@ function FreeConsultation() {
       }}
     >
       <Grid item xs={12} sm={12} md={6}>
-        <Box sx={{ position:'relative',height: "100%",height:'100%' }}>
+        <Box sx={{ position:'relative',height: "100%",height:'100%',background:'#fefefe' }}>
           <Image
             width="100%"
             height="100%"

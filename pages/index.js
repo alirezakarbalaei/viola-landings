@@ -9,6 +9,7 @@ import FreeConsultation from '../comps/FreeConsultation';
 import UserExperience from '../comps/UserExperience';
 import News from '../comps/News';
 import PopularProducts from '../comps/PopularProducts';
+import CreditCards from '../comps/CreditCards';
 import ProductsContext from '../context/ProductsContext';
 
 export const getStaticProps = async () => {
@@ -54,10 +55,11 @@ const [authStatus, setAuthStatus] = useState({})
       {/* <LandingCalc/> */}
       <Services scrollToRef={scrollToRef}  />
       <PopularProducts />
+      <CreditCards />
       <VideoSection />
       <News />
       <FreeConsultation />
-      <UserExperience />
+      {/* <UserExperience /> */}
       </Container>
       <Invitation />
 

@@ -213,7 +213,7 @@ function HeroHeader() {
         </Grid>
   
          {/* end header information in desktop mode */}
-      <Box sx={{
+      {/* <Box sx={{
                 position:'absolute',
                 bottom:'-30px',
                 display:{xs:'none',sm:'none',md:'none',lg:'flex'},
@@ -289,7 +289,7 @@ function HeroHeader() {
                 </Button>
                 </Link>
 
-      </Box>
+      </Box> */}
       </Container>
     </Box>
   );
