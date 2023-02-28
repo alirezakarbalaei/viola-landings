@@ -7,6 +7,7 @@ import AuthLoginRegister from './AuthLoginRegister';
 import UploadDocuments from './UploadDocuments';
 import useAuth from '../../hooks/useAuth'
 import AuthContext from '../../context/AuthContext';
+import { useLocalStorage } from '../../hooks/useLocalStorage';
 
 
 const Fade = React.forwardRef(function Fade(props, ref) {
@@ -57,8 +58,11 @@ export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, s
   const currentBreakPoint = useTheme();
     const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
   const {authenticated, authLvl,authRefetch} = useAuth()
+  const [ vcardId, setVcardId ] = useLocalStorage('__qwsd23aASfd',null)
+
 
  useEffect(() => {
+  console.log('test vcard local storage status: ',vcardId)
   authRefetch()
   console.log('userAuth from authmodal: ',userAuth)
  },[])

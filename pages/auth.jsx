@@ -18,6 +18,8 @@ import IRsvg from "../public/assets/flags/iran.svg";
 import { useRouter } from "next/router";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import Swal from 'sweetalert2'
+import ViolaCard from '../comps/violaObjects/ViolaCard'
+import AddCardIcon from '@mui/icons-material/AddCard';
 
 
 const Auth = () => {
@@ -29,6 +31,7 @@ const Auth = () => {
   const currentBreakPoint = useTheme();
   const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
  const [loading, setLoading] = useState(false)
+ const [activatedViolaCard, setActivatedViolaCard] = useState(false)
 
 
   const phoneVerificationHandle =  (phoneNumber) => {
@@ -58,6 +61,7 @@ const Auth = () => {
     }
   };
 
+
   return (
     <Container
       maxWidth="lg"
@@ -72,10 +76,17 @@ const Auth = () => {
       }}
     >
         <Paper elevation={1} sx={{p:5,width:'100%', height:'fit-content', display:'flex', flexDirection:'column',alignItems:'center' ,justifyContent:'center'}} >
-      <Box sx={{ width: { xs: 150, sm: 150, md: 200, lg: 300 } }}>
+        <Button variant='contained' sx={{my:2}} onClick={() => setActivatedViolaCard(!activatedViolaCard)} endIcon={<AddCardIcon/>} >{activatedViolaCard ? 'حذف' : 'افزودن'} ویولا کارت</Button>
+        { activatedViolaCard ? 
+       <Box sx={{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'space-around',gap:'10px'}} >
+       <ViolaCard/>
+       </Box>
+       :
+       <Box sx={{width:{ xs: 150, sm: 150, md: 150, lg: 150}}} >
         <ViolaLogo />
-      </Box>
-      <Typography variant="h1">ویولا، پرداخت آسان ارزی</Typography>
+        </Box>
+        }
+      <Typography variant="h1" my={1} >ویولا، پرداخت آسان ارزی</Typography>
       <Box
         elevation={1}
         sx={{

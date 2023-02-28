@@ -14,12 +14,11 @@ import useAuth from '../../hooks/useAuth';
 import AuthContext from '../../context/AuthContext';
 import ViolaCard from '../violaObjects/ViolaCard'
 import AddCardIcon from '@mui/icons-material/AddCard';
-import ViolaCardContext from '../../context/ViolaCardContext';
 
 
 const AuthLoginRegister = (props) => {
-  const {vcardData, setVcardData} = useContext(ViolaCardContext)
   const {userAuth, setUserAuth } = useContext(AuthContext)
+  const [ vcardId, setVcardId ] = useLocalStorage('__qwsd23aASfd',null)
   const {authRefetch} = useAuth()
     const {giftCardsorder, setGiftCardsOrder} = useContext(GiftCardsOrder)
     const [phoneNumber, setPhoneNumber] = useState('')
@@ -29,7 +28,6 @@ const AuthLoginRegister = (props) => {
     const [otpPage, setOtpPage] = useState(false)
     const [ userTempInfo, setUserTempInfo ] = useLocalStorage('userTempInfo',null)
     // below field temporary set a var from entered viola card response from api to localstorage the value should be delete after register or login with number
-  const [ vcardId, setVcardId ] = useLocalStorage('__qwsd23aASfd',null)
     const [otpCode, setOtpCode] = useState('')
     const [verification, setVerification] = useState('')
     const router = useRouter()
@@ -143,11 +141,14 @@ const AuthLoginRegister = (props) => {
         }); 
       }
       if (wordCounter.length === 10) {
+        console.log('vcard data from login register modal: ', vcardId)
         setRegisterLoader(true)
           axios.post(`http://sample.localhost/api/auth/register`,{
+          userId: vcardId !== null ? vcardId : null,
           phone: phoneNumber,
           country_code:countryCode
         }).then(res => {
+          setVcardId(null)
           console.log('grab otp: ', res.data)
           setRegisterLoader(false)
           setUserTempInfo({token:res.data.secret,phone:res.data.phone})
@@ -156,17 +157,7 @@ const AuthLoginRegister = (props) => {
           
       }
     };
-    const submitViolaCard =  () => {
-      Swal.fire({
-        position: 'center',
-        icon: 'success',
-        title: '<p>ویولا کارت شما با موفقیت ثبت شد.</p>',
-        showConfirmButton: true,
-        confirmButtonText:'ادامه'
-      }); 
-    //   axios.post('http://sample.localhost/api/auth/vcard',vcardData).then(res=>console.log('vcard response:', res))
-    //  console.log('vcard data: ', vcardData)
-    }
+
 
 
     const sendOtpAgain = async () => {
@@ -276,7 +267,6 @@ const AuthLoginRegister = (props) => {
        { activatedViolaCard ? 
        <Box sx={{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'space-around',gap:'10px'}} >
        <ViolaCard/>
-       <Button onClick={submitViolaCard} variant='contained' color="success" sx={{color:'#fff'}} >ثبت</Button>
        </Box>
        :
        <Box sx={{width:{ xs: 150, sm: 150, md: 150, lg: 150}}} >
