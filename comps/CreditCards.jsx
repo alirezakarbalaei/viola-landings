@@ -7,7 +7,8 @@ import Image from 'next/image'
 
 function CreditCards({productsData}) {
   const {products} = useContext(ProductsContext);
-  const populars = products.products;
+  const populars = products.filteredProducts.credits;
+  // console.log(products.filterProducts.credits)
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   let lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));

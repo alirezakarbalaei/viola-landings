@@ -230,7 +230,7 @@ accFormik={accFormik} setAccFormik={setAccFormik}
       </Grid>
       <ProductDetail productDetails={productDetails} />
       <RelatedProducts relatedProducts={relatedProducts} />
-      <ProductComments />
+      {/* <ProductComments /> */}
     </Container>
   );
 }

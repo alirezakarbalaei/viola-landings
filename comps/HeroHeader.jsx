@@ -109,7 +109,7 @@ function HeroHeader() {
             flexDirection:'row',
             justifyContent: "center",
             alignItems: { sm: "space-between", md: "center" },
-            height: { xs: "auto", sm: "auto", md: "80vh" },
+            height: { xs: "auto", sm: "auto", md: "90vh" },
           }}
           spacing={5}
         >
@@ -157,7 +157,7 @@ function HeroHeader() {
                 ثبت سفارش
               </Button> */}
             </Box>
-            <Grid container sx={{width:'100%'}} spacing={1}>
+            <Grid container sx={{width:'100%'}} spacing={6}>
               {headerCards.map((headerCard,index) => (
                 <Grid key={index} item xs={3} sm={2} md={3} lg={3}  sx={{
                   display:'flex',
@@ -174,7 +174,7 @@ function HeroHeader() {
               ))
               }
             </Grid>
-            <Typography variant='body1'  sx={{color:'#fff',mt:{xs:0,sm:0,md:1,lg:1}}} >محصولات پرفروش</Typography>
+            <Typography variant='h2'  sx={{color:'#fff',mt:{xs:0,sm:0,md:1,lg:4}}} >محصولات پرفروش</Typography>
             {/* end header information in mobile mode */}
 
 

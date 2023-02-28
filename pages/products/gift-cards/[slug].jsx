@@ -248,8 +248,8 @@ setProductObject({productName: productName,
       <RelatedProducts relatedProducts={relatedProducts} />
       <ProductDetail productDetails={productDetails} />
       <OtherProducts otherProducts={otherProducts} />
-      <CommentForm />
-      <ProductComments />
+      {/* <CommentForm />
+      <ProductComments /> */}
     </Container>
   );
 }

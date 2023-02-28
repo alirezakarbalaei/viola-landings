@@ -41,9 +41,9 @@ const navItems = [
   // {name:'قوانین',path:'/privacyPolicy'},
   // {name:'وبلاگ',path:"/"},
   { name: "پشتیبانی", path: "/" },
-  { name: "پرداخت بین‌الملل", path: "/products/gift-cards" },
-  { name: "رمز ارز", path: "/" },
-  { name: "کارت‌های اعتباری", path: "/" },
+  // { name: "پرداخت بین‌الملل", path: "/products/gift-cards" },
+  // { name: "رمز ارز", path: "/" },
+  // { name: "کارت‌های اعتباری", path: "/" },
   { name: "خانه", path: "/" },
 ];
 
@@ -283,16 +283,16 @@ function Navbar(props) {
                 <AccountCircleOutlinedIcon sx={{ color: "primary.light" }} />
               </Button>
               {/* </Link> */}
-              <Link href="/userpanel">
+              {/* <Link href="/userpanel">
                 <Button>
                   <HeadsetMicOutlinedIcon sx={{ color: "primary.light" }} />
                 </Button>
-              </Link>
-              <Link href="/userpanel">
+              </Link> */}
+              {/* <Link href="/userpanel">
                 <Button>
                   <SearchOutlined sx={{ color: "primary.light" }} />
                 </Button>
-              </Link>
+              </Link> */}
             </Box>
 
             {/* this box is for user profile and search btns */}
@@ -307,16 +307,16 @@ function Navbar(props) {
                 <AccountCircleOutlinedIcon sx={{ color: "primary.light" }} />
               </Button>
               { openPopper && <ViolaPopper/>}
-              <Link href="/userpanel">
+              {/* <Link href="/userpanel">
                 <Button>
                   <HeadsetMicOutlinedIcon sx={{ color: "primary.light" }} />
                 </Button>
-              </Link>
-              <Link href="/userpanel">
+              </Link> */}
+              {/* <Link href="/userpanel">
                 <Button>
                   <SearchOutlined sx={{ color: "primary.light" }} />
                 </Button>
-              </Link>
+              </Link> */}
             </Box>
             <IconButton
               aria-label="open drawer"

@@ -42,11 +42,7 @@ export default function ContactUs() {
                 تماس با ویولا
               </Typography>
               <Typography variant="subtitle">
-                کاربران گرامی، ویولا آماده دریافت هـرگونه انتقاد، پیشنهاد و
-                نظرات شما است.در صورت داشتن سوال یا ابهام در مورد پرداخت های
-                ارزی ابتدا می توانید سوالات متداول را مطالعه کنید ، چنانچه پاسخ
-                خود را دریافت نکردید می‌توانید از طریق فرم زیر یا سیستم پشتیبانی
-                با ما در ارتباط باشید.
+               برای سوالات شما ارزش قائلیم و سعی می‌کنیم به بهترین شکل ممکن به شما پاسخ دهیم.
               </Typography>
             </Box>
 
@@ -116,7 +112,7 @@ export default function ContactUs() {
               اطلاعات تماس
             </Typography>
             {/* this grid container is for contact info */}
-                  <Grid container sx={{display:'flex',justifyContent:'space-around'}}>
+                  <Grid container sx={{display:'flex', flexDirection:'column',justifyContent:'space-around'}}>
                     <Grid item >
                       <Box sx={{
                         display:'flex',
@@ -125,7 +121,7 @@ export default function ContactUs() {
                         <Image layout="responsive" src="/assets/contactus/support.svg" width="24px" height='100%' alt="" />
                         <p>پشتیبانی</p>
                       </Box>
-                      <Typography variant="p" color="text.primary" >۰۲۱ - ۶۶۵۳۵۵۴۱</Typography>
+                      <a href="tel:02162805">02162805</a>
                     </Grid>
 
                     <Grid item >
@@ -136,7 +132,9 @@ export default function ContactUs() {
                         <Image layout="responsive" src="/assets/contactus/sms.svg" width="100%" height='100%' alt="" />
                         <Typography variant='caption' >ایمیل</Typography>
                       </Box>
-                      <Typography variant="p" color="text.primary" >info@viola.com</Typography>
+                      <a href="mailto:support@violapay.com">
+                      support@violapay.com
+                      </a>
                     </Grid>
 
                     <Grid item >
@@ -147,12 +145,12 @@ export default function ContactUs() {
                         <Image layout="responsive" src="/assets/contactus/location.svg" width="100%" height='100%' alt="" />
                         <Typography variant="caption" >آدرس</Typography>
                       </Box>
-                      <Typography variant="p" color="text.primary" >خیابان سی تیر کوچه مدبر ساختمان ویولا</Typography>
+                      <Typography variant="p" color="text.primary" >آدرس: میدان امام خمینی، خیابان سی تیر، نبش کوچه مدبر، پلاک ۲ طبقه ۲</Typography>
                     </Grid>
                   
                   </Grid>
             <Box sx={{position:'relative',overflow:'hidden' ,width: "100%", height: "60%",borderRadius:'17px', mt:3 }}>
-              <Map />
+              {/* <Map /> */}
             </Box>
           </Grid>
         </Grid>

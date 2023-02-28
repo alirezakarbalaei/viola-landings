@@ -10,6 +10,10 @@ import UserExperience from '../comps/UserExperience';
 import News from '../comps/News';
 import PopularProducts from '../comps/PopularProducts';
 import CreditCards from '../comps/CreditCards';
+import GiftCards from '../comps/GiftCards';
+import SeoProducts from '../comps/SeoProducts';
+import Webmaster from '../comps/Webmaster';
+import Entertainments from '../comps/Entertainments';
 import ProductsContext from '../context/ProductsContext';
 
 export const getStaticProps = async () => {
@@ -53,9 +57,13 @@ const [authStatus, setAuthStatus] = useState({})
       <HeroHeader handleMouseIcon={handleMouseIcon} />
       <Container  maxWidth='xl'>
       {/* <LandingCalc/> */}
-      <Services scrollToRef={scrollToRef}  />
+      {/* <Services scrollToRef={scrollToRef}  /> */}
       <PopularProducts />
       <CreditCards />
+      <GiftCards/>
+      <SeoProducts/>
+      <Webmaster/>
+      <Entertainments/>
       <VideoSection />
       <News />
       <FreeConsultation />
