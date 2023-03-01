@@ -52,6 +52,24 @@ const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct,amount, unit,a
       } catch (err) {
         console.log("this error logged from invoice", err);
       }
+    }else if(amount !== 0 || amount !== null && whichProduct === 'exchange'){
+      console.log('tether data from invoice: ',typeof tetherAmount);
+      try {
+          setLoading(true);
+          setCalculatedInvoice({});
+          axios
+            .post("http://sample.localhost/api/getPrice", {
+              unit: "usdt",
+              amount:parseInt(amount),
+            })
+            .then((response) => {
+              setLoading(false);
+              setCalculatedInvoice(response.data.data);
+            });
+        
+      } catch (err) {
+        console.log("this error logged from invoice", err);
+      }
     }else {
       console.log("this is a custom product");
     }

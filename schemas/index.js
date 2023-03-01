@@ -16,3 +16,7 @@ export const accountRechargeSchema = yup.object().shape({
     productPrice: yup.string().required(),
     payUnit: yup.string().required('وارد کردن واحد پرداختی الزامی است')
 })
+
+export const tetherSchemas = yup.object().shape({
+    tetherAmount: yup.number().required('مقدار را به صورت عدد وارد کنید.')
+}) 

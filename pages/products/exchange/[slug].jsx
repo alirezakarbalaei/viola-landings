@@ -1,5 +1,5 @@
 import React, {useContext, useState,useEffect} from "react";
-import { Grid, Box, Typograpgy, Container } from "@mui/material";
+import { Grid, Box, Typography, Container } from "@mui/material";
 import { useRouter } from "next/router";
 import {
   BreadCrumbs,
@@ -22,16 +22,19 @@ import Swal from "sweetalert2";
 import AuthContext from "../../../context/AuthContext";
 import AccRechargeOrders from "../../../context/AccRechargeOrders";
 import useAuth from "../../../hooks/useAuth";
+import Tether from '../../../comps/Products/Tether'
+import Image from 'next/image'
+
 
 
 export const getStaticPaths = async () => {
-  const res = await fetch('http://sample.localhost/api/site/account-recharge/products');
+  const res = await fetch('http://sample.localhost/api/site/exchange/products');
       const data = await res.json();
       const products = data.data.items
 
-      const paths = await products.map( giftCard => {
+      const paths = await products.map( crypto => {
         return {
-          params: {slug: giftCard.slug.toString()}
+          params: {slug: crypto.slug.toString()}
         }
       });
 
@@ -160,13 +163,13 @@ const [accFormik, setAccFormik] = useState({
 // started states for dyamic components
 const [productDetails, setProductDetails] = useState(product.productDetails)
 const [relatedProducts, setRelatedProducts] = useState(product.related_products)
+const [tetherAmount, setTetherAmount] = useState(0)
+const [walletAddress, setWalletAddress] = useState('')
 
 
-
-  const router = useRouter();
 
  useEffect(() => {
-
+  console.log(walletAddress)
   setAccFormik(
     {productName: productName,
       countryName:countryName,
@@ -181,7 +184,7 @@ const [relatedProducts, setRelatedProducts] = useState(product.related_products)
       }
   })
   setProductName(product.productDetails.slug);
- },[userInfo])
+ },[userInfo,walletAddress])
 
   return (
     <Container maxWidth="xl">
@@ -210,9 +213,12 @@ const [relatedProducts, setRelatedProducts] = useState(product.related_products)
         }}
         mb='100px'
       >
-       <RechargeForm
-accFormik={accFormik} setAccFormik={setAccFormik}
-/> 
+      
+
+    
+
+
+       <Tether tetherAmount={tetherAmount} setTetherAmount={setTetherAmount} walletAddress={walletAddress} setWalletAddress={setWalletAddress} productDetails={productDetails} />
         <Illustration illustrationSrc={productDetails.illustration} />
       </Grid>
 
@@ -220,9 +226,9 @@ accFormik={accFormik} setAccFormik={setAccFormik}
       <InvoiceForm setUserInfo={setUserInfo} />
       <Invoice
       accFormik={accFormik}
-      amount={accFormik.productPrice}
+      amount={tetherAmount}
           unit='usd'
-          whichProduct="accountrecharge"
+          whichProduct="exchange"
           handleAuthModal={handleAuthModal}
           addToCartLoader={addToCartLoader}
           setAddToCartLoader={setAddToCartLoader}

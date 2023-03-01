@@ -8,7 +8,7 @@ import {useRouter} from 'next/router'
 
 export const getStaticProps = async () => {
 
-  const res = await fetch('http://sample.localhost/api/site/account-recharge/products')
+  const res = await fetch('http://sample.localhost/api/site/exchange/products')
   const data = await res.json();
   const rechargeCat = data.data.items;
   return {
@@ -21,9 +21,8 @@ export const getStaticProps = async () => {
 
 export default function AccountRecharge({rechargeCat}) {
   const currentRoute = useRouter()
-  const productCategory = 'account-recharge'
+  const productCategory = 'exchange'
 
-  console.log('account recharge: ', rechargeCat)
 
   return (
     <Container maxWidth='xl'>
