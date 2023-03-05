@@ -53,7 +53,7 @@ const style = {
   p: 4,
 };
 
-export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, setOpen, flag, countryCode, selectedAmount,setAddToCartLoader,productObject, accFormik, productName, userInfo}) {
+export default function AuthModal({handleAuthModal, collectedValue,handleCloseAuthModa, open, setOpen, flag, countryCode, selectedAmount,setAddToCartLoader,productObject, accFormik, productName, userInfo}) {
   const { userAuth, setUserAuth } = useContext(AuthContext)
   const currentBreakPoint = useTheme();
     const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
@@ -96,8 +96,8 @@ export default function AuthModal({handleAuthModal, handleCloseAuthModa, open, s
             
             display:'flex',justifyContent:'center'
           }}>
-          {!userAuth.authenticated && <AuthLoginRegister flag={flag} accFormik={accFormik}  setAddToCartLoader={setAddToCartLoader} productName={productName} countryCode={countryCode} selectedAmount={selectedAmount} open={open} setOpen={setOpen} authenticated={authenticated} userInfo={userInfo} /> }
-          { userAuth.authenticated && userAuth.authLvl === 'level0' && userAuth.nationalCodeVerify === 0 && <UploadDocuments accFormik={accFormik} productObject={productObject} flag={flag} open={open} setOpen={setOpen} />}
+          {!userAuth.authenticated && <AuthLoginRegister flag={flag} collectedValue={collectedValue} accFormik={accFormik}  setAddToCartLoader={setAddToCartLoader} productName={productName} countryCode={countryCode} selectedAmount={selectedAmount} open={open} setOpen={setOpen} authenticated={authenticated} userInfo={userInfo} /> }
+          { userAuth.authenticated && userAuth.authLvl === 'level0' && userAuth.nationalCodeVerify === 0 && <UploadDocuments collectedValue={collectedValue} accFormik={accFormik} productObject={productObject} flag={flag} open={open} setOpen={setOpen} />}
           {/* <UploadDocuments flag={flag} open={open} setOpen={setOpen} /> */}
           </Box>
         </Fade>

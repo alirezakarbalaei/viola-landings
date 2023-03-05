@@ -96,6 +96,7 @@ export default function Products({ product }) {
   const [selected, setSelected] = useState(0)
   const [productObject, setProductObject] = useState({})
 
+  const [isExchange, setIsExchange] = useState(false)
 
 
 
@@ -232,7 +233,7 @@ setProductObject({productName: productName,
         spacing={3}
         mb="100px"
       >
-        <InvoiceForm setUserInfo={setUserInfo} />
+        <InvoiceForm isExchange={isExchange} setUserInfo={setUserInfo} />
 
 
         {/* below invoice is factor in persian */}

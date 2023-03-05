@@ -1,10 +1,10 @@
 import React, {useEffect} from "react";
-import { Box, Typography, TextField, Grid } from "@mui/material";
+import { Box, Typography, TextField, Grid, FormControl, FormHelperText, Select, MenuItem, InputLabel } from "@mui/material";
 
 import { useFormik } from "formik";
 import { invoiceSchema } from "../../../schemas";
 
-const InvoiceForm = ({setUserInfo}) => {
+const InvoiceForm = ({setUserInfo, cryptoNetwork, setCryptoNetwork, isExchange}) => {
   const formik = useFormik({
     initialValues: {
       username: '',
@@ -16,6 +16,10 @@ const InvoiceForm = ({setUserInfo}) => {
     },
     validationSchema: invoiceSchema,
   });
+
+  const handleCryptoNetwork = (event) => {
+    setCryptoNetwork(event.target.value);
+  };
 
   useEffect(() => {
     setUserInfo(formik.values)
@@ -60,6 +64,31 @@ const InvoiceForm = ({setUserInfo}) => {
                 error={formik.errors.email}
               />
             </Grid>
+
+
+
+{
+            isExchange &&  <Grid item xs={12} sm={12} md={6} lg={6} >
+                
+        <Select
+                sx={{ width: "100%" }}
+
+          value={cryptoNetwork}
+          onChange={handleCryptoNetwork}
+          displayEmpty
+          inputProps={{ 'aria-label': 'Without label' }}
+        >
+          <MenuItem value="">
+            <em>None</em>
+          </MenuItem>
+          <MenuItem value='Tron (TRC20)'>Tron (TRC20)</MenuItem>
+          <MenuItem disabled='true' value='BNB Smart Cain (BEP20)'>BNB Smart Cain (BEP20)</MenuItem>
+          <MenuItem disabled='true' value='Ethereum (ERC20)'>Ethereum (ERC20)</MenuItem>
+        </Select>
+            </Grid>
+}
+
+
 
             <Grid item xs={12} sm={12} md={6} lg={6}>
               <TextField

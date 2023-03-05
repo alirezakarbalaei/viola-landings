@@ -88,14 +88,6 @@ const [description, setDescription] = useState('')
 // const [payUnit, setPayUnit] = useState('')
 //end of account-recharge states
 
-const [accFormik, setAccFormik] = useState({
-    loginAddress: '',
-    userSiteId: '',
-    userSitePassword: '',
-    productPrice: undefined,
-    payUnit: "usd",
-  })
-
 
 
 
@@ -104,35 +96,33 @@ const [accFormik, setAccFormik] = useState({
     // here we understand that user submitted the national code and condition can send request for straight payment
     // and code in else section run when the national code is not registered and open the uploaddocuments component in modal with open state
     // here open state is for open and close uploadDocument modal dont attention to its public name because of isolations and props drilling
-    if(userAuth.nationalCodeVerify === 1 && accFormik.payUnit === 'usd' && accFormik.productPrice !== undefined ){
-     console.log('acc slug: ',{
-      productName: productName,
-    countryName: "آمریکا",
-    unit: accFormik.payUnit,
-    amount: parseInt(accFormik.productPrice),
-    description: userInfo.description,
-    note: userInfo.note,
-    body: {
-     userSiteId: accFormik.userSiteId,
-     userSitePassword: accFormik.userSitePassword,
-     loginAddress: accFormik.loginAddress,
-   }
-    })
+    if(userAuth.nationalCodeVerify === 1 && cryptoNetwork !== '' && tetherAmount !== 0 ){
+     console.log('collected exchange data: ',{
+      "productName": "tether",
+      "countryName": "آمریکا",
+      "unit": "usd",
+      "amount": parseInt(tetherAmount),
+      "description": " sample test",
+      "note": "request to test the service",
+      "body": {
+          "transmissionNetwork": cryptoNetwork,
+          "walletAddress": walletAddress
+      }
+  })
       setOpen(false)
         setAddToCartLoader(true)
         axios.post('http://sample.localhost/api/product/addOrderRequest',{
-         productName: productName,
-       countryName: "آمریکا",
-       unit: accFormik.payUnit,
-       amount: parseInt(accFormik.productPrice),
-       description: userInfo.description,
-       note: userInfo.note,
-       body: {
-        userSiteId: accFormik.userSiteId,
-        userSitePassword: accFormik.userSitePassword,
-        loginAddress: accFormik.loginAddress,
-      }
-       }).then(response => {
+          "productName": "tether",
+          "countryName": "آمریکا",
+          "unit": "usd",
+          "amount": parseInt(tetherAmount),
+          "description": " sample test",
+          "note": "request to test the service",
+          "body": {
+              "transmissionNetwork": cryptoNetwork,
+              "walletAddress": walletAddress
+          }
+      }).then(response => {
          axios.post('http://sample.localhost/api/product/complete/order',{
            orderResultId: response.data.data.body.request.ID,
            gateway:'vandar'
@@ -141,12 +131,12 @@ const [accFormik, setAccFormik] = useState({
            window.location.replace(response.data.URL)
          })
        }).then(error => console.log('error logged when calling add order api: ', error))
-    }else if(userAuth.authenticated && accFormik.productPrice === 0){
+    }else if(userAuth.authenticated && tetherAmount === 0){
       setOpen(false)
       Swal.fire({
         position: 'center',
         icon: 'error',
-        title: 'برای ادامه یک قیمت انتخاب کنید.',
+        title: 'مقدار تتر را وارد کنید.',
         showConfirmButton: true,
       }); 
      }else{
@@ -163,33 +153,53 @@ const [accFormik, setAccFormik] = useState({
 // started states for dyamic components
 const [productDetails, setProductDetails] = useState(product.productDetails)
 const [relatedProducts, setRelatedProducts] = useState(product.related_products)
+const [cryptoNetwork, setCryptoNetwork] = useState('Tron (TRC20)')
+
+
+// just for test for dropdown
+const [age, setAge] =  useState('');
+
+
+
+
+
+
+// retrive values single
 const [tetherAmount, setTetherAmount] = useState(0)
 const [walletAddress, setWalletAddress] = useState('')
+const [isExchange, setIsExchange] = useState(true)
+//set values as an object
+const [collectedValue, setCollectedValue] = useState({})
 
 
 
  useEffect(() => {
+  // console.log('cryptonetwork: ', {
+  //   cryptoNetwork:cryptoNetwork,
+  //   walletAddress:walletAddress,
+  //   tetherAmount:tetherAmount
+  // })
   console.log(walletAddress)
-  setAccFormik(
-    {productName: productName,
-      countryName:countryName,
-      unit: accFormik.payUnit,
-      amount: accFormik.productPrice,
-      description: userInfo.description,
-      note: userInfo.note,
-      body: {
-        userSiteId: accFormik.userSiteId,
-        userSitePassword: accFormik.userSitePassword,
-        loginAddress: accFormik.loginAddress
+  setCollectedValue(
+    {
+      "productName": "tether",
+      "countryName": "آمریکا",
+      "unit": "usd",
+      "amount": parseInt(tetherAmount),
+      "description": " sample test",
+      "note": "request to test the service",
+      "body": {
+          "transmissionNetwork": "erc20",
+          "walletAddress": walletAddress
       }
   })
-  setProductName(product.productDetails.slug);
- },[userInfo,walletAddress])
+  setProductName(product.productDetails.slug)
+ },[userInfo,walletAddress,tetherAmount])
 
   return (
     <Container maxWidth="xl">
             <AuthModal 
-            accFormik={accFormik}
+           collectedValue={collectedValue}
             userInfo={userInfo}
             productName={productName}
                      open={open}
@@ -223,9 +233,8 @@ const [walletAddress, setWalletAddress] = useState('')
       </Grid>
 
       <Grid container sx={{ justifyContent: "space-between" }} spacing={3} mb='100px' >
-      <InvoiceForm setUserInfo={setUserInfo} />
+      <InvoiceForm isExchange={isExchange} setCryptoNetwork={setCryptoNetwork} cryptoNetwork={cryptoNetwork} setUserInfo={setUserInfo} />
       <Invoice
-      accFormik={accFormik}
       amount={tetherAmount}
           unit='usd'
           whichProduct="exchange"

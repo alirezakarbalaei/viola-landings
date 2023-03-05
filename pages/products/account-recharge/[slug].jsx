@@ -67,6 +67,7 @@ export default function Products({ product }) {
   const [productName, setProductName] = useState("");
   const [countryName, setCountryName] = useState(undefined)
   const [selectedAmount, setSelectedAmount] = useState(0);
+  const [isExchange, setIsExchange] = useState(false)
 
 
 //start of default form states for account recharge
@@ -217,7 +218,7 @@ accFormik={accFormik} setAccFormik={setAccFormik}
       </Grid>
 
       <Grid container sx={{ justifyContent: "space-between" }} spacing={3} mb='100px' >
-      <InvoiceForm setUserInfo={setUserInfo} />
+      <InvoiceForm isExchange={isExchange} setUserInfo={setUserInfo} />
       <Invoice
       accFormik={accFormik}
       amount={accFormik.productPrice}

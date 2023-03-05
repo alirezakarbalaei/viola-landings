@@ -52,7 +52,7 @@ const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct,amount, unit,a
       } catch (err) {
         console.log("this error logged from invoice", err);
       }
-    }else if(amount !== 0 || amount !== null && whichProduct === 'exchange'){
+    }else if(amount !== 0 && amount !== null && amount !== '' && whichProduct === 'exchange'){
       console.log('tether data from invoice: ',typeof tetherAmount);
       try {
           setLoading(true);

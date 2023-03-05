@@ -16,6 +16,8 @@ import useAxios from "../../hooks/useAxios";
 import LoadingButton from "@mui/lab/LoadingButton";
 import CheckIcon from "@mui/icons-material/Check";
 import axios from "axios";
+import Swal from "sweetalert2";
+
 
 const Tether = ({
   productDetails,
@@ -37,6 +39,13 @@ const Tether = ({
       })
       .then((res) => {
         setLoading(false);
+        Swal.fire({
+          position: 'center',
+          icon: 'success',
+          title: '<p>آدرس کیف پول وارد شده در شبکه معتبر می باشد.</p>',
+          showConfirmButton: true,
+          confirmButtonText:'ادامه'
+        }); 
         console.log("asfgsdg: ", res);
       });
   };
