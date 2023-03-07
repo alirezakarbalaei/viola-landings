@@ -29,6 +29,12 @@ const Tether = ({
   const [loading, setLoading] = useState(false);
   const [walletExist, setWalletExist] = useState(false);
 
+
+
+
+
+
+
   const walletAddressValidator = () => {
     console.log("wallet address is : ", walletAddress);
     setLoading(true);
@@ -49,6 +55,8 @@ const Tether = ({
         console.log("asfgsdg: ", res);
       });
   };
+
+
 
   return (
     <Grid

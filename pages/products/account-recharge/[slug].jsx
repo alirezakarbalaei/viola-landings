@@ -162,17 +162,17 @@ const [accFormik, setAccFormik] = useState({
 const [productDetails, setProductDetails] = useState(product.productDetails)
 const [relatedProducts, setRelatedProducts] = useState(product.related_products)
 
-
+const [productObject, setProductObject] = useState({})
 
   const router = useRouter();
 
  useEffect(() => {
-
+  setProductName(product.productDetails.slug);
   setAccFormik(
     {productName: productName,
       countryName:countryName,
       unit: accFormik.payUnit,
-      amount: accFormik.productPrice,
+      amount: parseInt(accFormik.productPrice),
       description: userInfo.description,
       note: userInfo.note,
       body: {
@@ -181,13 +181,14 @@ const [relatedProducts, setRelatedProducts] = useState(product.related_products)
         loginAddress: accFormik.loginAddress
       }
   })
-  setProductName(product.productDetails.slug);
- },[userInfo])
+  setProductObject(accFormik)
+ },[userInfo,productName,countryName,])
 
   return (
     <Container maxWidth="xl">
             <AuthModal 
             accFormik={accFormik}
+            productObject={accFormik}
             userInfo={userInfo}
             productName={productName}
                      open={open}

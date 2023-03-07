@@ -81,9 +81,9 @@ const InvoiceForm = ({setUserInfo, cryptoNetwork, setCryptoNetwork, isExchange})
           <MenuItem value="">
             <em>None</em>
           </MenuItem>
+          <MenuItem disabled='true' value='erc20'>Ethereum (ERC20)</MenuItem>
           <MenuItem value='Tron (TRC20)'>Tron (TRC20)</MenuItem>
           <MenuItem disabled='true' value='BNB Smart Cain (BEP20)'>BNB Smart Cain (BEP20)</MenuItem>
-          <MenuItem disabled='true' value='Ethereum (ERC20)'>Ethereum (ERC20)</MenuItem>
         </Select>
             </Grid>
 }

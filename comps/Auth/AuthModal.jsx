@@ -53,7 +53,7 @@ const style = {
   p: 4,
 };
 
-export default function AuthModal({handleAuthModal, collectedValue,handleCloseAuthModa, open, setOpen, flag, countryCode, selectedAmount,setAddToCartLoader,productObject, accFormik, productName, userInfo}) {
+export default function AuthModal({handleAuthModal,handleCloseAuthModa, open, setOpen, flag, countryCode, selectedAmount,setAddToCartLoader,productObject, accFormik, productName, userInfo}) {
   const { userAuth, setUserAuth } = useContext(AuthContext)
   const currentBreakPoint = useTheme();
     const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down('md'));
@@ -62,13 +62,11 @@ export default function AuthModal({handleAuthModal, collectedValue,handleCloseAu
 
 
  useEffect(() => {
-  console.log('test vcard local storage status: ',vcardId)
   authRefetch()
-  console.log('userAuth from authmodal: ',userAuth)
  },[])
 
   return (
-    <div >
+    <div style={{overflowY:'auto'}} >
       <Modal
         aria-labelledby="spring-modal-title"
         aria-describedby="spring-modal-description"
@@ -81,7 +79,7 @@ export default function AuthModal({handleAuthModal, collectedValue,handleCloseAu
         }}
         // remember that sweetalert modals zindex setted to 10000 in style directory global.css
         //set modals below 10000
-        sx={{zIndex:999}}
+        sx={{zIndex:10000}}
       >
         <Fade in={open} sx={{filter: open ? "blur(3px)" : "none"}} >
           <Box sx={style} style={{
@@ -96,8 +94,8 @@ export default function AuthModal({handleAuthModal, collectedValue,handleCloseAu
             
             display:'flex',justifyContent:'center'
           }}>
-          {!userAuth.authenticated && <AuthLoginRegister flag={flag} collectedValue={collectedValue} accFormik={accFormik}  setAddToCartLoader={setAddToCartLoader} productName={productName} countryCode={countryCode} selectedAmount={selectedAmount} open={open} setOpen={setOpen} authenticated={authenticated} userInfo={userInfo} /> }
-          { userAuth.authenticated && userAuth.authLvl === 'level0' && userAuth.nationalCodeVerify === 0 && <UploadDocuments collectedValue={collectedValue} accFormik={accFormik} productObject={productObject} flag={flag} open={open} setOpen={setOpen} />}
+          {!userAuth.authenticated && <AuthLoginRegister productObject={productObject} flag={flag}  accFormik={accFormik}  setAddToCartLoader={setAddToCartLoader} productName={productName} countryCode={countryCode} selectedAmount={selectedAmount} open={open} setOpen={setOpen} authenticated={authenticated} userInfo={userInfo} /> }
+          { userAuth.authenticated && userAuth.authLvl === 'level0' && userAuth.nationalCodeVerify === 0 && <UploadDocuments accFormik={accFormik} productObject={productObject} flag={flag} open={open} setOpen={setOpen} />}
           {/* <UploadDocuments flag={flag} open={open} setOpen={setOpen} /> */}
           </Box>
         </Fade>

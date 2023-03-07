@@ -54,7 +54,7 @@ const AuthLoginRegister = (props) => {
     setOtpLoader(false)
 
     
-  
+  console.log('product object: ',props.productObject)
  
    if(response.data.data.nationalcode_verify === 1 && response.data.success === true && response.data.phoneVerify === true && props.countryCode !== undefined && props.selectedAmount ){ 
       // props.setOpen(false);
@@ -84,35 +84,9 @@ const AuthLoginRegister = (props) => {
             console.log("error logged when calling add order api: ", error)
           );
       
-    }
     
-    else if(response.data.data.nationalcode_verify === 1 && response.data.success === true && response.data.phoneVerify === true && props.collectedValue.amount !== 0 && props.collectedValue.body.walletAddress  ){ 
-      // props.setOpen(false);
-        props.setAddToCartLoader(true);
-        axios
-          .post("http://sample.localhost/api/product/addOrderRequest", props.collectedValue)
-          .then((response) => {
-            axios
-              .post("http://sample.localhost/api/product/complete/order", {
-                orderResultId: response.data.data.body.request.ID,
-                gateway: "vandar",
-              })
-              .then((response) => {
-                props.setAddToCartLoader(false);
-                window.location.replace(response.data.URL);
-              });
-          })
-          .then((error) =>
-            console.log("error logged when calling add order api: ", error)
-          );
       
     }
-    
-    
-    
-    
-    
-    
     else if(response.data.data.nationalcode_verify === 1 && response.data.success === true && response.data.phoneVerify === true && props.accFormik.productPrice !== undefined){
       props.setOpen(false);
         props.setAddToCartLoader(true);
@@ -143,7 +117,28 @@ const AuthLoginRegister = (props) => {
           .then((error) =>
             console.log("error logged when calling add order api: ", error)
           );
+    } //bellow code is for tether exchange
+    else if(response.data.data.nationalcode_verify === 1 && response.data.success === true && response.data.phoneVerify === true && props.productObject.amount !== 0 && props.productObject.body.transmissionNetwork){
+      props.setOpen(false);
+        props.setAddToCartLoader(true);
+        axios
+          .post("http://sample.localhost/api/product/addOrderRequest", props.productObject)
+          .then((response) => {
+            axios
+              .post("http://sample.localhost/api/product/complete/order", {
+                orderResultId: response.data.data.body.request.ID,
+                gateway: "vandar",
+              })
+              .then((response) => {
+                props.setAddToCartLoader(false);
+                window.location.replace(response.data.URL);
+              });
+          })
+          .then((error) =>
+            console.log("error logged when calling add order api: ", error)
+          );
     }
+
           });
       }
     };
