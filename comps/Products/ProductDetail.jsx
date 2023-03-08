@@ -11,6 +11,7 @@ import {
 import SpotifySvg from "../../public/assets/Products/spotify.svg";
 import {ExpandMore, ExpandLess} from '@mui/icons-material';
 import Image from 'next/image';
+import ReactHtmlParser from 'react-html-parser'
 
 
 export default function ProductDetail({ productDetails }) {
@@ -77,8 +78,8 @@ export default function ProductDetail({ productDetails }) {
             {productDetails.titleOfShortDes}
             </Typography>
             {/* this is for excerpt */}
-            <Typography variant="p">
-             {productDetails.shortDes}
+            <Typography variant="p" >
+             {ReactHtmlParser(productDetails.shortDes)}
             </Typography>
 
             <Box sx={{display:'flex', justifyContent:'flex-end'}} >
@@ -100,9 +101,12 @@ export default function ProductDetail({ productDetails }) {
       </AccordionSummary>
       <AccordionDetails>
       {/* this is accordion details for full description */}
-        <Typography variant='cardDetail' >
-        {productDetails.description}
-        </Typography>
+        <Box >
+          
+         
+        {ReactHtmlParser(productDetails.description)}
+          
+        </Box>
       </AccordionDetails>
     </Accordion>
     </Box>

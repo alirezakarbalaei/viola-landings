@@ -39,6 +39,7 @@ export default function GiftcardPrices({ unit,amounts,setSelectedAmount,selected
         pagination={{ clickable: true }}
         modules={[Pagination]}
         className="giftCardPriceSwiperContainer"
+
       >
    
           {amounts.map((amount, i) => (
