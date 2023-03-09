@@ -314,6 +314,7 @@ function Footer() {
           {/* end of the list items grid for desktop mode */}
 
           {/* this grid contains list items for xs and sm breakpoint */}
+          {footerLists.map((footerList, j) => (
           <Grid
             item
             sx={{
@@ -321,21 +322,24 @@ function Footer() {
               display: { xs: "flex", sm: "flex", md: "none", lg: "none" },
               justifyContent: "center",
               alignItems: "center",
-              my: 4,
+              my: 1,
             }}
           >
-            <Accordion>
+            <Accordion sx={{width:'100%', color:'#fff !important', background:'#282828'}}>
               <AccordionSummary
-                expandIcon={<AddIcon />}
+                expandIcon={<AddIcon sx={color="#FFF"}} />
               >
-              viola account
+              <Typography variant="h1" sx={{color:'#9e9e9e'}}>{footerList.headerName}</Typography>
               </AccordionSummary>
-              <AccordionDetails>
-                  im lorem ipsum and have no idea why you should use my junk
-                  content only for development!!!!
+              {footerLists.map((footerList, m) => (
+
+              <AccordionDetails key={m} >
+                   <Typography variant="h1" sx={{color:'#9e9e9e'}}>{footerList.linkName}</Typography>
               </AccordionDetails>
+              ))}
             </Accordion>
           </Grid>
+                 ))}
 
           {/* end of the xs and sm grid for list items */}
         </Grid>
