@@ -22,7 +22,7 @@ function HeroHeader() {
   const headerCards = [
     {
       src:"/assets/header/tether.svg",
-      url:''
+      url:'/products/exchange/tether'
     },
     {
       src:"/assets/header/youtube.svg",

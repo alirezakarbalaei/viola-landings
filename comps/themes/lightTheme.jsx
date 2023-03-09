@@ -134,7 +134,7 @@
         fontWeight:'500'
       },
       cardHeader: {
-        fontSize:'1.4rem',
+        fontSize:'1.1rem',
         fontWeight:'400'
       },
       cardSubHeader:{

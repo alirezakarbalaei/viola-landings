@@ -15,8 +15,9 @@ import CurrencyPoundIcon from "@mui/icons-material/CurrencyPound";
 import CurrencyLiraIcon from '@mui/icons-material/CurrencyLira';
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation,Pagination } from 'swiper'
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 import "swiper/css";
-import 'swiper/css/pagination'
 
 export default function GiftcardPrices({ unit,amounts,setSelectedAmount,selectedPrice,setSelectedPrice }) {
   let currentBreakPoint = useTheme();
@@ -32,14 +33,13 @@ export default function GiftcardPrices({ unit,amounts,setSelectedAmount,selected
         مبلغ گیفت کارت را انتخاب کنید
       </Typography>
       <Swiper
-        spaceBetween={100}
+        spaceBetween={30}
         style={{width:'100%',paddingBottom:'55px'}}
         loop={false}
         slidesPerView={lessThanMd? 2: 4}
         pagination={{ clickable: true }}
         modules={[Pagination]}
         className="giftCardPriceSwiperContainer"
-
       >
    
           {amounts.map((amount, i) => (
@@ -47,7 +47,7 @@ export default function GiftcardPrices({ unit,amounts,setSelectedAmount,selected
               <SwiperSlide
               value={amount}
               className="giftCardSelection"
-               style={{overflow:'hidden',display:'flex',flexDirection:'row',alignItems:'center',gap:'10px',color:'black',borderRadius:'15px',
+               style={{display:'flex',flexDirection:'row',alignItems:'center',color:'black',borderRadius:'15px',
                transition:'.7s',
                boxShadow: "3px 3px 30px rgba(0, 0, 0, 0.1)",
                filter:selectedPrice === i ? 'grayscale(0)' : 'grayscale(1)',
@@ -67,13 +67,12 @@ export default function GiftcardPrices({ unit,amounts,setSelectedAmount,selected
                     justifyContent:'center',
                     alignItems:'center',
                     background: "#8F00FF",
-                    height: "40px",
+                    height: "65px",
                     width: "50px",
                     top: 0,
                     bottom: "150px",
                     left: 0,
                     color: "#fff",
-                    padding: "6px",   
                   }}
                 >
                   {unit === "usd" && (
@@ -100,7 +99,7 @@ export default function GiftcardPrices({ unit,amounts,setSelectedAmount,selected
                   )}
                   {unit === '' && '?'}
                 </Box>
-                <Typography variant="cardDetail" sx={{ width: "100%" }}>
+                <Typography variant="cardDetail" p={1} sx={{ width: "100%" }}>
                   {`گیفت کارت ${amount} `}
                   {(unit === "usd" && "دلاری") ||
                     (unit === "eur" && "یورویی") ||

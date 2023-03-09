@@ -66,7 +66,7 @@ export default function AuthModal({handleAuthModal,handleCloseAuthModa, open, se
  },[])
 
   return (
-    <div style={{overflowY:'auto'}} >
+  
       <Modal
         aria-labelledby="spring-modal-title"
         aria-describedby="spring-modal-description"
@@ -79,7 +79,7 @@ export default function AuthModal({handleAuthModal,handleCloseAuthModa, open, se
         }}
         // remember that sweetalert modals zindex setted to 10000 in style directory global.css
         //set modals below 10000
-        sx={{zIndex:10000}}
+        sx={{zIndex:10000,overflowY:'scroll',p:2}}
       >
         <Fade in={open} sx={{filter: open ? "blur(3px)" : "none"}} >
           <Box sx={style} style={{
@@ -100,6 +100,6 @@ export default function AuthModal({handleAuthModal,handleCloseAuthModa, open, se
           </Box>
         </Fade>
       </Modal>
-    </div>
+
   );
 }

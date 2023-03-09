@@ -215,7 +215,7 @@ setProductObject({productName: productName,
         )}
         <Illustration illustrationSrc={productDetails.illustration} />
       </Grid>
-      {amounts !== null && (
+      
         <GiftcardPrices
           unit={unit}
           amounts={amounts}
@@ -226,7 +226,7 @@ setProductObject({productName: productName,
         selected={selected}
         setSelected={setSelected}
         />
-      )}
+      
       <Grid
         container
         sx={{ justifyContent: "space-between" }}

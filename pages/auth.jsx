@@ -139,17 +139,20 @@ const Auth = () => {
               value={phoneNumber}
               onChange={phoneVerificationHandle}
               inputStyle={{
-                border: "none",
-                borderBottom: "1px solid #747474",
-                width: "15px",
-                height: "30px",
-                margin: "auto 3px",
-                fontWeight: 600,
-                fontSize: "1.2rem",
-                background: "#fff",
-                color: "#333",
-                outline:'none'
+                border:'none',
+                  borderBottom:'1px solid #747474',
+                  width: "20px",
+                  height: "25px",
+                  margin: "auto 3px",
+                  fontWeight:300,
+                  fontSize:'1.2rem',
+                  background:'#fff',
+                  color:'#333 !important',
+                  placeholderTextColor:'#666 !important',
+  
+                  outline:'none !important',
               }}
+              style={{color:'red !important',placeholderTextColor:'#666 !important', outline:'none !important'}}
          
               shouldAutoFocus={true}
               isInputNum={true}

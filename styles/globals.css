@@ -46,9 +46,9 @@ a {
   text-align:right;
  }
 
- .swal2-modal {
+ .swal2-container {
   position: relative;
-  z-index:10000;
+  z-index:20000 !important;
  }
  .swal2-title {
 	font-size: 1rem !important;
