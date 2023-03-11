@@ -1,8 +1,8 @@
-import React, {useState, useEffect} from "react";
-import { Grid, Box, Typography, Button, useMediaQuery, useTheme } from "@mui/material";
+import React, {useState} from "react";
+import {Box, Typography, useMediaQuery, useTheme } from "@mui/material";
 
 
-const Message = ({direction, color ,text, adminOrUser,msgDirection}) => {
+const index = ({direction, color ,text, adminOrUser,msgDirection}) => {
  
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
@@ -43,4 +43,4 @@ const Message = ({direction, color ,text, adminOrUser,msgDirection}) => {
   );
 };
 
-export default Message;
+export default index;

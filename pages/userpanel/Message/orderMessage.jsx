@@ -1,9 +1,7 @@
 import React, {useState} from "react";
-import { Grid, Box, Typography, Button, useMediaQuery, useTheme } from "@mui/material";
-import useAuth from "../../../hooks/useAuth";
+import { Box, Typography, useMediaQuery, useTheme } from "@mui/material";
 
 const OrderMessage = ({direction, color, order}) => {
-  const {userInformation} = useAuth()
   let currentBreakPoint = useTheme()
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   const [msgDirection, setMsgDirection] = useState(`${direction}`)

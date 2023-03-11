@@ -1,5 +1,5 @@
 import React, {useState} from "react";
-import { Grid, Box, Typography, Button, useMediaQuery, useTheme } from "@mui/material";
+import { Box, Typography, Button, useMediaQuery, useTheme } from "@mui/material";
 
 const AuthMessage = ({direction, color, body, order}) => {
   let currentBreakPoint = useTheme();

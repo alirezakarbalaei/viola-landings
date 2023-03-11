@@ -1,8 +1,6 @@
 import React,{useContext,useEffect, useState} from 'react'
 import {Box, useTheme, useMediaQuery, Avatar, CircularProgress, Typography} from '@mui/material'
-import useAuth from '../../hooks/useAuth'
 import Image from 'next/image'
-import PopularProducts from '../../comps/PopularProducts'
 import PopularProductsCard from '../../comps/violaObjects/PopularProductsCard'
 import { Swiper, SwiperSlide } from "swiper/react";
 import {Navigation} from 'swiper'
@@ -134,20 +132,6 @@ const index = () => {
         ))}
       </Swiper>}
       </Box>
-      <p>lorem1000yj'
-        uty][uj;ty][ujyt][ju;
-        ygjgh
-        jfgj
-        gh
-        jfgjjk
-        ghk
-        ghjk
-        ghk
-        gh
-        kgh
-        kgh
-        key]
-      </p>
 </Box>)
 :
 (
