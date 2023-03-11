@@ -1,4 +1,4 @@
-import React, { useState, useContext, useEffect } from "react";
+import React, { useState } from "react";
 import {
   Accordion,
   AccordionSummary,
@@ -6,100 +6,28 @@ import {
   Box,
   Grid,
   Typography,
-  styled,
   Button,
   IconButton,
   useMediaQuery,
   useTheme
 } from "@mui/material";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ColorFulLogo from "../../public/assets/logo/colorful-logo.svg";
-import Link from "next/link";
 import DashboardIcon from '@mui/icons-material/DashboardOutlined';
 import Account from '@mui/icons-material/PersonOutlineOutlined';
 import Orders from '@mui/icons-material/AssignmentOutlined';
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 import About from '@mui/icons-material/HelpCenterOutlined';
 import CustomPayment from '@mui/icons-material/DashboardCustomizeOutlined';
-import MenuList from '@mui/material/MenuList';
-import MenuItem from '@mui/material/MenuItem';
-import Paper from '@mui/material/Paper';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import DraftsIcon from '@mui/icons-material/Drafts';
-import SendIcon from '@mui/icons-material/Send';
-import PriorityHighIcon from '@mui/icons-material/PriorityHigh';
+import NavItem from "./NavItem";
 
 
-const UserDashNav = ({handleChangeMenu}) => {
+const UserDashNav = () => {
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
 
   const [collapsed, setCollapsed] = useState(true);
 
-  const menuList = [
-    {
-      id:1,
-      menuname:'داشبورد',
-    submenu:false,
-    icon:<DashboardIcon />,
-    menuName:'',
-    subMenu:[
-      {
-        subMenuName:'مثال'
-      }
-    ]
-  },
-    {
-      id:2,
-      menuname:'حساب کاربری',
-    submenu:false,
-    icon:<Account />,
-    menuName:'',
-    subMenu:[
-      {
-        subMenuName:'مثال'
-      }
-    ]
-  },
-    {
-      id:3,
-    menuname:'سفارشات',
-    submenu:false,
-    icon:<Orders />,
-    menuName:'',
-    subMenu:[
-      {
-        subMenuName:'مثال'
-      }
-    ]
-  },
-    {
-      id:4,
-    menuname:'پرداخت کاستوم',
-    submenu:false,
-    icon:<CustomPayment />,
-    menuName:'',
-    subMenu:[
-      {
-        subMenuName:'مثال'
-      }
-    ]
-  },
-    {
-      id:5,
-      menuname:'درباره ویولا',
-    submenu:false,
-    icon:<About />,
-    menuName:'',
-    subMenu:[
-      {
-        subMenuName:'مثال'
-      }
-    ]
-  },
 
-
-]
 
   const NavCollapser = ({ collapsed }) => {
     return collapsed ? (
@@ -199,19 +127,7 @@ const UserDashNav = ({handleChangeMenu}) => {
   )
 }
 
-const ViolaMenuList = (props) => {
 
-  return (
-    <MenuList onClick={() => handleChangeMenu(props.id)} sx={{width:'100%',p:1}}>
-       <MenuItem>
-          <ListItemIcon>
-          {props.icon}
-          </ListItemIcon>
-          <Typography variant="inherit">{props.menuname}</Typography>
-        </MenuItem>
-    </MenuList>
-  )
-}
 
 
 
@@ -287,11 +203,15 @@ const ViolaMenuList = (props) => {
             minWidth:'160px',
           }}
         >
-        {
-          menuList.map((menuItem , i)=>(
-          <ViolaMenuList data-test={menuItem} onClick={(e) => getMenuId(e)} collapsed={collapsed} key={i} menuId={i} {...menuItem} />
-          ))
-        }      
+        
+         
+          <NavItem route='/userpanel' collapsed={collapsed} menuName='داشبورد'  icon={<DashboardIcon />}  />
+          <NavItem route='/userpanel/accountInfo' collapsed={collapsed} menuName='حساب کاربری'  icon={<Account />}  />
+          <NavItem route='/userpanel/orders' collapsed={collapsed} menuName='سفارشات'  icon={<Orders />}  />
+          <NavItem route='/userpanel/custompayment' collapsed={collapsed} menuName='پرداخت کاستوم'  icon={<CustomPayment />}  />
+          <NavItem route='/userpanel/about' collapsed={collapsed} menuName='دریاره ویولا'  icon={<About/>}  />
+          
+         
         </Box>
       </Box>
     </Grid>

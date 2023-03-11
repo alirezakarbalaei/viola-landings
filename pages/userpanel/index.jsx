@@ -1,18 +1,19 @@
 import React,{useContext,useEffect, useState} from 'react'
 import {Box, useTheme, useMediaQuery, Avatar, CircularProgress, Typography} from '@mui/material'
-import useAuth from '../../../hooks/useAuth'
+import useAuth from '../../hooks/useAuth'
 import Image from 'next/image'
-import PopularProducts from '../../PopularProducts'
-import PopularProductsCard from '../../violaObjects/PopularProductsCard'
+import PopularProducts from '../../comps/PopularProducts'
+import PopularProductsCard from '../../comps/violaObjects/PopularProductsCard'
 import { Swiper, SwiperSlide } from "swiper/react";
-import useAxios from '../../../hooks/useAxios'
+import {Navigation} from 'swiper'
+import useAxios from '../../hooks/useAxios'
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 import "swiper/css/navigation";
-import AuthContext from '../../../context/AuthContext'
+import AuthContext from '../../context/AuthContext'
 
 
-const index = ({changeMenu}) => {
+const index = () => {
   const {userAuth, setUserAuth} = useContext(AuthContext)
   const currentBreakPoint = useTheme();
   const lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
@@ -64,7 +65,7 @@ const index = ({changeMenu}) => {
       setPopulars(data.data.products)
       console.log('populars in account dashboard: ',populars)
     }
-  },[data,populars])
+  },[isLoading])
 
   return (userAuth.authenticated ? 
     (<Box sx={{
@@ -94,8 +95,9 @@ const index = ({changeMenu}) => {
     {populars !== undefined &&  <Swiper
       spaceBetween={lessThanMd? lessThanSm ? 300 : 200 : 400}
         loop={true}
-        slidesPerView={lessThanMd? lessThanSm ? 2 : 2 : 3}
-        navigation={lessThanMd ? true : false}
+        slidesPerView={lessThanMd? lessThanSm ? 1 : 2 : 3}
+        navigation
+        modules={[Navigation]}
       >
         {populars.map((popular,i) => (
           <SwiperSlide key={i} style={{padding:'20px auto',display:'flex', justifyContent: lessThanSm? 'center' : null }} >
@@ -119,8 +121,9 @@ const index = ({changeMenu}) => {
       {populars !== undefined&& <Swiper
       spaceBetween={lessThanMd? lessThanSm ? 300 : 200 : 410}
         loop={true}
-        slidesPerView={lessThanMd? lessThanSm ? 2 : 2 : 4}
-        navigation={lessThanMd ? true : false}
+        slidesPerView={lessThanMd? lessThanSm ? 1 : 2 : 4}
+        navigation
+        modules={[Navigation]}
       >
         {populars.map((popular,i) => (
           <SwiperSlide key={i} style={{padding:'20px auto',display:'flex', justifyContent: lessThanSm? 'center' : null }} >
@@ -131,7 +134,20 @@ const index = ({changeMenu}) => {
         ))}
       </Swiper>}
       </Box>
-      
+      <p>lorem1000yj'
+        uty][uj;ty][ujyt][ju;
+        ygjgh
+        jfgj
+        gh
+        jfgjjk
+        ghk
+        ghjk
+        ghk
+        gh
+        kgh
+        kgh
+        key]
+      </p>
 </Box>)
 :
 (

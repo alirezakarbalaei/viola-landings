@@ -144,7 +144,7 @@ const Auth = () => {
                   width: "20px",
                   height: "25px",
                   margin: "auto 3px",
-                  fontWeight:300,
+                  fontWeight:500,
                   fontSize:'1.2rem',
                   background:'#fff',
                   color:'#333 !important',

@@ -1,30 +1,13 @@
-import React, { useState, useContext, useEffect } from "react";
-import {
-  Accordion,
-  AccordionSummary,
-  AccordionDetails,
-  Box,
+import React, { useState, useEffect } from "react";
+import { Box,
   Grid,
   Typography,
-  styled,
-  Container,
   useMediaQuery,
   useTheme
 } from "@mui/material";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import ColorFulLogo from "../../public/assets/logo/colorful-logo.svg";
-import Link from "next/link";
-import DashboardSvg from "../../public/assets/userpanel/dashboard.svg";
-import Image from "next/image";
-import DashboardIcon from "../../public/assets/userpanel/dashboard.svg";
-import { object } from "yup";
-import Orders from "./Orders";
-import Account from './Account'
-import AddressForm from './EditInfo/AddressForm'
-import useAxios from "../../hooks/useAxios";
 import axios from "axios";
 
-const UserDashContent = ({changeMenu}) => {
+const UserDashContent = ({children}) => {
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
   const [walletData, setWalletData] = useState(0)
@@ -44,7 +27,7 @@ const UserDashContent = ({changeMenu}) => {
       setWalletData(res.data.body.sum)
     }).catch(err => console.log('this is error: ', err))
 
-  },[changeMenu])
+  },[])
   return (
     <Grid
       item
@@ -53,15 +36,15 @@ const UserDashContent = ({changeMenu}) => {
         display: "flex",
         flexDirection: "column",
         flexGrow: 2,
-        width: "calc(100% - 60px)",
-        left:lessThanMd ? '60px' : '0',
+        width: "100%",
+        left:0,
         background: "#ffffff",
         height: "100vh",
         m: 1,
         p: 4,
         borderRadius: "15px",
         boxShadow: "3px 3px 30px rgba(0, 0, 0, 0.1)",
-        overflow:'hidden'
+        overflow:'auto'
       }}
     >
       <Box
@@ -122,9 +105,8 @@ const UserDashContent = ({changeMenu}) => {
       </Box>
       
       <Box sx={{position:'relative',display:"flex", justifyContent:'center',width:'100%'}}  mt={2} >
-{changeMenu === 1 && <Account changeMenu={changeMenu === 1} /> }
-{changeMenu === 2 && <AddressForm /> }
-{changeMenu === 3 && <Orders /> }
+        {/* userpanel components landing place */}
+{children}
       </Box>
 
       
