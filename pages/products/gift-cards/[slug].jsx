@@ -106,22 +106,14 @@ export default function Products({ product }) {
     // here open state is for open and close uploadDocument modal dont attention to its public name because of isolations and props drilling
     if (
       userAuth.nationalCodeVerify === 1 &&
-      unit &&
-      selectedAmount &&
-      countryName !== undefined
+      productObject.unit &&
+      productObject.amount &&
+      productObject.countryName !== undefined
     ) {
       setOpen(false);
       setAddToCartLoader(true);
       axios
-        .post("http://sample.localhost/api/product/addOrderRequest", {
-          productName: productName,
-          countryName: countryName,
-          unit: unit,
-          amount: selectedAmount,
-          description: userInfo.description,
-          note: userInfo.note,
-          body: {},
-        })
+        .post("http://sample.localhost/api/product/addOrderRequest", productObject)
         .then((response) => {
           axios
             .post("http://sample.localhost/api/product/complete/order", {
@@ -143,7 +135,7 @@ export default function Products({ product }) {
 
  
   useEffect(() => {
-   console.log('flags data: ',flag)
+   console.log('product object guftcards: ',productObject)
     setProductName(product.productDetails.slug);
 setProductObject({productName: productName,
   countryName: countryName,
