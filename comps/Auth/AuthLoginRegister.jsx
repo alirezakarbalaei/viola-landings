@@ -159,7 +159,7 @@ const AuthLoginRegister = (props) => {
       if (wordCounter.length === 10) {
         setRegisterLoader(true)
           axios.post(`http://sample.localhost/api/auth/register`,{
-          userId: vcardId !== null ? vcardId : null,
+          userId: vcardId,
           phone: phoneNumber,
           country_code:countryCode
         }).then(res => {
@@ -242,20 +242,19 @@ const AuthLoginRegister = (props) => {
               value={otpCode}
             onChange={otpHandler}
             inputStyle={{
-              border:'none',
-                borderBottom:'1px solid #747474',
-                width: "20px",
-                height: "25px",
-                margin: "auto 3px",
-                fontWeight:500,
-                fontSize:'1.2rem',
-                background:'#fff',
-                color:'#333 !important',
-                placeholderTextColor:'#666 !important',
-
-                outline:'none !important',
-            }}
-            style={{color:'red !important',placeholderTextColor:'#666 !important', outline:'none !important'}}
+                border:'none',
+                  borderBottom:'1px solid #747474',
+                  width: "20px",
+                  height: "25px",
+                  margin: "auto 3px",
+                  fontWeight:500,
+                  fontSize:'1.2rem',
+                  background:'#fff',
+                  color:'#333',
+                  placeholderTextColor:'#666 !important',
+                  outline:'none'
+              }}
+              style={{color:'#333'}}
             shouldAutoFocus={true}
               isInputNum={true}
              />
@@ -326,13 +325,12 @@ const AuthLoginRegister = (props) => {
                   fontWeight:500,
                   fontSize:'1.2rem',
                   background:'#fff',
-                  color:'#333 !important',
+                  color:'#333',
                   placeholderTextColor:'#666 !important',
-  
-                  outline:'none !important',
+                  outline:'none'
               }}
-              style={{color:'red !important',placeholderTextColor:'#666 !important', outline:'none !important'}}
-         
+              style={{color:'#333'}}
+              
               shouldAutoFocus={true}
               isInputNum={true}
             />

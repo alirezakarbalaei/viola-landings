@@ -24,14 +24,25 @@ const CardRotater = () => {
   const submitViolaCard =  () => {
     setLoading(true)
     axios.post('http://sample.localhost/api/auth/vcard',vcardData).then(res=>{
+      console.log('vcard response: ', res.data)
       setLoading(false)
-      Swal.fire({
-        position: 'center',
-        icon: 'success',
-        title: '<p>ویولا کارت شما با موفقیت ثبت شد.</p>',
-        showConfirmButton: true,
-        confirmButtonText:'ادامه'
-      }); 
+      if(res.data.code === 0){
+        Swal.fire({
+          position: 'center',
+          icon: 'success',
+          title: `<p>${res.data.message}</p>`,
+          showConfirmButton: true,
+          confirmButtonText:'ادامه'
+        }); 
+      }else{
+        Swal.fire({
+          position: 'center',
+          icon: 'error',
+          title: `<p>${res.data.message}</p>`,
+          showConfirmButton: true,
+          confirmButtonText:'ادامه'
+        }); 
+      }
       // when vcard response returned an id with this method we are filling local storage with retrived id to use in auth pages for send with phone verification settings
       setVcardId(res.data.data.item.userId)
     })

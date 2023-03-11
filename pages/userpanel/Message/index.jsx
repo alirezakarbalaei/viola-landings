@@ -2,7 +2,7 @@ import React, {useState} from "react";
 import {Box, Typography, useMediaQuery, useTheme } from "@mui/material";
 
 
-const index = ({direction, color ,text, adminOrUser,msgDirection}) => {
+const Message = ({direction, color ,text, adminOrUser,msgDirection}) => {
  
   let currentBreakPoint = useTheme();
   let lessThanMd = useMediaQuery(currentBreakPoint.breakpoints.down("md"));
@@ -43,4 +43,4 @@ const index = ({direction, color ,text, adminOrUser,msgDirection}) => {
   );
 };
 
-export default index;
+export default Message;

@@ -12,7 +12,7 @@ const OrderMessage = ({direction, color, order}) => {
     <Box
       sx={{
         position: "relative",
-        width: "60%",
+        width:lessThanMd ? "90%" : "60%",
         minHeight: "fit-content",
         background: 'lightBlue',
         borderRadius: "15px",

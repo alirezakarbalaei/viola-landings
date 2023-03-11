@@ -186,7 +186,7 @@ const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct,amount, unit,a
           <Typography variant="p">مبلغ نهایی</Typography>
 
           <Typography variant="p">
-            {commafy(calculatedInvoice.total)}
+            {calculatedInvoice.total ? commafy(calculatedInvoice.total) : '0'}
           </Typography>
         </Box>
 

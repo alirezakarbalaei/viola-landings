@@ -24,7 +24,7 @@ import AddCardIcon from '@mui/icons-material/AddCard';
 
 const Auth = () => {
   const router = useRouter()
- 
+  const [ vcardId, setVcardId ] = useLocalStorage('__qwsd23aASfd',null)
   const [userTempInfo, setUserTempInfo] = useLocalStorage('userTempInfo',null)
   const [phoneNumber, setPhoneNumber] = useState("");
   const [countryCode, setCountryCode] = useState("+98");
@@ -49,7 +49,13 @@ const Auth = () => {
     }
     if (wordCounter.length === 10) {
       setLoading(true)
+      console.log('test v  card:  ', {
+        userId: vcardId ,
+        phone: phoneNumber,
+        country_code:countryCode
+    })
    axios.post('http://sample.localhost/api/auth/register',{
+    userId: vcardId ,
     phone: phoneNumber,
     country_code:countryCode
 }).then(response => {
@@ -147,12 +153,11 @@ const Auth = () => {
                   fontWeight:500,
                   fontSize:'1.2rem',
                   background:'#fff',
-                  color:'#333 !important',
+                  color:'#333',
                   placeholderTextColor:'#666 !important',
-  
-                  outline:'none !important',
+                  outline:'none'
               }}
-              style={{color:'red !important',placeholderTextColor:'#666 !important', outline:'none !important'}}
+              style={{color:'#333'}}
          
               shouldAutoFocus={true}
               isInputNum={true}

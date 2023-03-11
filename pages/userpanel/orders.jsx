@@ -29,8 +29,6 @@ function Orders() {
   const[customMessages, setCustomMessages] = useState()
   const [loading1, setLoading1] = useState(false)
 
-  const [showPassword, setShowPassword] = React.useState(false);
-const [orderDetails, setOrderDetails] = useState({})
 
 
   // openOrder used for unique open close in map function
@@ -96,14 +94,8 @@ const [orderDetails, setOrderDetails] = useState({})
     <CircularProgress  color='secondary' />
 </Box>
   ) : (
-    <Box
-      sx={{
-        position: "relative",
-        width: "90%",
-        height: "100vh",
-      }}
-    >
-      {orders.data.data && <Typography>محصولی برای نمایش یافت نشد.</Typography> }
+    <>
+      {orders.data.data === [] && <Typography>محصولی برای نمایش یافت نشد.</Typography> }
       {/* this is overlaped Box */}
 
       {/* boxes container */}
@@ -118,14 +110,10 @@ const [orderDetails, setOrderDetails] = useState({})
           width: "100%",
           overflowY: "auto",
           direction: "rtl",
-          height: "100%",
           gap: "20px",
-          fontWeight: 700,
+          fontWeight: 500,
           color: "#fff",
-          boxShadow: "3px 3px 30px rgba(0, 0, 0, 0.1)",
-          borderRadius: "15px",
           background: "#fefefe",
-          py: 1,
         }}
       >
         {orders.data.data.map((order, i) => (
@@ -229,15 +217,31 @@ const [orderDetails, setOrderDetails] = useState({})
                 <Box
                   sx={{
                     display: "flex",
+                    flexDirection:lessThanMd ? 'column-reverse' : 'row',
                     justifyContent: "space-between",
+                    alignItems:'center',
                     width: "80%",
+
                   }}
                 >
-                  <Typography variant="cardDetail">{order.created}</Typography>
-                  <Typography variant="cardDetail">
+                  <Typography variant="cardDetail" sx={{
+          fontSize: lessThanMd ? '16px': 'inherit',
+
+                  }} >{order.created}</Typography>
+                  <Typography variant="cardDetail"
+                  sx={{
+          fontSize: lessThanMd ? '16px': 'inherit',
+
+                  }}
+                  >
                     {order.unit_price}
                   </Typography>
-                  <Typography variant="cardDetail">
+                  <Typography variant="cardDetail"
+                  sx={{
+          fontSize: lessThanMd ? '16px': 'inherit',
+
+                  }}
+                  >
                     {order.productName}
                   </Typography>
                 </Box>
@@ -268,7 +272,7 @@ const [orderDetails, setOrderDetails] = useState({})
           </Box>
         ))}
       </Box>
-    </Box>
+    </>
   );
 }
 

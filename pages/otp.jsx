@@ -108,20 +108,19 @@ const Otp = (props) => {
               value={otpCode}
             onChange={otpHandler}
             inputStyle={{
-              border:'none',
-                borderBottom:'1px solid #747474',
-                width: "20px",
-                height: "25px",
-                margin: "auto 3px",
-                fontWeight:500,
-                fontSize:'1.2rem',
-                background:'#fff',
-                color:'#333 !important',
-                placeholderTextColor:'#666 !important',
-
-                outline:'none !important',
-            }}
-            style={{color:'red !important',placeholderTextColor:'#666 !important', outline:'none !important'}}
+                border:'none',
+                  borderBottom:'1px solid #747474',
+                  width: "20px",
+                  height: "25px",
+                  margin: "auto 3px",
+                  fontWeight:500,
+                  fontSize:'1.2rem',
+                  background:'#fff',
+                  color:'#333',
+                  placeholderTextColor:'#666 !important',
+                  outline:'none'
+              }}
+              style={{color:'#333'}}
             shouldAutoFocus={true}
               isInputNum={true}
              />
