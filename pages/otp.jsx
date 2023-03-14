@@ -29,7 +29,7 @@ const Otp = (props) => {
      const wordCounter = otpCode.split('');
      if (wordCounter.length === 4) {
       setLoading(true)
-    axios.post('http://sample.localhost/api/auth/token',{
+    axios.post('https://violapay.com/api/auth/token',{
     secretToken: userTempInfo.token,
     secret:otpCode
 },
@@ -46,7 +46,7 @@ const Otp = (props) => {
 
 
   const sendOtpAgain = async () => {
-    const res = await axios.post('http://sample.localhost/api/auth/send-code-again',{
+    const res = await axios.post('https://violapay.com/api/auth/send-code-again',{
       secretToken : userTempInfo.token
     })
     setSeconds(60)
