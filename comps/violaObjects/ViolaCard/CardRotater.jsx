@@ -34,6 +34,8 @@ const CardRotater = () => {
           showConfirmButton: true,
           confirmButtonText:'ادامه'
         }); 
+        // when vcard response returned an id with this method we are filling local storage with retrived id to use in auth pages for send with phone verification settings
+        setVcardId(res.data.data.item.userId)
       }else{
         Swal.fire({
           position: 'center',
@@ -43,8 +45,6 @@ const CardRotater = () => {
           confirmButtonText:'ادامه'
         }); 
       }
-      // when vcard response returned an id with this method we are filling local storage with retrived id to use in auth pages for send with phone verification settings
-      setVcardId(res.data.data.item.userId)
     })
   }
 
