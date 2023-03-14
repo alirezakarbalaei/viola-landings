@@ -14,7 +14,7 @@ export const useLocalStorage = (keyName, defaultValue) => {
             return defaultValue;
         }
     });
-
+/* ikg0hgv0lhj203yi931rduy1ljufjfgkfh3 */
     const setValue = (newValue) => {
         try {
             window.localStorage.setItem(keyName, JSON.stringify(newValue));
