@@ -10,7 +10,7 @@ const [loading, setLoading] = useState(false)
 
   useEffect(() => {
     setLoading(true)
-    axios.get('https://violapay.com/api/panel/profile').then(res => {
+    axios.get('http://sample.localhost/api/panel/profile').then(res => {
       setLoading(false)
       setUserInfo(res.data)
     }).catch( err => console.log('this is error in retriving user panel info: ', err))

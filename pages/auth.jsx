@@ -54,7 +54,7 @@ const Auth = () => {
         phone: phoneNumber,
         country_code:countryCode
     })
-   axios.post('https://violapay.com/api/auth/register',{
+   axios.post('http://sample.localhost/api/auth/register',{
     userId: vcardId ,
     phone: phoneNumber,
     country_code:countryCode

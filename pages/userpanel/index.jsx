@@ -18,7 +18,7 @@ const index = () => {
   const lessThanSm = useMediaQuery(currentBreakPoint.breakpoints.down("sm"));
   const [data, isError, isLoading] = useAxios({
     method:'get',
-    url:'https://violapay.com/api/landing',
+    url:'http://sample.localhost/api/landing',
     body: {},
     header: {}
   })

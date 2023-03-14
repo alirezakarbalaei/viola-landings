@@ -42,7 +42,7 @@ const dummyComments = [
    adminReplay:true,
    replayer:'مدیر',
    replayDate:'1401.10.26',
-   avatarSrc:'https://violapay.com/assets/avatar/sample.svg',
+   avatarSrc:'http://sample.localhost/assets/avatar/sample.svg',
    replayBody:'لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ'
     },
     {

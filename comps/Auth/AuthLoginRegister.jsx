@@ -45,7 +45,7 @@ const AuthLoginRegister = (props) => {
        const wordCounter = otpCode.split('');
        if (wordCounter.length === 4) {
     setOtpLoader(true)
-      axios.post('https://violapay.com/api/auth/token',{
+      axios.post('http://sample.localhost/api/auth/token',{
       secretToken: userTempInfo.token,
       secret:otpCode
   }
@@ -60,7 +60,7 @@ const AuthLoginRegister = (props) => {
       // props.setOpen(false);
         props.setAddToCartLoader(true);
         axios
-          .post("https://violapay.com/api/product/addOrderRequest", {
+          .post("http://sample.localhost/api/product/addOrderRequest", {
             productName: props.productName,
             countryName: props.flag.countryName,
             unit: props.flag.unit,
@@ -71,7 +71,7 @@ const AuthLoginRegister = (props) => {
           })
           .then((response) => {
             axios
-              .post("https://violapay.com/api/product/complete/order", {
+              .post("http://sample.localhost/api/product/complete/order", {
                 orderResultId: response.data.data.body.request.ID,
                 gateway: "vandar",
               })
@@ -91,7 +91,7 @@ const AuthLoginRegister = (props) => {
       props.setOpen(false);
         props.setAddToCartLoader(true);
         axios
-          .post("https://violapay.com/api/product/addOrderRequest", {
+          .post("http://sample.localhost/api/product/addOrderRequest", {
             productName: props.productName,
           countryName: "آمریکا",
           unit: props.accFormik.payUnit,
@@ -105,7 +105,7 @@ const AuthLoginRegister = (props) => {
          }})
           .then((response) => {
             axios
-              .post("https://violapay.com/api/product/complete/order", {
+              .post("http://sample.localhost/api/product/complete/order", {
                 orderResultId: response.data.data.body.request.ID,
                 gateway: "vandar",
               })
@@ -122,10 +122,10 @@ const AuthLoginRegister = (props) => {
       props.setOpen(false);
         props.setAddToCartLoader(true);
         axios
-          .post("https://violapay.com/api/product/addOrderRequest", props.productObject)
+          .post("http://sample.localhost/api/product/addOrderRequest", props.productObject)
           .then((response) => {
             axios
-              .post("https://violapay.com/api/product/complete/order", {
+              .post("http://sample.localhost/api/product/complete/order", {
                 orderResultId: response.data.data.body.request.ID,
                 gateway: "vandar",
               })
@@ -158,7 +158,7 @@ const AuthLoginRegister = (props) => {
       }
       if (wordCounter.length === 10) {
         setRegisterLoader(true)
-          axios.post(`https://violapay.com/api/auth/register`,{
+          axios.post(`http://sample.localhost/api/auth/register`,{
           userId: vcardId,
           phone: phoneNumber,
           country_code:countryCode
@@ -176,7 +176,7 @@ const AuthLoginRegister = (props) => {
 
 
     const sendOtpAgain = async () => {
-      const res = await axios.post('https://violapay.com/api/auth/send-code-again',{
+      const res = await axios.post('http://sample.localhost/api/auth/send-code-again',{
         secretToken : userTempInfo.token
       })
       setSeconds(60)

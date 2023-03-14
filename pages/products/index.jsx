@@ -7,7 +7,7 @@ import CategoryCard from '../../comps/violaObjects/CategoryCard';
 import {useRouter} from 'next/router'
 
 export async function getStaticProps() {
-  const res = await fetch('https://violapay.com/api/site/products')
+  const res = await fetch('http://sample.localhost/api/site/products')
   const data = await res.json()
 const productsData = data.data
   return {

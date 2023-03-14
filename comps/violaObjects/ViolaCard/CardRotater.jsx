@@ -23,7 +23,7 @@ const CardRotater = () => {
 
   const submitViolaCard =  () => {
     setLoading(true)
-    axios.post('https://violapay.com/api/auth/vcard',vcardData).then(res=>{
+    axios.post('http://sample.localhost/api/auth/vcard',vcardData).then(res=>{
       console.log('vcard response: ', res.data)
       setLoading(false)
       if(res.data.code === 0){
