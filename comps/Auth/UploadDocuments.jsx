@@ -37,7 +37,7 @@ const NationalCode = ({ activeStep, nextStep }) => {
   const nationalCodeHandler = async (e) => {
     setLoading(true);
     const res = await axios.post(
-      "http://sample.localhost/api/panel/get-nationalCode",
+      "https://violapay.com/api/panel/get-nationalCode",
       {
         national_code: getNationalCode,
       }
@@ -149,7 +149,7 @@ const PictureAuth = ({ nextStep }) => {
     data.append("avatar", e.target.files[0]);
     setLoading1(true);
     axios
-      .post("http://sample.localhost/api/panel/upload-document/avatar", data)
+      .post("https://violapay.com/api/panel/upload-document/avatar", data)
       .then((response) => {
         setLoading1(false);
         setUploadCheck1(true);
@@ -164,7 +164,7 @@ const PictureAuth = ({ nextStep }) => {
     setLoading2(true);
     axios
       .post(
-        "http://sample.localhost/api/panel/upload-document/nationalCode",
+        "https://violapay.com/api/panel/upload-document/nationalCode",
         data
       )
       .then((response) => {
@@ -375,7 +375,7 @@ const CardNumber = ({ activeStep, nextStep, productObject }) => {
   const cardNumberHandler = async (e) => {
     setLoading(true);
     axios
-      .post("http://sample.localhost/api/panel/banks/store", {
+      .post("https://violapay.com/api/panel/banks/store", {
         pan: cardNumValue,
       })
       .then((response) => {
@@ -392,13 +392,13 @@ const CardNumber = ({ activeStep, nextStep, productObject }) => {
     console.log("this is productobject in modal: ", productObject);
     axios
       .post(
-        "http://sample.localhost/api/product/addOrderRequest",
+        "https://violapay.com/api/product/addOrderRequest",
         productObject
       )
       .then((response) => {
         console.log("response after send prodctDetails(inModal): ", response);
         axios
-          .post("http://sample.localhost/api/product/complete/order", {
+          .post("https://violapay.com/api/product/complete/order", {
             orderResultId: response.data.data.body.request.ID,
             gateway: "vandar",
           })

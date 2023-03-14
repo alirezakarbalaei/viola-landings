@@ -25,7 +25,7 @@ import useAuth from "../../../hooks/useAuth";
 
 
 export const getStaticPaths = async () => {
-  const res = await fetch('http://sample.localhost/api/site/account-recharge/products');
+  const res = await fetch('https://violapay.com/api/site/account-recharge/products');
       const data = await res.json();
       const products = data.data.items
 
@@ -44,7 +44,7 @@ export const getStaticPaths = async () => {
     export const getStaticProps = async (context) => {
      const slug = context.params.slug;
     //  const res = await fetch(`https://violapayment.com/api/site/product/${slug}`)
-     const res = await fetch(`http://sample.localhost/api/site/product/${slug}`)
+     const res = await fetch(`https://violapay.com/api/site/product/${slug}`)
      const data = await res.json();
 
      return {
@@ -118,7 +118,7 @@ const [accFormik, setAccFormik] = useState({
     })
       setOpen(false)
         setAddToCartLoader(true)
-        axios.post('http://sample.localhost/api/product/addOrderRequest',{
+        axios.post('https://violapay.com/api/product/addOrderRequest',{
          productName: productName,
        countryName: "آمریکا",
        unit: accFormik.payUnit,
@@ -131,7 +131,7 @@ const [accFormik, setAccFormik] = useState({
         loginAddress: accFormik.loginAddress,
       }
        }).then(response => {
-         axios.post('http://sample.localhost/api/product/complete/order',{
+         axios.post('https://violapay.com/api/product/complete/order',{
            orderResultId: response.data.data.body.request.ID,
            gateway:'vandar'
          }).then((response) => {

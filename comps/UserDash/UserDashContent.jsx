@@ -22,7 +22,7 @@ const UserDashContent = ({children}) => {
 
   useEffect(() => {
     setRialWalletLoader(true)
-    axios.get('http://sample.localhost/api/panel/wallet/rial/balance').then(res => {
+    axios.get('https://violapay.com/api/panel/wallet/rial/balance').then(res => {
       setRialWalletLoader(false)
       setWalletData(res.data.body.sum)
     }).catch(err => console.log('this is error: ', err))
