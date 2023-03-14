@@ -11,7 +11,7 @@ import {
   OutlinedInput
 } from "@mui/material";
 import Message from "./Message";
-import OrderMessage from "./Message/OrderMessage";
+import OrderMessage from "./Message/orderMessage";
 import AuthMessage from "./Message/authMessage";
 import useAxios from "../../hooks/useAxios";
 import SendIcon from "@mui/icons-material/Send";
