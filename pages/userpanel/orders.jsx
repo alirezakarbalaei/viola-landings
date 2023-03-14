@@ -10,9 +10,9 @@ import {
   TextField,
   OutlinedInput
 } from "@mui/material";
-import Message from "./Message";
-import OrderMessage from "./Message/orderMessage";
-import AuthMessage from "./Message/authMessage";
+import Message from '../../comps/UserDash/Message'
+import OrderMessage from '../../comps/UserDash/Message/orderMessage'
+import AuthMessage from '../../comps/UserDash/Message/authMessage'
 import useAxios from "../../hooks/useAxios";
 import SendIcon from "@mui/icons-material/Send";
 import useAuth from "../../hooks/useAuth";
