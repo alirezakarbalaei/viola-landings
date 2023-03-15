@@ -45,14 +45,24 @@ const Tether = ({
       })
       .then((res) => {
         setLoading(false);
-        Swal.fire({
-          position: 'center',
-          icon: 'success',
-          title: '<p>آدرس کیف پول وارد شده در شبکه معتبر می باشد.</p>',
-          showConfirmButton: true,
-          confirmButtonText:'ادامه'
-        }); 
-        console.log("asfgsdg: ", res);
+        if(res.data.code === 0){
+          Swal.fire({
+            position: 'center',
+            icon: 'success',
+            title: '<p>آدرس کیف پول وارد شده در شبکه معتبر می باشد.</p>',
+            showConfirmButton: true,
+            confirmButtonText:'ادامه'
+          }); 
+        }else{
+          Swal.fire({
+            position: 'center',
+            icon: 'error',
+            title: `<p>${res.data.message}</p>`,
+            showConfirmButton: true,
+            confirmButtonText:'ادامه'
+          }); 
+        }
+        console.log("asfgsdg: ", res.data.code);
       });
   };
 

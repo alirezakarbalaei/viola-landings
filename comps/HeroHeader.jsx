@@ -127,13 +127,18 @@ function HeroHeader() {
             }}
           >
             {/* this logo is for mobile breakpoint */}
-            <img
-              width="111px"
-              height="88px"
-              style={{display:lessThanMid ? 'block' : 'none'}}
+            <Box
+              sx={{display:lessThanMid ? 'block' : 'none',    width:"111px",
+              height:"88px"}}
+            >
+            <Image
+              width="100%"
+              height="100%"
               src="/assets/logo/white-logo.svg"
-              alt=""
+              alt="viola-logo"
+              priority
             />
+            </Box>
             {/* start header information in mobile mode */}
             <Box
               sx={{
@@ -170,7 +175,9 @@ function HeroHeader() {
 
                     <Link href={headerCard.url} >
                   <Image
-                   width='100%' height='100%' layout='responsive' src={headerCard.src}  alt="" />
+                   width='100%' height='100%' layout='responsive' src={headerCard.src}  alt={headerCard.value}
+                   priority
+                    />
                     </Link>
                   </Box>
                 </Grid>
@@ -204,7 +211,8 @@ function HeroHeader() {
               height="100%"
               layout="responsive"
               src="/assets/logo/white-logo.svg"
-              alt=""
+              alt="viola-logo"
+              priority
             />
               </Box>
               <Typography mt={3} variant="h1" color="text.tritary">

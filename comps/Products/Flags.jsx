@@ -67,6 +67,7 @@ useEffect(() => {
             width="100%"
             layout="responsive"
             src={productDetails.productLogo}
+            priority
           />
         </Box>
         <Typography variant="h1" sx={{ color: "#8f00ff" }}>
@@ -124,6 +125,7 @@ useEffect(() => {
                 width="62px"
                 layout="responsive"
                 src={`/assets/flags/${eachflag.countryCode}.svg`}
+                priority
               />
             </Box>
             <Typography variant="cardDetail">{eachflag.countryName}</Typography>
