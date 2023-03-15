@@ -16,7 +16,7 @@ const useAuth = () => {
     const [loading, setLoading] = useState(false)
     const cookies = new Cookies()
    const logOut = async() => {
-    axios.post('http://sample.localhost/api/auth/logout')
+    axios.post('https://violapay.com/api/auth/logout')
     setUserAuth({...userAuth,authenticated:null,authLvl:null,nationalCodeVerify:0})
     setOpenPopper(false)
     router.push('/')
@@ -24,7 +24,7 @@ const useAuth = () => {
 
    const authRefetch = async () => {
         try{
-            const res = await axios.get('http://sample.localhost/api/panel/profile',{
+            const res = await axios.get('https://violapay.com/api/panel/profile',{
                 withCredentials: true,    // IMPORTANT!!!
               })
             // console.log('tru userAuth res: ',userAuth)
@@ -51,7 +51,7 @@ const useAuth = () => {
         (
             async function(){
                 try{
-                    const res = await axios.get('http://sample.localhost/api/panel/profile',{
+                    const res = await axios.get('https://violapay.com/api/panel/profile',{
                         withCredentials: true,    // IMPORTANT!!!
                       })
                     // console.log('tru userAuth res: ',userAuth)

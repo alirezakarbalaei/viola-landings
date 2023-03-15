@@ -3,7 +3,7 @@ import axios from 'axios';
 
 
 const useAxios = (configParams) => {
-    axios.defaults.baseURL = 'http://sample.localhost/api'
+    axios.defaults.baseURL = 'https://violapay.com/api'
     const [res, setRes] = useState('')
     const [err, setErr] = useState('')
     const [loading, setLoading] = useState(true)

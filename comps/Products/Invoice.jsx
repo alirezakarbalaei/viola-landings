@@ -21,7 +21,7 @@ const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct,amount, unit,a
           setLoading(true);
           setCalculatedInvoice({});
           axios
-            .post("http://sample.localhost/api/getPrice", {
+            .post("https://violapay.com/api/getPrice", {
               unit: unit,
               amount: amount,
             })
@@ -40,7 +40,7 @@ const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct,amount, unit,a
           setLoading(true);
           setCalculatedInvoice({});
           axios
-            .post("http://sample.localhost/api/getPrice", {
+            .post("https://violapay.com/api/getPrice", {
               unit: "usd",
               amount: accFormik.productPrice,
             })
@@ -58,7 +58,7 @@ const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct,amount, unit,a
           setLoading(true);
           setCalculatedInvoice({});
           axios
-            .post("http://sample.localhost/api/getPrice", {
+            .post("https://violapay.com/api/getPrice", {
               unit: "usdt",
               amount:parseInt(amount),
             })
