@@ -50,9 +50,9 @@ function Orders() {
     if (orderId != id) {
       setOpenOrder(true);
     }
-    // const res = await axios.get(`https://violapay.com/api/panel/order/${id}`)
+    // const res = await axios.get(`http://sample.localhost/api/panel/order/${id}`)
     setLoading1(true)
-    axios.get(`https://violapay.com/api/panel/order/${id}`).then(res => {
+    axios.get(`http://sample.localhost/api/panel/order/${id}`).then(res => {
       setLoading1(false)
       if(res.data.data.messages !== null){
         setCustomMessages(res.data.data.messages.items)

@@ -26,7 +26,7 @@ import Tether from "../../../comps/Products/Tether";
 import Image from "next/image";
 
 export const getStaticPaths = async () => {
-  const res = await fetch("https://violapay.com/api/site/exchange/products");
+  const res = await fetch("http://sample.localhost/api/site/exchange/products");
   const data = await res.json();
   const products = data.data.items;
 
@@ -45,7 +45,7 @@ export const getStaticPaths = async () => {
 export const getStaticProps = async (context) => {
   const slug = context.params.slug;
   //  const res = await fetch(`https://violapayment.com/api/site/product/${slug}`)
-  const res = await fetch(`https://violapay.com/api/site/product/${slug}`);
+  const res = await fetch(`http://sample.localhost/api/site/product/${slug}`);
   const data = await res.json();
 
   return {
@@ -106,7 +106,7 @@ export default function Products({ product }) {
       setOpen(false);
       setAddToCartLoader(true);
       axios
-        .post("https://violapay.com/api/product/addOrderRequest", {
+        .post("http://sample.localhost/api/product/addOrderRequest", {
           productName: "tether",
           countryName: "آمریکا",
           unit: "usd",
@@ -120,7 +120,7 @@ export default function Products({ product }) {
         })
         .then((response) => {
           axios
-            .post("https://violapay.com/api/product/complete/order", {
+            .post("http://sample.localhost/api/product/complete/order", {
               orderResultId: response.data.data.body.request.ID,
               gateway: "vandar",
             })

@@ -3,6 +3,7 @@ import {Grid, Box, Button, Container, Typography, useTheme, useMediaQuery } from
 import Link from 'next/link'
 import Image from 'next/image'
 import ChevronLeftOutlinedIcon from '@mui/icons-material/ChevronLeftOutlined';
+import Skeleton from '@mui/material/Skeleton';
 
 const heroHeaderPic = {
   width: "80%",
@@ -90,6 +91,7 @@ function HeroHeader() {
     },
   ]
   
+
   return (
     
       <Box
@@ -167,7 +169,8 @@ function HeroHeader() {
                   <Box sx={{width:lessThanMid ? '74px' : '111px',height:'111px',cursor:'pointer'}} >
 
                     <Link href={headerCard.url} >
-                  <Image width='100%' height='100%' layout='responsive' src={headerCard.src}  alt="" />
+                  <Image
+                   width='100%' height='100%' layout='responsive' src={headerCard.src}  alt="" />
                     </Link>
                   </Box>
                 </Grid>

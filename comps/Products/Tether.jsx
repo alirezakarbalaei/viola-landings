@@ -40,7 +40,7 @@ const Tether = ({
     setLoading(true);
     setWalletExist(true);
     axios
-      .post("https://violapay.com/api/tether/address/check", {
+      .post("http://sample.localhost/api/tether/address/check", {
         address: walletAddress,
       })
       .then((res) => {

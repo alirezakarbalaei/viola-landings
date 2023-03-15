@@ -8,7 +8,7 @@ import {useRouter} from 'next/router'
 
 export const getStaticProps = async () => {
 
-  const res = await fetch('https://violapay.com/api/site/account-recharge/products')
+  const res = await fetch('http://sample.localhost/api/site/account-recharge/products')
   const data = await res.json();
   const rechargeCat = data.data.items;
   return {

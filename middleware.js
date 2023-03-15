@@ -4,11 +4,11 @@ export default function middleware(req) {
     let url = req.url;
     // set to !verify after edit
     if(!verify && url.includes('/userpanel') ) {
-        return NextResponse.redirect('https://violapay.com/auth');
+        return NextResponse.redirect('http://sample.localhost/auth');
     }
     
 
-    if(verify && url === 'https://violapay.com/' ) {
-        return NextResponse.redirect('https://violapay.com/auth');
+    if(verify && url === 'http://sample.localhost/' ) {
+        return NextResponse.redirect('http://sample.localhost/auth');
 }
 }

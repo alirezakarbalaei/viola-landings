@@ -21,7 +21,7 @@ const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct,amount, unit,a
           setLoading(true);
           setCalculatedInvoice({});
           axios
-            .post("https://violapay.com/api/getPrice", {
+            .post("http://sample.localhost/api/getPrice", {
               unit: unit,
               amount: amount,
             })
@@ -40,7 +40,7 @@ const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct,amount, unit,a
           setLoading(true);
           setCalculatedInvoice({});
           axios
-            .post("https://violapay.com/api/getPrice", {
+            .post("http://sample.localhost/api/getPrice", {
               unit: "usd",
               amount: accFormik.productPrice,
             })
@@ -58,7 +58,7 @@ const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct,amount, unit,a
           setLoading(true);
           setCalculatedInvoice({});
           axios
-            .post("https://violapay.com/api/getPrice", {
+            .post("http://sample.localhost/api/getPrice", {
               unit: "usdt",
               amount:parseInt(amount),
             })
@@ -142,7 +142,7 @@ const Invoice = ({ handleAuthModal, addToCartLoader, whichProduct,amount, unit,a
           <Typography variant="p">قیمت واحد ارزی</Typography>
 
           <Typography variant="p">
-            {commafy(calculatedInvoice.eachUnit)}
+            {calculatedInvoice.total ? commafy(calculatedInvoice.eachUnit) : '0'}
           </Typography>
         </Box>
         <Box

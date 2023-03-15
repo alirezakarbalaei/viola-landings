@@ -7,7 +7,7 @@ import BreadCrumbs from '../../../comps/Products/BreadCrumbs';
 import {useRouter} from 'next/router'
 
 export const getStaticProps = async () => {
-  const res = await fetch('https://violapay.com/api/site/gift-cards/products')
+  const res = await fetch('http://sample.localhost/api/site/gift-cards/products')
   const data = await res.json()
   const giftCardsCat = data.data.items
   return {

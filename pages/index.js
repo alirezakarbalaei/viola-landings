@@ -17,7 +17,7 @@ import Entertainments from '../comps/Entertainments';
 import ProductsContext from '../context/ProductsContext';
 
 export const getStaticProps = async () => {
-  const res = await fetch(`https://violapay.com/api/landing`) 
+  const res = await fetch(`http://sample.localhost/api/landing`) 
   const productsData = await res.json()
 
   return {
